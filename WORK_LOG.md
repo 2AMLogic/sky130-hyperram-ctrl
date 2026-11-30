@@ -3,6 +3,11 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Guide triage role; entries are append-only.
 
+### 2026-11-30
+
+- **PR #250**: refactor: drop klt reason-inventory gate from signoff reason checker
+- **Issue #249** (closed): Remove --check-inventory, LEGITIMATE_REASONS, and stale_items from check_signoff_reasons.py
+
 ### 2026-11-24
 
 - **PR #226**: docs(layout): record that per-pin library DRC rows are unretained; route structured rows upstream
