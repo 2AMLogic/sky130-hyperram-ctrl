@@ -1,4 +1,9 @@
-# Clock requirements (DRAFT)
+# Clock requirements
+
+Status: **ratified with the target spec** (decision
+[0013](decisions/0013-ratification-with-c1-rider.md)). The "ratified" rows
+quoted below are the sibling's, at the commit named; nothing in that repo is
+ratified by this one.
 
 Comparison read at `2AMLogic/sky130-pll` commit
 `37484b328e16a4afddf4e96d3647ec191be902eb`, which was that repo's HEAD on

@@ -1,4 +1,7 @@
-# Behavioural device-model timing parameters (DRAFT)
+# Behavioural device-model timing parameters
+
+Status: **ratified with the target spec** (decision
+[0013](decisions/0013-ratification-with-c1-rider.md)).
 
 The model is written in `verification/` from the public interface
 definition. No vendor model is imported and no part is named or targeted.
@@ -100,7 +103,7 @@ see [pad-interface.md](pad-interface.md).)
 | CS# setup to CK (tCSS) | CS# low to first CK rising edge | checks CA start | min **3.00 ns** at 100 MHz (3.00 at 133, 3.00 at 166, 2.00 at 200); no max. Carried to 50 and 25 MHz | Tables 9.4 **p. 36** and 9.5 **p. 39** (identical) |
 | CS# hold after CK (tCSH) | last CK falling edge to CS# high | end of burst | min **0 ns** at every column; no max. Table 9.4 note 1 qualifies it: the device works with 0, but the master "must generally remain driven Low (active) … longer, so that data remains valid long enough to account for tCKD, tCKDS, and the master interface phase shifting of RWDS", needing "one or more additional clock periods". **So 0 is not a usable controller target** — the controller's own read-capture delay sets it | Tables 9.4 **p. 36**, 9.5 **p. 39**; note 1 on p. 36 |
 | CS# high between transactions (tCSHI) | min CS# high time | rejects short gaps | min **10.00 ns** at 100 MHz (7.50 at 133, 6.00 at 166, 5.00 at 200); no max. Table 8.3 states the same 10 ns min as a generic power-on-reset-related figure. Carried to 50 and 25 MHz | Tables 9.4 **p. 36**, 9.5 **p. 39**; Table 8.3 **p. 30** |
-| CS# low max (tCSM) | max time CS# may stay low | flags violation; drives controller row 9 | max **4.00 µs** for *Industrial* temperature and **1.00 µs** for *Industrial Plus*, identical in all four frequency columns. §8.3.1 defines Industrial as −40…+85 °C and Industrial Plus as −40…+105 °C. **This spec's corner set is −40…+125 °C, which §8.3.1 calls *Extended*, and tCSM is not tabulated for Extended.** Note the direction: the two published figures fall **4× for a +20 °C step**, and Table 3.2 note 1 ties the row count to a *"distributed refresh interval for HyperRAM memory"* — a retention limit, which shortens as temperature rises. So this bound **tightens** with temperature, and **1.00 µs is therefore not the conservative choice at +125 °C**; the same trend past +105 °C implies a bound below it, by an amount the source does not publish. The model takes **1.00 µs as a default on an explicitly *Industrial Plus* basis**, and the +125 °C point of this spec's corner set is **not covered for this row** — an open gap (**C3**), owed a decision record before ratification, not a settled choice. At 50 MHz 1.00 µs is 50 clock periods; at 25 MHz, 25 | Tables 9.4 **p. 36**, 9.5 **p. 39**; temperature ranges §8.3.1 **p. 28**; refresh-interval note Table 3.2 note 1 **p. 10** |
+| CS# low max (tCSM) | max time CS# may stay low | flags violation; drives controller row 9 | max **4.00 µs** for *Industrial* temperature and **1.00 µs** for *Industrial Plus*, identical in all four frequency columns. §8.3.1 defines Industrial as −40…+85 °C and Industrial Plus as −40…+105 °C. **This spec's corner set is −40…+125 °C, which §8.3.1 calls *Extended*, and tCSM is not tabulated for Extended.** Note the direction: the two published figures fall **4× for a +20 °C step**, and Table 3.2 note 1 ties the row count to a *"distributed refresh interval for HyperRAM memory"* — a retention limit, which shortens as temperature rises. So this bound **tightens** with temperature, and **1.00 µs is therefore not the conservative choice at +125 °C**; the same trend past +105 °C implies a bound below it, by an amount the source does not publish. The model takes **1.00 µs as a default on an explicitly *Industrial Plus* basis**, and the +125 °C point of this spec's corner set is **not covered for this row** — settled by decision [0011](decisions/0011-tcsm-thermal-basis.md): row 9 carries that thermal basis. At 50 MHz 1.00 µs is 50 clock periods; at 25 MHz, 25 | Tables 9.4 **p. 36**, 9.5 **p. 39**; temperature ranges §8.3.1 **p. 28**; refresh-interval note Table 3.2 note 1 **p. 10** |
 | Read-write recovery (tRWR) | CS# high to next access | recovery check | min **40.00 ns** at 100 MHz (37.50 at 133, 36.00 at 166, 35.00 at 200); no max. Carried to 50 and 25 MHz. §3.2 adds the rule: the master "must start driving CS# Low only at a time when the CA1 transfer will complete after tRWR is satisfied" — i.e. tRWR is measured to the *end of CA1*, not to CS# falling | Tables 9.4 **p. 36**, 9.5 **p. 39**; §3.2 **p. 12** |
 | CS# low to RWDS valid (tDSV) | RWDS valid after CS# | extra-latency sample | max **12.00 ns** at 100 MHz (12.00 at 133, 12.00 at 166, 5.00 at 200); no min. Carried to 50 and 25 MHz | Tables 9.4 **p. 36**, 9.5 **p. 39** |
 | RWDS-to-data skew (tDSS, tDSH) | read data valid/invalid vs the RWDS edge | model drives RWDS edge-aligned with data within this skew | both tDSS and tDSH are **−0.80 … +0.80 ns** at 100 MHz (±0.60 at 133, ±0.45 at 166; at 200 MHz only a `+0.40` max is given, with no min). Read table only — on writes RWDS is a mask, not a strobe. Figure 9.6 note 4: this is "the potential skew between the clock to data delay tCKD, and clock to data strobe delay tCKDS"; aside from it the tCKD/tCKDI/tCKDS values "track together (vary by the same ratio) because RWDS and Data are outputs from the same device under the same voltage and temperature conditions" — **the justification for a tracking, not independent, model of the two paths** | Table 9.4 **p. 36**; tracking rule from Figure 9.6 note 4, **p. 35** |
@@ -139,24 +142,23 @@ their citation rather than restated from memory elsewhere.
 | Required input slew rate | **2 V/ns** assumed by all AC timings; CK/CK# differential ≥ 4 V/ns, and ≥ 1 V/ns for a single-ended CK measured per Table 9.3 note 1 | Table 9.1 note 1 **p. 32**; Table 9.3 note 1 **p. 33** |
 | Ambient temperature classes | Industrial −40…+85 °C; Industrial Plus −40…+105 °C; Extended −40…+125 °C; Hot −40…+145 °C | §8.3.1 **p. 28** |
 
-**Two consequences for this spec, both newly visible and neither resolved
-here** (a Builder does not get to settle them, and no row is relaxed to absorb
-them):
+**Two consequences for this spec, found 2026-11-14** (no row was relaxed to
+absorb either; one is settled and one is the ratified spec's rider):
 
-1. **I/O supply tolerance.** This spec's I/O supply is 3.3 V ±10 %, i.e.
-   2.97–3.63 V (decision 0002, and io-ring's `SUP.1`). The device's own VCCQ
-   range is **2.70–3.60 V**. If the controller and the device share the I/O
-   rail — the normal arrangement — then the high corner, **3.63 V, is outside
-   the device's permitted supply range** by 0.03 V. The device permits at most
-   +9.1 % on a 3.30 V nominal. Either the shared-rail tolerance tightens, or the
-   spec must say the device sits on a separate, tighter rail. Raised in
-   [pad-interface.md](pad-interface.md) and owed a decision record before
-   ratification.
-2. **Input slew rate.** All the AC timings above assume **2 V/ns** into the
-   device. The pad edge-rate target this spec is comparing against is far
-   slower than that over most of its corner space. See
-   [pad-interface.md](pad-interface.md) → edge-rate row; it is now a conflict,
-   not a fit.
+1. **I/O supply tolerance: settled.** This spec's I/O supply was 3.3 V ±10 %,
+   i.e. 2.97–3.63 V (decision 0002, and io-ring's `SUP.1`). The device's own VCCQ
+   range is **2.70–3.60 V**, so on a shared rail the high corner, 3.63 V, was
+   **outside the device's permitted supply range** by 0.03 V. The device permits
+   at most +9.1 % on a 3.30 V nominal. Decision
+   [0010](decisions/0010-io-supply-window-bounded-by-device-vccq.md) tightens
+   the shared rail to 2.97–3.60 V. Raised in
+   [pad-interface.md](pad-interface.md).
+2. **Input slew rate: open, the rider.** All the AC timings above assume
+   **2 V/ns** into the device. The pad edge-rate target this spec is comparing
+   against is far slower than that over most of its corner space. See
+   [pad-interface.md](pad-interface.md), the edge-rate row and conflict C1: it
+   is the ratified spec's single named rider (decision
+   [0013](decisions/0013-ratification-with-c1-rider.md)).
 
 ## Model rules
 

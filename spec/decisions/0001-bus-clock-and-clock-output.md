@@ -1,6 +1,8 @@
 # 0001 Bus clock and clock output
 
-Status: proposed (unratified). Judged at: all corner sets of decision 0004.
+Status: ratified on merge under the reviewer keys, with the target spec
+([0013](0013-ratification-with-c1-rider.md)). Judged at: all corner sets of
+decision 0004.
 
 ## Context
 The target is 50 MHz; 25 MHz is the fallback and 100 MHz a stretch. The

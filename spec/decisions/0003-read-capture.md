@@ -1,7 +1,8 @@
 # 0003 Read capture
 
-Status: proposed (unratified). Judged at: all ngspice corners plus the
-supply range of decision 0004.
+Status: ratified on merge under the reviewer keys, with the target spec
+([0013](0013-ratification-with-c1-rider.md)). Judged at: all ngspice corners
+plus the supply range of decision 0004.
 
 ## Context
 RWDS arrives edge-aligned with read data. It must be delayed into the data
@@ -22,8 +23,10 @@ question b) fails; that would supersede this record.
 
 Margin: setup and hold at the capturing flop each at least 20 % of the half
 period (2 ns at 50 MHz, 4 ns at the 25 MHz fallback) at the worst corner after
-adding the full pad delay spread on both RWDS and DQ paths. The 20 % is a proposal; ratification may
-change it, agents may not.
+adding the full pad delay spread on both RWDS and DQ paths. The 20 % was a
+proposal until ratification and is ratified as proposed
+([0013](0013-ratification-with-c1-rider.md)); agents may not change it, and a
+change is a new decision record.
 
 Calibration failure: v1 has no calibration, so none can fail. The tap
 register powers up at a mid tap, and an out-of-margin result found in

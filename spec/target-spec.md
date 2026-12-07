@@ -1,6 +1,9 @@
-# Target specification (DRAFT)
+# Target specification
 
-Status: **DRAFT, unratified.** "Proof" names the testbench or analysis that
+Status: **ratified on merge under the reviewer keys**, by the operator's ruling
+of 2026-12-06 (issue #2, option `b`), with **C1 as its single named rider**:
+decision [0013](decisions/0013-ratification-with-c1-rider.md). "Proof" names
+the testbench or analysis that
 will establish the row. Those proofs are partly in place: pre-layout core
 STA ([sim/hyperram/records/STA.md](../sim/hyperram/records/STA.md)), the
 ngspice delay-chain campaign
@@ -13,8 +16,9 @@ record states what it establishes and under which assumptions; the open
 questions below carry the current answers. CT results are model-relative:
 the benches run against the behavioural device model at placeholder
 parameters chosen for functional coverage, not the sourced values in
-[device-model-params.md](device-model-params.md). No row is met pending
-ratification (#2).
+[device-model-params.md](device-model-params.md). Ratification makes no row
+met: each row is met by its proof at its corners. Rows 11, 12, 14 and 19 are
+conditional on rider C1 and are not met while it is open (decision 0013).
 
 ## Corner sets (see decision 0004)
 
@@ -22,9 +26,16 @@ ratification (#2).
   PDK (tt/ff/ss at the shipped voltage and temperature points).
 - **ngspice** (pads, delay element): process tt/ff/ss/fs/sf, temperature
   −40 … +125 °C (proposed in #2; recorded here as a decision, not an
-  assumption), sampled −40/27/125 °C.
-- **Supply**: core 1.8 V ±10 % (1.62–1.98 V); I/O supply per decision 0002,
-  ±10 % (the I/O ring draft figure; its tolerance is not yet ratified there).
+  assumption), sampled −40/27/125 °C (decision
+  [0004](decisions/0004-pvt-corner-set.md); mid sample kept by decision
+  [0012](decisions/0012-corner-set-tie-breaks.md)). A simulation that includes
+  a pad cell also crosses the two supplies, giving 75 named corners (decision
+  0012).
+- **Supply**: core 1.8 V ±10 % (1.62–1.98 V); I/O supply 2.97–3.60 V, nominal
+  3.30 V (decision
+  [0010](decisions/0010-io-supply-window-bounded-by-device-vccq.md), amending
+  0002: the upper bound is the device's VCCQ maximum). The I/O ring's own ±10 %
+  window (2.97–3.63 V) is still proposed there and contains ours.
 
 Abbreviations: **STA** = static timing, **SPICE** = ngspice campaign,
 **CT** = cocotb testbench against the behavioural model, **REV** = review of a
@@ -34,22 +45,22 @@ written analysis.
 |---|---|---|---|---|---|---|
 | 1 | Bus clock | 50 MHz (100 MB/s) | 25 MHz | 100 MHz | STA + SPICE pad timing | all core + all ngspice |
 | 1a | Clock output | single-ended CK, CK# not driven (decision 0001) | same | differential CK/CK# | REV + pad table | n/a |
-| 2 | I/O voltage class | 3.3 V-class I/O (decision 0002) | — | 1.8 V-class devices | REV of pad cells vs [pad-interface.md](pad-interface.md) | I/O supply ±10 % |
+| 2 | I/O voltage class | 3.3 V-class I/O (decision 0002, amended by [0010](decisions/0010-io-supply-window-bounded-by-device-vccq.md)) | — | 1.8 V-class devices | REV of pad cells vs [pad-interface.md](pad-interface.md) | I/O supply 2.97–3.60 V (decision 0010) |
 | 3 | Command/address | 48-bit CA over 3 CK cycles (6 bytes, DDR) | same | same | CT | n/a (functional) |
 | 4 | Latency | variable latency with RWDS-signalled extra latency (initial latency ×2 when RWDS high during CA); fixed latency selectable by configuration | fixed latency only | same | CT | functional + STA at 25/50 MHz |
 | 5 | Bursts | linear, any length up to the CS-low limit | single word | wrapped bursts | CT | functional |
 | 6 | Write mask | RWDS as per-byte mask on writes | whole-word writes only | same | CT | functional |
 | 7 | Register space | read/write of the even device register words (ID0, CR0) via the CA address-space bit; odd words (ID1, CR1) are not host-addressable (decision 0007) | read only | same | CT | functional |
 | 8 | Reset / power-up | controller holds RESET# and CS# deasserted for a configured power-up interval before the first access; interval is a register, not hardcoded | fixed interval | same | CT | functional |
-| 9 | Max CS-low time | controller splits or terminates transactions so CS# never stays low longer than the model's **`tCSM`**, enforced by a down-counter that ends the burst and re-issues the remainder. The counter is sized from `tCSM`, not from a literal in this row. Default **1.00 µs** (50 CK periods at 50 MHz, 25 at 25 MHz) on an *Industrial Plus* basis; `tCSM` is **not published** for the −40…+125 °C (*Extended*) range this spec's corners use, and because the bound tightens as temperature rises, 1.00 µs is **not** conservative at +125 °C. That point is an open gap (**C3**) owed a decision record before ratification — see [device-model-params.md](device-model-params.md) and [decisions/0004](decisions/0004-pvt-corner-set.md) | same | same | CT with model that flags violation | functional + clock period corners |
+| 9 | Max CS-low time | controller splits or terminates transactions so CS# never stays low longer than the model's **`tCSM`**, enforced by a down-counter that ends the burst and re-issues the remainder. The counter is sized from `tCSM`, not from a literal in this row. Default **1.00 µs** (50 CK periods at 50 MHz, 25 at 25 MHz) on an *Industrial Plus* basis; `tCSM` is **not published** for the −40…+125 °C (*Extended*) range this spec's corners use, and because the bound tightens as temperature rises, 1.00 µs is **not** conservative at +125 °C. So this row is covered to +105 °C and **not covered at +125 °C** (decision [0011](decisions/0011-tcsm-thermal-basis.md)); see [device-model-params.md](device-model-params.md) and [decisions/0004](decisions/0004-pvt-corner-set.md) | same | same | CT with model that flags violation | functional + clock period corners; covered to +105 °C, not at +125 °C (decision 0011) |
 | 10 | RWDS extra latency | controller samples RWDS during CA and doubles latency when asserted; sampling point is tied to CK, not the delayed strobe | same | same | CT | functional |
 | 11 | Read capture | fixed, PVT-margined strobe delay; decision 0003 | 25 MHz with wider eye | calibrated delay line | SPICE + STA (see below) | all ngspice |
-| 12 | Read-capture margin | ≥ 20 % of the half-period (2 ns at 50 MHz) setup and hold at the capturing flop after worst-corner delay spread; the 20 % figure is a proposal for ratification | ≥ 20 % at 25 MHz (4 ns) | n/a | SPICE pad+delay sweep, then STA | all ngspice, all liberty |
+| 12 | Read-capture margin | ≥ 20 % of the half-period (2 ns at 50 MHz) setup and hold at the capturing flop after worst-corner delay spread; the 20 % figure is ratified as proposed (decision [0003](decisions/0003-read-capture.md)) | ≥ 20 % at 25 MHz (4 ns) | n/a | SPICE pad+delay sweep, then STA | all ngspice, all liberty |
 | 13 | Calibration failure | not applicable in v1 (no calibration). If a later calibrated mode is added: fall back to the fixed tap and raise a status bit | same | status bit + interrupt | CT | functional |
 | 14 | Write path | DDR outputs from the core clock; CK output is data-launch clock delayed by a quarter period (90°) so CK edges centre in the data eye, as the device interface requires for writes | CK = data launch clock, shift by one inverter chain | n/a | SPICE pad output timing + STA | all |
 | 15 | Host interface | Wishbone-class 32-bit, pipelined, with ack-based back-pressure | same | AXI-class | CT | functional |
 | 16 | Host bursts | burst via incrementing address cycles; back-pressure by stall of ack, controller never drops data | single beat | AXI bursts | CT | functional |
-| 17 | Area | ≤ 0.10 mm² core (budget, proposal) | none | none | OpenROAD report | typ |
+| 17 | Area | ≤ 0.10 mm² core (budget, ratified as proposed) | none | none | OpenROAD report | typ |
 | 18 | Power | budget set at first synthesis, recorded as a decision then; no number is claimed now | — | — | OpenROAD / ngspice | typ + ff hot |
 | 19 | Timing at the pins | setup/hold met at pins incl. pads | — | — | STA where it sees pads; SPICE otherwise | all |
 | 20 | Signoff | DRC + LVS clean | — | — | `klt` | n/a |

@@ -1,6 +1,8 @@
 # 0005 Protocol coverage
 
-Status: proposed (unratified). Judged functionally; STA at 25 and 50 MHz.
+Status: ratified on merge under the reviewer keys, with the target spec
+([0013](0013-ratification-with-c1-rider.md)). Judged functionally; STA at 25
+and 50 MHz.
 
 ## Decision
 v1 covers: 48-bit CA over three CK cycles; variable latency with RWDS-
@@ -21,9 +23,11 @@ model's **`tCSM`** rather than to a literal: its published default is
 re-sizes the counter without reopening this record. `tCSM` is **not
 published** for the −40…+125 °C *Extended* range these corners use, and the
 bound tightens as temperature rises, so 1.00 µs is **not** the conservative
-choice at +125 °C — an open gap (**C3**) owed a decision record before
-ratification, tracked in [../device-model-params.md](../device-model-params.md)
-and [0004-pvt-corner-set.md](0004-pvt-corner-set.md).
+choice at +125 °C. Settled by decision
+[0011](0011-tcsm-thermal-basis.md): row 9 carries an explicitly *Industrial
+Plus* thermal basis and is **not covered at +125 °C**; see
+[../device-model-params.md](../device-model-params.md) and
+[0004-pvt-corner-set.md](0004-pvt-corner-set.md).
 
 Rejected: leaving CS-low enforcement to the host, since a host stall would then
 violate the limit.
