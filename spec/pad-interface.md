@@ -69,7 +69,7 @@ Row ids in the third column are `io-ring.md`'s own (`SUP.n`, `GF.n`, `GE.n`,
 | Input delay and spread | pin-to-core minimum and maximum, same corners, tracked on RWDS and DQ **separately** | **GE.8** PAD-to-core-IN 50 %–50 % ≤ 3 ns at ss / 125 °C / 2.97 V / 1.62 V; fallback ≤ 5 ns | **gap, same kind.** One-sided maximum, no minimum, and no statement that two instances of the cell match each other. For read capture the per-pin *matching* is more important than the absolute value |
 | Pad-to-pad delay matching | RWDS vs DQ input-path skew within 0.2 ns (our proposal) over all corners | **nothing.** GE.3/GE.4 bound each pad's own edge rate; no row in `io-ring.md` bounds the delay difference between two instances of the same cell | **gap, unchanged and now the critical one.** Edge rate is not inter-pin skew. This is the term `clock-phase-requirement.md` calls `e_pad`, and it is the one term in that budget that nothing upstream bounds |
 | Output-enable timing | OE-to-pin-valid and OE-to-Hi-Z, minimum and maximum, to turn DQ around without contention | **GF.1** defines OE functionally (high-Z when inactive); **no OE timing row exists** in the GE section | **gap, unchanged.** Still no figure. Without it the read/write turnaround cannot be budgeted |
-| Supply sequencing at power-up | the controller must be able to hold RESET# and CS# at defined levels from the moment the I/O supply is up (target-spec row 8) | **SUP.6** either supply may rise first; with VDD absent and VDDIO present the pad is **high-Z** and draws ≤ 1 µA from VDDIO at 25 °C. Stated as a design target to be confirmed by simulation, not a measured figure | **gap for us** (new row in this pass). A high-Z pad before the core supply is up means the controller **cannot** hold RESET# low during that interval — the board must, via a pull. Target-spec row 8 assumes the controller owns the power-up interval; that assumption holds only once VDD is up. Owed a decision record: **open at ratification**, and not among C1–C4, which the operator's ruling named (decision [0013](decisions/0013-ratification-with-c1-rider.md)) |
+| Supply sequencing at power-up | the controller must be able to hold RESET# and CS# at defined levels from the moment the I/O supply is up (target-spec row 8) | **SUP.6** either supply may rise first; with VDD absent and VDDIO present the pad is **high-Z** and draws ≤ 1 µA from VDDIO at 25 °C. Stated as a design target to be confirmed by simulation, not a measured figure | **gap for us** (new row in this pass). A high-Z pad before the core supply is up means the controller **cannot** hold RESET# low during that interval — the board must, via a pull. Target-spec row 8 assumes the controller owns the power-up interval; that assumption holds only once VDD is up. Settled as a board requirement by decision [0014](decisions/0014-ratification-review-clarifications.md), section 4: the board holds RESET# low and CS# high until core-reset release, the controller then drives the same levels, and the power-up wait starts at core-reset release with device VCC/VCCQ at 2.70 V or more. Not a rider |
 | Input threshold and hysteresis | CMOS levels, noise immunity on a board trace | **GE.5** VIL ≤ 0.3 × VDDIO and VIH ≥ 0.7 × VDDIO over all corners; **GF.7** Schmitt input with ≥ 200 mV hysteresis at 3.30 V, tt / 25 °C | **fit** (new row in this pass) |
 | Pad leakage | must not corrupt a high-Z bus between transactions | **GE.6** \|I\| ≤ 100 nA at 25 °C and ≤ 1 µA at 125 °C over 0 ≤ VPAD ≤ VDDIO, corner ff / 3.63 V; flagged as a Monte Carlo candidate | **fit** (new row in this pass) |
 | Pull-up/down | not required in v1 | **GF.3** one weak pull, selectable up or down, active only while OE is inactive, up and down mutually exclusive; **GE.10** 20–60 kΩ at VDDIO/2, fallback 10–100 kΩ | **fit** — more than we require. Note it interacts with the sequencing row above: a pull is only powered once VDDIO is up |
@@ -106,7 +106,7 @@ measurement band:
 
 | Corner / bound | tr,tf (20–80 %) | Implied slew | vs. 2 V/ns |
 |---|---|---|---|
-| GE.3 target, ss / 125 °C / 2.97 V | ≤ 3 ns | ≥ 0.59 V/ns | **~3.4× too slow** |
+| GE.3 target, ss / 125 °C / 2.97 V | ≤ 3 ns | ≥ 0.59 V/ns (a guaranteed floor, not an estimate) | **~3.4× too slow if the floor is the actual** |
 | GE.3 fallback | ≤ 5 ns | ≥ 0.36 V/ns | ~5.6× too slow |
 | GE.4 minimum, ff / −40 °C / 3.63 V | ≥ 0.8 ns | ≤ 2.72 V/ns | meets it only here |
 
@@ -137,7 +137,7 @@ characterization is on the critical path, and it is now reason **(5)** in the
 ask below.
 
 **Status: open.** C1 is the single named rider of the ratified spec (decision
-[0013](decisions/0013-ratification-with-c1-rider.md)). Target-spec rows 11, 12,
+[0013](decisions/0013-ratification-with-c1-rider.md)). Target-spec rows 1, 11, 12,
 14 and 19 consume device AC timings and are not met while it is open. #98 has
 since closed with the finding that the pad liberty gives delay arcs but no
 fast-corner figure at this voltage class, so liberty alone cannot close C1;
@@ -156,7 +156,7 @@ nominal (3.15 V ±10 % is 2.84–3.47 V, inside the device range on both sides,
 but **not** inside io-ring's `SUP.1` window, whose lower bound is 2.97 V —
 corrected 2026-12-07; an earlier version called it inside); or state that the
 device sits on its own rail and specify the level relationship across the two.
-This belongs in a revision of decision 0002, since it changes what "3.3 V-class"
+Settled by decision 0010; decision 0014 adds the board requirement that device VCC, VCCQ and controller VDDIO are one rail. This belonged in a revision of decision 0002, since it changes what "3.3 V-class"
 commits this controller to.
 
 **Settled by decision

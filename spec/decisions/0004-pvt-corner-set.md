@@ -7,7 +7,9 @@ basis (C3) by [0011](0011-tcsm-thermal-basis.md), and the I/O supply window by
 [0010](0010-io-supply-window-bounded-by-device-vccq.md).
 
 ## Decision
-Core STA: all `sky130_fd_sc_hd` liberty corners in the pinned PDK. ngspice:
+Core STA: all `sky130_fd_sc_hd` liberty corners in the pinned PDK are run and
+recorded; those inside 1.62–1.98 V decide pass/fail and the rest are reported
+(decision [0014](0014-ratification-review-clarifications.md)). ngspice:
 tt/ff/ss/fs/sf, temperature −40 … +125 °C sampled at −40/27/125 °C. Supplies:
 core 1.8 V ±10 %, I/O supply ±10 % around its nominal (decision 0002), amended
 by decision 0010 to 2.97–3.60 V. A simulation that includes a pad cell also

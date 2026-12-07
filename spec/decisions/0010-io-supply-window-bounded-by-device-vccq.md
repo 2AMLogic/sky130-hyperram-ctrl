@@ -56,8 +56,7 @@ unchanged at 2.97 V, which is 0.27 V inside the device's 2.70 V minimum.
 | nominal | 3.30 V | 3.30 V | — |
 | high | **3.60 V** | 3.63 V | ≤ 3.60 V |
 
-On one shared rail the controller's output high cannot exceed the device's own
-VCC, so the device's input-level limit is met by construction.
+On one shared rail (device VCC, device VCCQ and controller VDDIO the same net) the controller's output high cannot exceed the device's own VCC, so the device's input-level limit is met by construction. That holds only on one rail; decision [0014](0014-ratification-review-clarifications.md) requires it.
 
 Why the other two options were rejected, from the same evidence:
 
@@ -83,7 +82,9 @@ Why the other two options were rejected, from the same evidence:
   "3.3 V-class" is unchanged: the nominal stays 3.30 V and the pad cells are
   the same family.
 - **A requirement on the board supply**, which this repo does not own: the I/O
-  rail at the controller and device pins must stay at or below 3.60 V. This
+  rail at the controller and device pins must stay at or below 3.60 V, and
+  device VCC, VCCQ and controller VDDIO must be that one rail, so VDDIO 3.60 V
+  with VCC 2.70 V (limit 3.00 V) cannot occur. This
   spec states it and cannot verify it.
 - **io-ring figures remain usable.** This spec's window is a subset of
   `SUP.1`. Figures stated at the low supplies or at 3.30 V apply unchanged.

@@ -49,12 +49,12 @@ issue #2):
 
 Every AC timing in the device interface assumes an input slew of **2 V/ns**,
 and a single-ended CK is allowed **≥ 1 V/ns**. The pad's achievable slew into
-the real load is unmeasured, and io-ring's edge-rate ceiling implies about
-0.59 V/ns at its slow corner. The write-up is
+the real load is unmeasured, and io-ring's edge-rate ceiling implies at least
+0.59 V/ns at its slow corner (a floor, not an estimate; `GE.4` bounds it above at about 2.7 V/ns). The write-up is
 [../pad-interface.md](../pad-interface.md), section C1.
 
 - **What it conditions.** Any claim that consumes a device AC timing. In
-  [../target-spec.md](../target-spec.md) those are rows **11, 12, 14 and 19**.
+  [../target-spec.md](../target-spec.md) those are rows **1, 11, 12, 14 and 19** (row 1 because its pin SPICE consumes them).
   They are conditional on C1, and **a conditional row is not met while C1 is
   open**. Results may still be recorded, and each states the unmet assumption.
 - **How it closes.** By an experiment, not an argument: characterize the pad's
@@ -64,6 +64,7 @@ the real load is unmeasured, and io-ring's edge-rate ceiling implies about
   `2AMLogic/sky130-io-ring#7`, item 5 of the restated list. #98 closed on
   2026-11-15 with the finding that the pad liberty gives delay arcs but no
   fast-corner figure at this voltage class, so liberty alone cannot close C1.
+- **What passes.** Measured slew, 20–80 % of VDDIO at all 75 corners, at or above 2 V/ns (1 V/ns for CK) closes it against the published tIS/tIH. Below that, a passing run with the same constants does not validate them; the check is made at the device's input thresholds and the residual assumption is named for an operator decision (decision [0014](0014-ratification-review-clarifications.md), section 3).
 - **If it does not close.** The response is the 25 MHz fallback (decision 0003)
   or a pad change requested from io-ring, each by a new decision record. Agents
   do not relax a row to absorb it.
@@ -79,9 +80,9 @@ high-Z while the core supply is absent, so the controller cannot hold RESET#
 and CS# before its own supply is up. Target-spec row 8's guarantee therefore
 begins when the core supply is up, and the board must hold the pins until then.
 
-It is recorded here, not settled. The ruling delegates C2–C4 and names C1 as
-the single rider, so this item is neither, and it is owed a decision record of
-its own. It does not condition a target row the way C1 does: it states where
+It was recorded here as open; decision [0014](0014-ratification-review-clarifications.md)
+now settles it as a board requirement and a row 8 clarification. The ruling
+delegates C2–C4 and names C1 as the single rider, so this item is neither. It does not condition a target row the way C1 does: it states where
 row 8's guarantee starts rather than resting on an unmet device assumption.
 That reading is the reviewer's to check.
 

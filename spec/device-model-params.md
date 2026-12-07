@@ -122,7 +122,7 @@ the same copy, so recorded here rather than left to be re-fetched.
 | tACC | HyperRAM read / write initial access time | max **40.00 ns** (37.50 at 133, 36.00 at 166, 35.00 at 200) | Tables 9.4 **p. 36**, 9.5 **p. 39** |
 | tDQLZ | clock to DQ low-Z | min **0 ns**, no max | Table 9.4 **p. 36** |
 | tCKDI | CK transition to DQ invalid | **0–4.30 ns** (0–4.50 at 133, 0–4.60 at 166, 0.40–4.20 at 200) | Table 9.4 **p. 36** |
-| tDV | data valid window | min **3.30 ns** (2.37 at 133, 1.70 at 166, 1.45 at 200). Defined as the lesser of `tCKHP min − tCKD max + tCKDI max` and `tCKHP min − tCKD min + tCKDI min` — **this is the eye the read-capture margin of target-spec row 12 is a fraction of** | Table 9.4 **p. 36** |
+| tDV | data valid window | min **3.30 ns** (2.37 at 133, 1.70 at 166, 1.45 at 200). Defined as the lesser of `tCKHP min − tCKD max + tCKDI max` and `tCKHP min − tCKD min + tCKDI min` — **a cross-check on the eye, not the denominator of target-spec row 12, whose 20 % is a fraction of the half-period (decisions 0003, 0014)** | Table 9.4 **p. 36** |
 | tOZ | CS# inactive to DQ high-Z | max **6.00 ns** (6.00 at 133/166, 5.00 at 200) | Table 9.4 **p. 36** |
 | tDSZ | CS# inactive (or clock) to RWDS high-Z | max **6.00 ns** (6.00 at 133/166, 5.00 at 200) | Tables 9.4 **p. 36**, 9.5 **p. 39** |
 | tDMV | data mask valid, RWDS setup to end of initial latency | min **0 ns**, no max | Table 9.5 **p. 39** |
