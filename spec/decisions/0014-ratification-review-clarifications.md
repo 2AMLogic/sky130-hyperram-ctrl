@@ -59,10 +59,23 @@ decision [0012](0012-corner-set-tie-breaks.md)).
 
 ## 2. The read-path budget, and what it says today
 
-Row 12's denominator is **the half-period**, P = 10 ns at 50 MHz and 20 ns at
-25 MHz, and M = 20 % of it (2 ns, 4 ns), as decisions
+Row 12's denominator is **the half-period**, and M = 20 % of it, as decisions
 [0003](0003-read-capture.md) and [0013](0013-ratification-with-c1-rider.md)
-ratified. The data-valid window tDV is a cross-check on the eye and never a
+ratified. This record fixes the two values that sentence left open:
+
+- **M is a fixed time, 20 % of the nominal half-period**: 2.00 ns at 50 MHz
+  and 4.00 ns at 25 MHz, the figures row 12 already quotes. It is not
+  recomputed from the minimum half-period, which would shrink the ratified
+  margin to 1.80 ns.
+- **The hold bound uses the half-period at its minimum.** The cited device
+  duty window is `tCKHP` 0.45–0.55 `tCK`
+  ([`device-model-params.md`](../device-model-params.md), Table 9.2;
+  [`clock-interface.md`](../clock-interface.md) requires the same 45–55 %), so
+  the half-cycle can be as short as P_min = 9.00 ns at 50 MHz and 18.00 ns at
+  25 MHz. A nominal 10 / 20 ns would overstate the room the strobe has before
+  the next data transition. Setup does not depend on P.
+
+The data-valid window tDV is a cross-check on the eye and never a
 denominator. The wording in `device-model-params.md` is corrected to say so.
 
 Let d be the delay from the device's RWDS edge to the capture flop's clock pin,
@@ -70,7 +83,7 @@ minus the same pin-to-flop delay of DQ. d is the chain plus the tap mux plus
 the pad-to-pad mismatch. Over all corners:
 
 - **setup:** d_min ≥ M + tDSS + e_pad + t_su
-- **hold:** d_max ≤ P − M − tDSH − e_pad − t_h
+- **hold:** d_max ≤ P_min − M − tDSH − e_pad − t_h
 
 with tDSS = tDSH = 0.80 ns (100 MHz column, carried as an assumption: no 50 or
 25 MHz column exists), e_pad = 0.20 ns (the proposal in
@@ -79,16 +92,24 @@ t_su, t_h the capture flop's own terms, not yet measured (taken as 0 below, so
 every result below is optimistic). From the committed
 [`taps.csv`](../../sim/delay-chain/records/taps.csv), minimum and maximum
 over rise, fall and all 45 corners, **at the tap node, before the mux and the
-pads**:
+pads**, tap 0 to 7 span 0.5090–1.4779, 0.9926–2.9525, 1.4759–4.4270,
+1.9614–5.9019, 2.4466–7.3764, 2.9318–8.8503, 3.4159–10.3243 and
+3.8938–11.7813 ns (spreads 0.9689, 1.9599, 2.9511, 3.9405, 4.9298, 5.9185,
+6.9084, 7.8875 ns). A constant extra strobe-only delay x ≥ 0 (mux and pad
+terms) shifts a tap's range; the tap fits when its spread is within the
+allowed spread and x lies in the stated interval:
 
-| Rate | Window for d (min / max) | Allowed spread | Best tap, its range | Result on committed evidence |
+| Rate | Window for d (min / max) | Allowed spread | Best candidates | Result on committed evidence |
 |---|---|---|---|---|
-| 50 MHz | ≥ 3.00 ns / ≤ 7.00 ns | 4.00 ns | tap 3: 1.9614–5.9019 ns (spread 3.9405) | **does not close.** Tap 3 leaves 0.06 ns of spread for the mux, pad and wiring, and needs 1.04–1.10 ns of extra strobe-only delay. Tap 4 (2.4466–7.3764) misses by 0.55 ns low and 0.38 ns high, and its 4.93 ns spread exceeds the allowed 4.00 ns, so no shift fixes it |
-| 25 MHz | ≥ 5.00 ns / ≤ 15.00 ns | 10.00 ns | tap 7: 3.8938–11.7813 ns (spread 7.8875) | **closes only with extra delay.** Tap 7 is 1.11 ns short at the fastest corner. It fits if the mux and pads add 1.11–3.22 ns of strobe-only delay at the corners where it is fastest and slowest. That is unmeasured |
+| 50 MHz | ≥ 3.00 ns / ≤ 6.00 ns | 3.00 ns | tap 2: x in 1.524–1.573 ns. Tap 1: x in 2.007–3.047 ns. Tap 0: x in 2.491–4.522 ns | **does not close on committed evidence.** Tap 3 (spread 3.9405) and every higher tap exceed the allowed 3.00 ns by spread alone, so no added delay rescues them. Taps 0–2 fit by spread only if the mux and pads add 1.5–2.5 ns or more of strobe-only delay that tracks the chain across PVT within 0.05 ns (tap 2), 1.04 ns (tap 1) or 2.03 ns (tap 0). That is unmeasured, and the tap-node chain alone is far short of it |
+| 25 MHz | ≥ 5.00 ns / ≤ 13.00 ns | 8.00 ns | tap 6: x in 1.584–2.676 ns. Tap 7: x in 1.106–1.219 ns | **closes only with extra delay.** Every tap fits by spread, but each needs strobe-only delay beyond the tap node (tap 6 at least 1.58 ns; tap 7, the longest, only a 0.11 ns window). Shorter taps need more added delay (tap 5 at least 2.07 ns, tap 4 2.55 ns) but have wider windows (2.08, 3.07 ns), so the choice is set by how much mux and pad delay is measured. That is unmeasured |
 
-Without e_pad the 50 MHz window is 2.80–7.20 ns and tap 3 needs 0.84–1.30 ns;
-the conclusion is the same, since tap 3's extra delay still needs a spread
-under 0.46 ns.
+Without e_pad the 50 MHz window is 2.80–6.20 ns (allowed spread 3.40 ns): tap
+2 then needs x in 1.324–1.773 ns, and tap 3 still exceeds the spread, so the
+conclusion is the same. A previous revision of this record used P = 10 / 20 ns
+in the hold bound, which gave windows of 3.00–7.00 and 5.00–15.00 ns and made
+tap 3 (50 MHz) and tap 7 (25 MHz) the candidates; that was the nominal
+half-period, not the minimum, and is withdrawn.
 
 **Assumptions awaiting measurement**, each named by what would supply it:
 the tap-mux delay (taps.csv is at the tap node); layout RC of the chain (no
@@ -99,8 +120,8 @@ and tCKD at 50 and 25 MHz (carried from the 100 MHz column); board trace skew
 between RWDS and DQ; the C1 slew.
 
 **What reopens.** Decision 0003 already says the response to a 50 MHz miss is
-the 25 MHz fallback, not a calibrated line, and this table says 50 MHz is
-unlikely to close with the fixed tap. If **neither** rate closes once the
+the 25 MHz fallback, not a calibrated line, and this table says 50 MHz does not
+close with the fixed tap on committed evidence. If **neither** rate closes once the
 terms above are measured, **decision 0003 reopens** (fixed tap from a standard
 cell chain), by a new decision record that needs an operator ruling, because
 the alternatives are 0003's options 2 (custom delay cell) and 3 (calibrated

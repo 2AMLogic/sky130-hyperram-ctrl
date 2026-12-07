@@ -94,7 +94,7 @@ Both conflicts below are **pad-side**. A third gap found in the same pass,
 [decisions/0004](decisions/0004-pvt-corner-set.md), on the same footing. It is
 settled by decision [0011](decisions/0011-tcsm-thermal-basis.md).
 
-### C1 — Input slew rate: the pad is far too slow at the slow corner
+### C1 — Input slew rate: the pad may be too slow at the slow corner (bounded, not measured)
 
 Table 9.1 note 1 of the interface definition (p. 32) states that **all** its AC
 timings — every tIS, tIH, tCKD, tDSS figure this spec consumes — "assume an
@@ -107,8 +107,8 @@ measurement band:
 | Corner / bound | tr,tf (20–80 %) | Implied slew | vs. 2 V/ns |
 |---|---|---|---|
 | GE.3 target, ss / 125 °C / 2.97 V | ≤ 3 ns | ≥ 0.59 V/ns (a guaranteed floor, not an estimate) | **~3.4× too slow if the floor is the actual** |
-| GE.3 fallback | ≤ 5 ns | ≥ 0.36 V/ns | ~5.6× too slow |
-| GE.4 minimum, ff / −40 °C / 3.63 V | ≥ 0.8 ns | ≤ 2.72 V/ns | meets it only here |
+| GE.3 fallback | ≤ 5 ns | ≥ 0.36 V/ns (a floor, not an estimate) | ~5.6× too slow **if the floor is the actual** |
+| GE.4 minimum, ff / −40 °C / 3.63 V | ≥ 0.8 ns | ≤ 2.72 V/ns (a ceiling, not an estimate) | not established: a ceiling cannot show the pad meets 2 V/ns anywhere |
 
 To reach 2 V/ns at 2.97 V the pad would need 20–80 % in ≤ 0.89 ns — which all
 but collides with GE.4's ≥ 0.8 ns floor at the *fast* corner, leaving a

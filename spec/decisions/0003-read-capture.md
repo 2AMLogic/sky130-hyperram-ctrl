@@ -7,7 +7,8 @@ plus the supply range of decision 0004.
 ## Context
 RWDS arrives edge-aligned with read data. It must be delayed into the data
 eye through the pads, across PVT, with no DLL in v1. At 50 MHz one bit time
-(half period) is 10 ns.
+(half period) is 10 ns nominal, and 9 ns at the minimum of the device's
+45–55 % duty window ([0014](0014-ratification-review-clarifications.md) §2).
 
 ## Options
 1. Fixed delay from a standard-cell chain, tap chosen at design time.
