@@ -191,18 +191,21 @@ and CS#, characterize both output transitions at the selected drive setting
 and actual board load across all 75 corners. Report the minimum achieved
 rise and fall slew, limiting corners and loaded waveforms at the device
 pins. Use `0.6 × VDDIO / t(20–80 %)` in V/ns. The 3.0 V-class comparison
-gives the 2.06 V/ns data floor, single-ended CK has a 1 V/ns floor, and
-CS# uses the interface's 2 V/ns AC assumption. GE.3 and GE.4 give one-sided
-limits at different corners and cannot establish these minima.
+sets the 2.06 V/ns data floor. CK and CS# both use the 2 V/ns AC test
+condition (Table 9.1 note 1). The 1 V/ns single-ended CK input minimum
+(Table 9.3 note 1) is the electrical minimum. GE.3 and GE.4 give one-sided
+limits at different corners and cannot establish the achieved minima.
 [Pad comparison and measurement request for io-ring#7](../pad-interface.md)
 
-1. **Measured floors met.** With DQ/write RWDS ≥ 2.06 V/ns, CK ≥ 1 V/ns
-   and CS# ≥ 2 V/ns on both transitions at every corner, check setup and hold
+1. **Measured floors met.** With DQ/write RWDS ≥ 2.06 V/ns and both CK and
+   CS# ≥ 2 V/ns on both transitions at every corner, check setup and hold
    at the rate being qualified, 50 MHz or the 25 MHz fallback, against the
    carried 100 MHz tIS/tIH (1.00 ns each).
    Run H3 at 25 and 50 MHz using 12 ns from the loaded CS# falling edge.
-2. **Below-floor slew.** Use the loaded waveforms to bound the external
-   stable DQ and mask interval around both CK edges.
+2. **Below-floor slew.** A CK edge from 1 to below 2 V/ns requires
+   receiver timing characterized at that slew. A CK edge below 1 V/ns
+   also fails the electrical minimum. Use the loaded waveforms to bound the
+   external stable DQ and mask interval around both CK edges.
    A valid low is at or below VIL(max) = 0.30 × VCC and a valid high at or
    above VIH(min) = 0.70 × VCC. Allow the earliest CK crossing for setup
    and the latest for hold over the possible input threshold range. Threshold

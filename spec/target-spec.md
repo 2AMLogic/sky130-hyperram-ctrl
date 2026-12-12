@@ -57,9 +57,9 @@ written analysis.
 | 1a | Clock output | single-ended CK, CK# not driven (decision 0001) | same | differential CK/CK# | REV + pad table | n/a |
 | 2 | I/O voltage class | 3.3 V-class I/O (decision 0002, amended by [0010](decisions/0010-io-supply-window-bounded-by-device-vccq.md)) | — | 1.8 V-class devices | REV of pad cells vs [pad-interface.md](pad-interface.md) | I/O supply 2.97–3.60 V (decision 0010) |
 | 3 | Command/address | 48-bit CA over 3 CK cycles (6 bytes, DDR) | same | same | CT | n/a (functional) |
-| 4 | Latency | reads and memory-space writes use configurable base counts 3–16 at 50 MHz, with variable or fixed doubled latency (row 10). Counts 3 and 16 remain open implementation gaps ([0017](decisions/0017-latency-within-cs-low-budget.md)) | fixed doubled latency at 25 MHz, with a maximum base count of 9 under the row 9 budget. The same ceiling applies to variable mode at 25 MHz | same mode choices and rate limits | CT across the configuration range, including the row 9 one-beat boundary at each rate | functional + STA at 25/50 MHz |
+| 4 | Latency | reads and memory-space writes use configurable base counts 3–16 at 50 MHz, with variable or fixed doubled latency (row 10). Counts 3 and 16 remain open implementation gaps ([0017](decisions/0017-latency-within-cs-low-budget.md)) | fixed doubled latency at 25 MHz. Both modes target base counts 3–9. The doubled count-9 read currently exceeds the row 9 budget | same mode choices and rate limits | CT across the configuration range. Check first read launch and write sample from CA1 (0017), and the full row 9 pulse at each rate | functional + STA at 25/50 MHz |
 | 5 | Bursts | linear, any length up to the CS-low limit | single word | wrapped bursts | CT | functional |
-| 6 | Write mask | controller drives RWDS as the per-byte mask during memory-space write data | whole-word memory writes only | same | CT | functional |
+| 6 | Write mask | after device release, controller drives a low RWDS preamble before initial latency ends, then the mask for each memory-write byte | whole-word memory writes with the same preamble | same | CT and [memory-write pin check](#row-6-memory-write-rwds) | functional |
 | 7 | Register space | read ID0 and read/write CR0 via the CA address-space bit. Write CR0 with one full 16-bit word at zero initial latency, with the controller's RWDS output disabled. Odd words ID1 and CR1 are unreachable. See [0015](decisions/0015-v1-register-access-consequences.md) for identification, refresh and low-power consequences of decision 0007 | read only | same | CT and [CR0 write pin check](#row-7-cr0-write) | functional |
 | 8 | Reset / power-up | board holds RESET# low and CS# high before core power and releases core reset only with both device rails valid. The controller releases RESET# on the next clock. Keep CS# high for at least `max(configured interval, tVCS)` from the later of valid rails and RESET# high (tVCS = 150 µs, register default ≥ tVCS) | fixed interval | same | CT of earliest CS# fall at reset defaults and programmed intervals ([0016](decisions/0016-power-up-and-host-handshake.md)) | functional |
 | 9 | Max CS-low time | controller ends a transaction before CS# exceeds the model's **`tCSM`** and reissues any remaining burst beats. The down-counter is sized from `tCSM`. The budget must fit a whole one-beat read and write at maximum doubled latency ([0017](decisions/0017-latency-within-cs-low-budget.md)). The model default is **1.00 µs** (50 CK periods at 50 MHz, 25 at 25 MHz) on the *Industrial Plus* basis. [0011](decisions/0011-tcsm-thermal-basis.md) records the +125 °C coverage gap and reset-default failure | same | same | CT with model that flags violations. Measure the full CS#-low pulse on single beats at the latency boundary, bursts and reissues, including reset-default coverage | functional + clock period corners; covered to +105 °C on the 0011 basis |
@@ -85,6 +85,32 @@ reads and writes. A host that needs a critical-word-first cache-line fill must
 split the fill into linear requests at the wrap boundary. See
 [decision 0015](decisions/0015-v1-register-access-consequences.md) for workloads
 that require ID1 or CR1.
+
+### Row 6 memory-write RWDS
+
+During CA the device drives the latency indication and the controller keeps
+`hb_rwds_oe` low. After the final CA byte allow for the device's RWDS
+release (tDSZ). Check that the two drivers never overlap. The controller
+then enables its output and drives RWDS to a valid low **before** the end
+of initial latency. Check this low interval at the device even when the
+first byte will be masked. Table 9.5 gives tDMV a minimum of 0 ns and
+figure 9.7 note 4 permits the preamble during the final latency clock.
+[HyperBus Rev. \*H, §3.3, figs. 9.7–9.8](device-model-params.md#source-and-provenance)
+
+Exercise single and doubled latency (variable RWDS low/high and fixed).
+For each, mask and unmask the first byte A. Observe device release,
+controller output enable and the driven low pin before latency expires.
+A released line reading low cannot establish the preamble. Then check
+RWDS high for a masked byte and low for an enabled byte, with setup and
+hold around the sampling edges in [0017](decisions/0017-latency-within-cs-low-budget.md#pin-reference-for-the-first-byte).
+Initialize the destination and verify which bytes changed.
+
+At 50 MHz, base 6 and `wb_sel = 4'b1101`, the current RTL first enables
+RWDS high with byte A on edge 13 (single) or 25 (doubled). It omits the
+driven-low preamble in both cases. The existing
+[mask bench](../verification/ctrl/test_row06_write_mask.py) checks stored
+bytes. [Memory-write preamble repair #258](https://github.com/2AMLogic/sky130-hyperram-ctrl/issues/258)
+tracks the RTL and pin regression.
 
 ### Row 7 CR0 write
 

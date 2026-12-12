@@ -42,5 +42,6 @@ the reset default device-dependent. The v1 controller must be configurable
 across 3–16 base clocks in both variable and fixed mode. Configure the
 controller and the device to the same count and mode before memory access.
 [0017](0017-latency-within-cs-low-budget.md) applies the CS#-low budget to
-transactions at each rate, including the ceiling of 9 base clocks at the
-25 MHz fallback, and records the current RTL gaps at counts 3 and 16.
+transactions at each rate. The 25 MHz fallback targets up to 9 base clocks.
+A CA1-referenced read at count 9 currently exceeds the limit. The record
+also documents the RTL gaps at counts 3 and 16.

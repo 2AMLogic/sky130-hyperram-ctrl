@@ -27,10 +27,10 @@ results pass; a change to a row is a new decision record.
 ## Rider
 
 **C1, input slew rate (open).** Every AC timing in the device interface assumes
-a 2 V/ns input slew (≥ 1 V/ns for a single-ended CK), and the pad's achievable
+a 2 V/ns input slew, including single-ended CK. The pad's achievable
 slew into the real load is unmeasured. C1 uses the 3.0 V-class comparison
 floor of 2.06 V/ns for DQ and write RWDS and the interface's 2 V/ns floor
-for CS#. The pad targets only establish one-sided bounds at individual
+for CK and CS#. The pad targets only establish one-sided bounds at individual
 corners. Until the pad is characterized (`2AMLogic/sky130-io-ring#7`),
 every claim that consumes a device AC timing
 rests on an assumption this spec has not met. Target-spec rows 1, 11, 12, 14 and

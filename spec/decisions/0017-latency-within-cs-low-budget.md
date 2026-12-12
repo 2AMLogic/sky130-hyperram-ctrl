@@ -9,7 +9,8 @@ rows 4, 9 and 10 on [0011's Industrial Plus basis](0011-tcsm-thermal-basis.md).
 The controller configuration target is 3–16 base clocks in both latency
 modes ([0005](0005-protocol-coverage.md)). At 50 MHz, verify memory
 transactions across that range under the 1.00 µs CS#-low limit. At 25 MHz,
-the limit caps issued memory transactions at 9 base clocks.
+the fallback design target is to fit through base count 9. Count 9 fails
+the read budget in the current implementation (see measurements below).
 
 | CK rate | CK period | Programmed `cfg_tcsm` at nominal period | Target maximum base count for memory traffic | Maximum doubled count |
 |---|---:|---:|---:|---:|
@@ -32,12 +33,35 @@ burst can split only after making progress. At 25 MHz, a base count of 15
 can require 30 periods (1.20 µs) before the first data beat, so reissuing the
 rest of the burst cannot make that configuration fit.
 
+## Pin reference for the first byte
+
+Number both edges of CK at the device, starting with the first rising edge
+after CS# falls as edge 1. CA1 is the second 16-bit command/address word.
+Its low byte, CA[23:16], is captured on falling edge 4. Start counting
+there, while the final two CA bytes are still to come. For a base count
+`B`, let `L = B` for variable mode with RWDS low during CA and `L = 2B`
+for variable mode with RWDS high or fixed mode. Latency expires on falling
+edge `4 + 2L`. Check the pins against these edges independently of the
+model's latency counter.
+[HyperBus Rev. \*H, §5.2 and figs. 9.4–9.5, 9.7–9.8](../device-model-params.md#source-and-provenance)
+
+| Operation | First byte A, rising CK edge `5 + 2L` | Next byte B, following falling CK edge |
+|---|---|---|
+| Read (memory or register) | Device launches A and the first rising data strobe from this edge. Observe DQ after tCKD and RWDS after tCKDS, with the specified DQ/RWDS skew | Device launches B and falling RWDS. Check captured payload and host completion |
+| Memory write | Device samples A and its mask on this edge. Both must meet tIS/tIH at the device | Device samples B and its mask with the same setup and hold |
+
+At base 4, the first byte uses rising edge 13 for single latency and 21
+for doubled latency. A first byte on edge 9 or 17 respectively is two
+clocks early. [CR0 writes](../target-spec.md#row-7-cr0-write) follow the
+separate zero-latency rule.
+
 ## Verification boundary
 
 At 50 MHz, check that each base count from 3 through 16 round-trips through
 the latency register and takes effect for reads and memory-space writes
-with a model configured to match. Verify the observed first-data beat, data
-and completion in variable mode with RWDS low and high, and in fixed mode.
+with the same base count configured on the device. Grade the first byte
+against the pin reference above, then check data and completion in variable
+mode with RWDS low and high, and in fixed mode.
 At 25 MHz, check counts 3 through 9 with the same mode coverage.
 
 At each rate, program the budget above and exercise a single 32-bit memory
@@ -46,7 +70,8 @@ write and a single 32-bit memory read at the maximum base count (16 at
 high. For each case, check the doubled count, data and completion. Require
 a full CS#-low pulse of at most 1.00 µs with no `tcsm_small` indication.
 Also check all pulses in long read and write bursts, including reissues.
-At 25 MHz, the 9-clock ceiling applies to reads and memory-space writes.
+Qualify a configuration for use only after both directions pass. At 25 MHz,
+include the adjacent count 8 when testing the count-9 target.
 Grade the zero-latency CR0 transfer separately under
 [row 7](../target-spec.md#row-7-cr0-write).
 
@@ -60,19 +85,40 @@ four bits, which cannot represent 16. The FSM's five-bit `n_total` also
 cannot represent the required 32 clocks for doubled count 16. Both endpoints
 need implementation and passing regressions where the rate permits them.
 
-An Icarus run using the [controller bench](../../verification/ctrl/hrbench.py)
-at the nominal periods measured the same results in both doubled modes.
+The [RTL counter](../../rtl/hyperram_ctrl/hr_cmd_fsm.v) and
+[device model](../../verification/hyperram_model/model.py) both start from
+the first CA clock. In a zero-delay Icarus run at 50 MHz and base count 4,
+the controller presented the first write byte on edge 9 with RWDS low
+during CA and edge 17 with doubled latency. A matching readback can pass
+with this shared two-clock error. Earlier nominal one-beat measurements
+with this model are retained below. All four write pulses include early
+data, so their durations alone cannot qualify the configurations.
 
-| Rate and base count | One-beat write CS# low | One-beat read CS# low |
+| Rate and base count, doubled latency | Write CS# low | Read CS# low |
 |---|---:|---:|
 | 50 MHz, 15 | 0.68 µs | 0.78 µs |
 | 25 MHz, 9 | 0.88 µs | 0.96 µs |
 | 25 MHz, 10 | 0.96 µs | 1.04 µs |
 | 25 MHz, 15 | 1.36 µs | 1.44 µs |
 
-The 25 MHz boundary at count 9 has 40 ns of nominal read margin in this
-zero-delay bench. The current RTL raises `tcsm_small` there with the
-22-clock budget even though the measured pulse fits. The measurements
-establish the nominal boundary and expose an open implementation check.
-Row 9 still needs passing boundary and reset-default evidence. The reset
-default repair is tracked in #255.
+For the budget recheck, the [controller bench](../../verification/ctrl/hrbench.py)
+ran one 32-bit memory read at 25 MHz with `cfg_tcsm = 22`. In the second
+run the device launched read byte A and its strobe from rising edge
+`5 + 2L`, retaining the bench output delays and the original RTL.
+The payload returned correctly in both doubled modes (fixed and variable
+with RWDS high). Times cover the entire CS#-low pulse.
+
+| Base count | First-byte CK edge, model → CA1 reference | Read CS# low, original model | Read CS# low, CA1 reference |
+|---:|---:|---:|---:|
+| 8 | 33 → 37 | 0.88 µs | 0.96 µs |
+| 9 | 37 → 41 | 0.96 µs | **1.04 µs** |
+| 10 | 41 → 45 | 1.04 µs | 1.12 µs |
+
+At count 9 the extra two periods add 80 ns and the read exceeds the
+1.00 µs limit by 40 ns. The RTL raised `tcsm_small` even in the original
+0.96 µs run. That run used early data and cannot establish a false alarm. Count 8 fits this nominal single-read pulse.
+Its write timing, status and reissue checks still need to pass before it
+can be used. The count-9 target requires a passing read and write with
+the correct first-data edges. [Latency repair #257](https://github.com/2AMLogic/sky130-hyperram-ctrl/issues/257)
+tracks the counter, model and budget regression. The reset-default repair
+is tracked in #255.

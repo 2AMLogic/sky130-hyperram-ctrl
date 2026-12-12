@@ -48,7 +48,8 @@ issue #2):
 **C1, input slew rate. Open.**
 
 Every AC timing in the device interface assumes an input slew of **2 V/ns**,
-and a single-ended CK is allowed **≥ 1 V/ns**. The pad's achievable slew into
+including single-ended CK. The **1 V/ns** CK electrical minimum alone
+cannot qualify the tabulated AC timings. The pad's achievable slew into
 the real load is unmeasured, and io-ring's proposed GE.3 implies only a 0.59 V/ns floor at its slow
 corner. The write-up is
 [../pad-interface.md](../pad-interface.md), section C1.
@@ -69,7 +70,7 @@ corner. The write-up is
   2026-11-15 with the finding that the pad liberty gives delay arcs but no
   fast-corner figure at this voltage class, so liberty alone cannot close C1.
 - **What passes.** Case 1 requires measured minima of 2.06 V/ns for data
-  and write mask, 1 V/ns for single-ended CK and 2 V/ns for CS#, plus
+  and write mask and 2 V/ns for both single-ended CK and CS#, plus
   passing pin timing at all 75 corners. Case 2 requires device timing
   characterized for below-floor waveforms, including a CS#-to-RWDS bound
   for below-floor CS#, passing pin checks at the required rates, and an

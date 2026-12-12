@@ -63,7 +63,7 @@ Row ids in the third column are `io-ring.md`'s own (`SUP.n`, `GF.n`, `GE.n`,
 | CK output | output-only pad | **GF.1** fallback keeps output-only and input-only variants; the target GPIO covers it | **fit** |
 | CS#, RESET# | output-only pads | as above | **fit** |
 | Drive strength | enough for a short board trace at 50 MHz, fixed by SPICE at a stated load | **GE.1** VOH ≥ VDDIO − 0.4 V at IOH = −4 mA and **GE.2** VOL ≤ 0.4 V at IOL = 4 mA, both at corner ss / 125 °C / VDDIO 2.97 V / VDD 1.62 V. Fallback ±2 mA; stretch ±8 mA in a selectable strong mode. **GF.4** one fixed strength in the target, selectable drive is stretch | **fit, and the placeholder is resolved.** This row previously carried "placeholder: 10 pF, to be replaced" — io-ring characterizes into **10 pF**, the same load, so the two specs agree on the load by convergence rather than by assumption. 4 mA at the slow/hot/low corner is a figure we can design against. Still a target: `measurements/` is empty |
-| Edge rate / input slew seen by the device | the device's AC timings **assume an input slew rate of 2 V/ns** (`device-model-params.md`, Table 9.1 note 1); a single-ended CK is allowed ≥ 1 V/ns (Table 9.3 note 1) | **GE.3** tr/tf (20–80 % of VDDIO) ≤ 3 ns into 10 pF at ss / 125 °C / 2.97 V, fallback ≤ 5 ns; **GE.4** tr/tf ≥ 0.8 ns into 10 pF at ff / −40 °C / 3.63 V | **C1 open.** GE.3 implies a slow-corner floor of 0.59 V/ns. The acceptance floors are 2.06 V/ns for DQ and write RWDS, 2 V/ns for CS# and 1 V/ns for CK |
+| Edge rate / input slew seen by the device | the device's AC timings **assume an input slew rate of 2 V/ns** (`device-model-params.md`, Table 9.1 note 1); a single-ended CK is allowed ≥ 1 V/ns (Table 9.3 note 1) | **GE.3** tr/tf (20–80 % of VDDIO) ≤ 3 ns into 10 pF at ss / 125 °C / 2.97 V, fallback ≤ 5 ns; **GE.4** tr/tf ≥ 0.8 ns into 10 pF at ff / −40 °C / 3.63 V | **C1 open.** GE.3 implies a slow-corner floor of 0.59 V/ns. Case 1 requires 2.06 V/ns for DQ and write RWDS and 2 V/ns for both CS# and CK |
 | Maximum toggle rate | 50 MHz at the pins, 25 MHz fallback | **GE.9** 50 MHz into 10 pF on both the output and input paths at ss / 125 °C / low supplies, fallback 25 MHz | **fit, exactly.** Our target and fallback match GE.9's target and fallback, at the corner we care about. This is the single strongest point of agreement between the two specs |
 | Output delay and spread | pad-to-pin **minimum and maximum** over all ngspice corners, rise and fall separately, stated per cell | **GE.7** core-OUT-to-PAD 50 %–50 % ≤ 5 ns into 10 pF at ss / 125 °C / 2.97 V / 1.62 V; fallback ≤ 8 ns | **gap, narrowed and restated.** A maximum now exists at the slow corner. There is **no minimum, no fast-corner figure, and no rise/fall split**, so the spread — `max − min`, the only quantity read capture consumes — cannot be derived from it. A 5 ns ceiling is equally consistent with a spread of 0 ns or of 5 ns |
 | Input delay and spread | pin-to-core minimum and maximum, same corners, tracked on RWDS and DQ **separately** | **GE.8** PAD-to-core-IN 50 %–50 % ≤ 3 ns at ss / 125 °C / 2.97 V / 1.62 V; fallback ≤ 5 ns | **gap, same kind.** One-sided maximum, no minimum, and no statement that two instances of the cell match each other. For read capture the per-pin *matching* is more important than the absolute value |
@@ -103,9 +103,10 @@ single-ended CK, which is the clock this spec chose (decision 0001).
 
 For C1 use **2.06 V/ns** on DQ and write RWDS, the stricter 3.0 V-class
 minimum from the part datasheet used for the market comparison. The cited interface definition
-supplies the model's AC timings. Use its **2 V/ns** floor for CS# and
-**1 V/ns** minimum for single-ended CK. Use the loaded 20–80 % transition
-as the pad metric and record the swing and measurement band. The interface
+supplies the model's AC timings. Applying those figures directly requires
+**2 V/ns** for both CK and CS#. A 1.5 V/ns CK edge meets the electrical
+minimum and requires case 2 receiver characterization for setup and hold.
+Use the loaded 20–80 % transition as the pad metric and record the swing and measurement band. The interface
 definition does not specify that band or tabulate a 50 MHz input slew.
 [Infineon document 002-24692 Rev. *G, Table 25 and clock note 61, pp. 36–37](https://github.com/MJoergen/HyperRAM/tree/adeb1b645e2d1800249d77170d72a5bb2bce2bed/doc)
 
@@ -124,7 +125,7 @@ For a below-floor edge, 0014 §3 case 2 requires loaded waveforms and
 receiver timing characterized at the measured slew. C1 stays open without both.
 Ask io-ring#7 for the **minimum achieved rise and fall slew** at the selected
 drive setting and real load for DQ, write RWDS, CK and CS#, with the limiting
-corners and waveforms. Case 1 requires all three slew floors. A below-floor
+corners and waveforms. Check the applicable floor on each pin. A below-floor
 CS# waveform requires a characterized CS#-to-RWDS bound for row 10.
 [C1 acceptance criteria](decisions/0014-ratification-review-clarifications.md)
 
