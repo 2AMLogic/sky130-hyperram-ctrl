@@ -154,8 +154,8 @@ absorb either; one is settled and one is the ratified spec's rider):
    the shared rail to 2.97–3.60 V. Raised in
    [pad-interface.md](pad-interface.md).
 2. **Input slew rate: open, the rider.** All the AC timings above assume
-   **2 V/ns** into the device. The pad edge-rate target this spec is comparing
-   against is far slower than that over most of its corner space. See
+   **2 V/ns** into the device. The pad edge-rate targets leave its achieved floor
+   unmeasured. C1 uses 2.06 V/ns for 3.0 V-class data and write mask. See
    [pad-interface.md](pad-interface.md), the edge-rate row and conflict C1: it
    is the ratified spec's single named rider (decision
    [0013](decisions/0013-ratification-with-c1-rider.md)).

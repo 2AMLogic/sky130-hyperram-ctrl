@@ -46,29 +46,18 @@ clock-to-output difference `δ` — so it is 90° only at 50 % input duty with
 matched paths. The record then states that the interface "depends on a consumer
 phase window that is not recorded in `DR-009`".
 
-**This repo records that window.** [clock-phase-requirement.md](clock-phase-requirement.md)
-bounds it: at 50 MHz the write path tolerates `d` anywhere in 1.0–9.0 ns
-(18°–162°, i.e. 90° ± 72°) before the pad, core-skew and jitter terms are
-subtracted, losing 18° per ns of those terms; 9°–171° at 25 MHz and 36°–144° at
-100 MHz. It also works the `180·D` case directly: at D = 45 % the phase is 81°,
-which lies inside the window at all three clocks and costs 1.0 / 0.5 / 0.25 ns
-of budget at 25 / 50 / 100 MHz. So the `180·D` dependence `DR-010` flags is
-**tolerable at 25 and 50 MHz** and is where accuracy starts to matter only at
-the 100 MHz stretch.
-
-Two consequences for this spec, neither of which relaxes a row:
-
-1. Our requirement on a phase source is a **window, not a 90° point**. A source
-   that is only roughly a quarter period satisfies the 50 MHz target.
-2. The term that cannot be bounded yet is the **pad** term `e_pad`, not the
-   clock term — see [pad-interface.md](pad-interface.md).
-
-Supplied upstream on their #332 so the proposal has the input it says it lacks.
+At 50 MHz the shortest DDR beat permits a nominal CK delay of 1–8 ns
+(18°–144°) before pad mismatch, core skew and relative jitter. Each ns of
+uncertainty removes 18° at each end. The 25 and 100 MHz windows are 9°–153°
+and 36°–126°. With the proposed 180·D° phase, the later 99° edge leaves
+6.0, 2.5 and 0.75 ns for the combined uncertainty at 25, 50 and 100 MHz.
+The pad contribution still needs characterization.
+[Phase derivation and worked checks](clock-phase-requirement.md)
 
 ## Gap filings
 
 - `2AMLogic/sky130-pll#332` — the three clock-interface gaps from this repo.
   **Open, `loom:operator`**: awaiting the operator ruling that `DR-009` /
-  `DR-010` are proposed against. Updated with the phase window above.
+  `DR-010` are proposed against. The current consumer limits are derived above.
 - `2AMLogic/sky130-pll#232` — `CLK` was the raw VCO node. Open; materially
   progressed by `DR-008` and their PR #302.

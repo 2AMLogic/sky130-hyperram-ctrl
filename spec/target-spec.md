@@ -28,7 +28,9 @@ is decision [0014](decisions/0014-ratification-review-clarifications.md).
 - **Core STA**: every `sky130_fd_sc_hd` liberty corner shipped by the pinned
   PDK (tt/ff/ss at the shipped voltage and temperature points) is run and
   recorded; **pass/fail is decided by the eight whose supply is inside
-  1.62–1.98 V**, the rest are reported only (decision 0014). `clk` and
+  1.62–1.98 V**, the rest are reported only (decision 0014). Those eight
+  leave slow-process hot/low-voltage timing and operation above +100 °C
+  ungraded by core STA. `clk` and
   `hb_rwds_i` are graded as asynchronous clock groups (decision 0014).
 - **ngspice** (pads, delay element): process tt/ff/ss/fs/sf, temperature
   −40 … +125 °C (proposed in #2; recorded here as a decision, not an
@@ -49,21 +51,21 @@ written analysis.
 
 | # | Parameter | Target | Fallback | Stretch | Proof | Corners |
 |---|---|---|---|---|---|---|
-| 1 | Bus clock | 50 MHz (100 MB/s) | 25 MHz | 100 MHz | STA + SPICE pad timing | all core + all ngspice |
+| 1 | Bus clock | 50 MHz (100 MB/s peak) | 25 MHz (50 MB/s peak) | 100 MHz | STA + SPICE pad timing | all core + all ngspice |
 | 1a | Clock output | single-ended CK, CK# not driven (decision 0001) | same | differential CK/CK# | REV + pad table | n/a |
 | 2 | I/O voltage class | 3.3 V-class I/O (decision 0002, amended by [0010](decisions/0010-io-supply-window-bounded-by-device-vccq.md)) | — | 1.8 V-class devices | REV of pad cells vs [pad-interface.md](pad-interface.md) | I/O supply 2.97–3.60 V (decision 0010) |
 | 3 | Command/address | 48-bit CA over 3 CK cycles (6 bytes, DDR) | same | same | CT | n/a (functional) |
 | 4 | Latency | variable latency with RWDS-signalled extra latency (initial latency ×2 when RWDS high during CA); fixed latency selectable by configuration | fixed latency only | same | CT | functional + STA at 25/50 MHz |
 | 5 | Bursts | linear, any length up to the CS-low limit | single word | wrapped bursts | CT | functional |
 | 6 | Write mask | RWDS as per-byte mask on writes | whole-word writes only | same | CT | functional |
-| 7 | Register space | read/write of the even device register words (ID0, CR0) via the CA address-space bit; odd words (ID1, CR1) are not host-addressable (decision 0007) | read only | same | CT | functional |
+| 7 | Register space | read/write of the even device register words (ID0, CR0) via the CA address-space bit; odd words ID1 and CR1 are unreachable. See [0015](decisions/0015-v1-register-access-consequences.md) for identification, refresh and low-power consequences of decision 0007 | read only | same | CT | functional |
 | 8 | Reset / power-up | from core-reset release the controller holds CS# high and RESET# low until its first clock then high, and makes no access until a configured power-up interval has elapsed; the interval is a register (default at least tVCS, 150 µs), not hardcoded. Before the core supply is up the board holds RESET# low and CS# high, and must have device VCC and VCCQ at 2.70 V or more by core-reset release (decision 0014, section 4) | fixed interval | same | CT | functional |
-| 9 | Max CS-low time | controller splits or terminates transactions so CS# never stays low longer than the model's **`tCSM`**, enforced by a down-counter that ends the burst and re-issues the remainder. The counter is sized from `tCSM`, not from a literal in this row. Default **1.00 µs** (50 CK periods at 50 MHz, 25 at 25 MHz) on an *Industrial Plus* basis; `tCSM` is **not published** for the −40…+125 °C (*Extended*) range this spec's corners use, and because the bound tightens as temperature rises, 1.00 µs is **not** conservative at +125 °C. So this row is covered to +105 °C and **not covered at +125 °C** (decision [0011](decisions/0011-tcsm-thermal-basis.md)); see [device-model-params.md](device-model-params.md) and [decisions/0004](decisions/0004-pvt-corner-set.md) | same | same | CT with model that flags violation | functional + clock period corners; covered to +105 °C, not at +125 °C (decision 0011) |
+| 9 | Max CS-low time | controller splits or terminates transactions so CS# never stays low longer than the model's **`tCSM`**, enforced by a down-counter that ends the burst and re-issues the remainder. The counter is sized from `tCSM`, not from a literal in this row. Default **1.00 µs** (50 CK periods at 50 MHz, 25 at 25 MHz) on an *Industrial Plus* basis; `tCSM` is **not published** for the −40…+125 °C (*Extended*) range this spec's corners use, and because the bound tightens as temperature rises, 1.00 µs is **not** conservative at +125 °C. So this row is covered to +105 °C and **not covered at +125 °C** ([0011](decisions/0011-tcsm-thermal-basis.md) also records the 64-clock RTL reset and the bench evidence gap); see [device-model-params.md](device-model-params.md) and [decisions/0004](decisions/0004-pvt-corner-set.md) | same | same | CT with model that flags violation | functional + clock period corners; covered to +105 °C, not at +125 °C (decision 0011) |
 | 10 | RWDS extra latency | controller samples RWDS during CA and doubles latency when asserted; sampling point is tied to CK, not the delayed strobe | same | same | CT | functional |
 | 11 | Read capture | fixed, PVT-margined strobe delay; decision 0003 | 25 MHz with wider eye | calibrated delay line | SPICE + STA (see below) | all ngspice |
 | 12 | Read-capture margin | ≥ 20 % of the nominal half-period (a fixed 2 ns at 50 MHz) setup and hold at the capturing flop after worst-corner delay spread; the half-period is the only denominator, and the 20 % figure is ratified as proposed (decision [0003](decisions/0003-read-capture.md)). The hold bound takes the half-period at its minimum (9 ns at 50 MHz, 45–55 % duty). The budget, and what it shows on current evidence, is decision [0014](decisions/0014-ratification-review-clarifications.md) | ≥ 20 % at 25 MHz (4 ns) | n/a | SPICE pad+delay sweep, then STA | all ngspice, all liberty |
 | 13 | Calibration failure | not applicable in v1 (no calibration). If a later calibrated mode is added: fall back to the fixed tap and raise a status bit | same | status bit + interrupt | CT | functional |
-| 14 | Write path | DDR outputs from the core clock; CK output is data-launch clock delayed by a quarter period (90°) so CK edges centre in the data eye, as the device interface requires for writes | CK = data launch clock, shift by one inverter chain | n/a | SPICE pad output timing + STA | all |
+| 14 | Write path | DDR outputs from the core clock; CK output is data-launch clock delayed by a quarter period (90°) for nominal eye centring. Grade each edge against the shortest beat and [the write-phase window](clock-phase-requirement.md) | CK = data launch clock, shift by one inverter chain | n/a | SPICE pad output timing + STA | all |
 | 15 | Host interface | Wishbone-class 32-bit, pipelined, with ack-based back-pressure | same | AXI-class | CT | functional |
 | 16 | Host bursts | burst via incrementing address cycles; back-pressure by stall of ack, controller never drops data | single beat | AXI bursts | CT | functional |
 | 17 | Area | ≤ 0.10 mm² core (budget, ratified as proposed) | none | none | OpenROAD report | typ |
@@ -103,8 +105,8 @@ the fast/min-corner coverage gap above is not closed by it. See
 the full decision-0004 corner set (process tt/ff/ss/fs/sf, −40/27/125 °C,
 1.62/1.80/1.98 V; 45 corners, every one simulated) is **monotonic in tap
 count at every corner, rise and fall**, with a per-tap min/max spread of
-≈2.63–3.03 across corners; tap 7 spans ≈4.1–11.0 ns rise against the 10 ns
-bit time at 50 MHz. Record:
+≈2.63–3.03 across corners; tap 7 spans ≈4.1–11.0 ns on rising edges. Row 12
+grades capture against the 9 ns minimum beat at 50 MHz. Record:
 [sim/delay-chain/records/RECORD.md](../sim/delay-chain/records/RECORD.md)
 (raw `klt sim` report committed beside it). The figures are schematic-level:
 the cell netlist carries no parasitics of any kind, so layout RC is still

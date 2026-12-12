@@ -63,7 +63,7 @@ Row ids in the third column are `io-ring.md`'s own (`SUP.n`, `GF.n`, `GE.n`,
 | CK output | output-only pad | **GF.1** fallback keeps output-only and input-only variants; the target GPIO covers it | **fit** |
 | CS#, RESET# | output-only pads | as above | **fit** |
 | Drive strength | enough for a short board trace at 50 MHz, fixed by SPICE at a stated load | **GE.1** VOH ≥ VDDIO − 0.4 V at IOH = −4 mA and **GE.2** VOL ≤ 0.4 V at IOL = 4 mA, both at corner ss / 125 °C / VDDIO 2.97 V / VDD 1.62 V. Fallback ±2 mA; stretch ±8 mA in a selectable strong mode. **GF.4** one fixed strength in the target, selectable drive is stretch | **fit, and the placeholder is resolved.** This row previously carried "placeholder: 10 pF, to be replaced" — io-ring characterizes into **10 pF**, the same load, so the two specs agree on the load by convergence rather than by assumption. 4 mA at the slow/hot/low corner is a figure we can design against. Still a target: `measurements/` is empty |
-| Edge rate / input slew seen by the device | the device's AC timings **assume an input slew rate of 2 V/ns** (`device-model-params.md`, Table 9.1 note 1); a single-ended CK is allowed ≥ 1 V/ns (Table 9.3 note 1) | **GE.3** tr/tf (20–80 % of VDDIO) ≤ 3 ns into 10 pF at ss / 125 °C / 2.97 V, fallback ≤ 5 ns; **GE.4** tr/tf ≥ 0.8 ns into 10 pF at ff / −40 °C / 3.63 V | **conflict — see below.** GE.3's ceiling is far slower than 2 V/ns — **~3.4×** too slow at the slow corner. This row was written as a "fit" earlier in this same pass and is corrected here |
+| Edge rate / input slew seen by the device | the device's AC timings **assume an input slew rate of 2 V/ns** (`device-model-params.md`, Table 9.1 note 1); a single-ended CK is allowed ≥ 1 V/ns (Table 9.3 note 1) | **GE.3** tr/tf (20–80 % of VDDIO) ≤ 3 ns into 10 pF at ss / 125 °C / 2.97 V, fallback ≤ 5 ns; **GE.4** tr/tf ≥ 0.8 ns into 10 pF at ff / −40 °C / 3.63 V | **C1 open.** GE.3 implies a slow-corner floor of 0.59 V/ns. The 3.0 V-class acceptance floor is 2.06 V/ns for DQ and write RWDS |
 | Maximum toggle rate | 50 MHz at the pins, 25 MHz fallback | **GE.9** 50 MHz into 10 pF on both the output and input paths at ss / 125 °C / low supplies, fallback 25 MHz | **fit, exactly.** Our target and fallback match GE.9's target and fallback, at the corner we care about. This is the single strongest point of agreement between the two specs |
 | Output delay and spread | pad-to-pin **minimum and maximum** over all ngspice corners, rise and fall separately, stated per cell | **GE.7** core-OUT-to-PAD 50 %–50 % ≤ 5 ns into 10 pF at ss / 125 °C / 2.97 V / 1.62 V; fallback ≤ 8 ns | **gap, narrowed and restated.** A maximum now exists at the slow corner. There is **no minimum, no fast-corner figure, and no rise/fall split**, so the spread — `max − min`, the only quantity read capture consumes — cannot be derived from it. A 5 ns ceiling is equally consistent with a spread of 0 ns or of 5 ns |
 | Input delay and spread | pin-to-core minimum and maximum, same corners, tracked on RWDS and DQ **separately** | **GE.8** PAD-to-core-IN 50 %–50 % ≤ 3 ns at ss / 125 °C / 2.97 V / 1.62 V; fallback ≤ 5 ns | **gap, same kind.** One-sided maximum, no minimum, and no statement that two instances of the cell match each other. For read capture the per-pin *matching* is more important than the absolute value |
@@ -101,40 +101,30 @@ timings — every tIS, tIH, tCKD, tDSS figure this spec consumes — "assume an
 input slew rate of 2 V/ns". Table 9.3 note 1 (p. 33) allows ≥ 1 V/ns for a
 single-ended CK, which is the clock this spec chose (decision 0001).
 
-Against io-ring's GE.3, taking 20–80 % of a 2.97 V swing (1.78 V) as the
-measurement band:
+For C1 use **2.06 V/ns** on DQ and write RWDS, the stricter 3.0 V-class
+minimum in the public market comparison. The cited interface definition
+supplies the model's AC timings. Its single-ended CK minimum is **1 V/ns**,
+also given in the comparison's clock note. Use the loaded 20–80 % transition
+as the pad metric and record the swing and measurement band. The interface
+definition does not specify that band or tabulate a 50 MHz input slew.
+[Infineon document 002-24692 Rev. *G, Table 25 and clock note 61, pp. 36–37](https://github.com/MJoergen/HyperRAM/tree/adeb1b645e2d1800249d77170d72a5bb2bce2bed/doc)
 
-| Corner / bound | tr,tf (20–80 %) | Implied slew | vs. 2 V/ns |
-|---|---|---|---|
-| GE.3 target, ss / 125 °C / 2.97 V | ≤ 3 ns | ≥ 0.59 V/ns (a guaranteed floor, not an estimate) | **~3.4× too slow if the floor is the actual** |
-| GE.3 fallback | ≤ 5 ns | ≥ 0.36 V/ns (a floor, not an estimate) | ~5.6× too slow **if the floor is the actual** |
-| GE.4 minimum, ff / −40 °C / 3.63 V | ≥ 0.8 ns | ≤ 2.72 V/ns (a ceiling, not an estimate) | not established: a ceiling cannot show the pad meets 2 V/ns anywhere |
+| io-ring proposal into 10 pF | 20–80 % transition | Implied slew at that corner |
+|---|---:|---:|
+| GE.3 target, ss / +125 °C / 2.97 V | ≤ 3 ns | ≥ 0.594 V/ns |
+| GE.3 fallback at the same corner | ≤ 5 ns | ≥ 0.356 V/ns |
+| GE.4, ff / −40 °C / 3.63 V | ≥ 0.8 ns | ≤ 2.723 V/ns |
 
-To reach 2 V/ns at 2.97 V the pad would need 20–80 % in ≤ 0.89 ns — which all
-but collides with GE.4's ≥ 0.8 ns floor at the *fast* corner, leaving a
-0.80–0.89 ns window across the whole PVT space. A single fixed-strength pad into
-10 pF will not hold that.
+At 2.97 V the 2.06 V/ns floor needs both edges within **0.865 ns**
+(`0.6 × 2.97 / 2.06`). GE.3 permits a much slower pad. GE.4 is a
+fast-corner edge-time minimum at a different rail. Neither establishes the
+slowest achievable slew across the 75 consumer corners.
 
-Two things keep this from being a hard contradiction, and both are honest gaps
-rather than escapes:
-
-1. **The measurement band is not stated.** The source says "2 V/ns" without
-   naming the fraction of swing it is measured over; io-ring's GE.3/GE.4 use
-   20–80 %. The ratio above is therefore approximate, not exact.
-2. **The figure is not tabulated at 50 MHz.** Table 9.1's columns are
-   200 / 166 / 133 / 100 MHz only, and 2.0 V/ns is listed for all of them. There
-   is no 50 MHz column, so **nothing read says what slew a 50 MHz bus needs.**
-   It is plausible that a slower edge is fine at 50 MHz — the setup/hold windows
-   are proportionally far larger — but that is an inference, not a cited value,
-   and this spec does not get to assume it.
-
-**Resolving it is an experiment, not an argument**: characterize the pad's
-actual slew into the real load, then show the write-path setup/hold still closes
-at 50 MHz with that slew, against a model whose tIS/tIH are the 100 MHz column
-values. Until then, every write-timing claim in this repo rests on a slew
-assumption it has not met. This is the strongest argument yet that the pad
-characterization is on the critical path, and it is now reason **(5)** in the
-ask below.
+Use the threshold-waveform route in 0014 §3 case 2 for closure planning.
+Ask io-ring#7 for the **minimum achieved rise and fall slew** of each driven
+signal at the selected drive setting and real load, with the limiting corner
+and waveforms. Case 1 becomes available if those measurements establish both
+floors. [C1 acceptance criteria](decisions/0014-ratification-review-clarifications.md)
 
 **Status: open.** C1 is the single named rider of the ratified spec (decision
 [0013](decisions/0013-ratification-with-c1-rider.md)). Target-spec rows 1, 11, 12,
@@ -169,8 +159,7 @@ separate rails do not meet the device's input-level limit (VIH max
 
 ## The ask, restated
 
-The four open gaps are now narrower and more specific than "no pad data". In
-priority order for this controller:
+The controller needs the following characterization from io-ring.
 
 1. **Pad-to-pad delay matching** between two instances of the GPIO cell, over
    the corner set — the `e_pad` term. Nothing upstream bounds it today.
@@ -179,13 +168,13 @@ priority order for this controller:
 3. **Output-enable timing**, OE-to-valid and OE-to-Hi-Z, min and max.
 4. **Supply-sequencing consequence** for a pad that must hold a reset level
    before the core supply is up.
-5. **Achievable output slew rate** into the real load, across the corner set —
-   not just the tr/tf ceiling of GE.3 but what the pad actually does, because
-   conflict **C1** above means the device's whole AC timing set is predicated on
-   a slew this pad may not reach.
+5. **Loaded edge-rate floor for C1.** Report the worst rise and fall
+   separately for DQ, write RWDS and CK at the chosen drive setting over all
+   75 corners. Include load, supply, 20–80 % transition time and waveform for
+   the limiting corners.
 
 (1) and (2) are what read capture consumes; a controller cannot close timing at
-the pins against a one-sided ceiling. All four are now *characterizable* — the
+the pins against a one-sided ceiling. The pad quantities are now *characterizable* — the
 cell is netlisted and drawn, so they are ngspice runs against an existing
 netlist rather than requests for a cell that does not exist.
 

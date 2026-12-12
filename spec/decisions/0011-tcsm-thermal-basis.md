@@ -66,17 +66,24 @@ Why the other two options were rejected:
   an open gap is now an explicit coverage limit: the +125 °C point was never
   shown to hold for `tCSM`, and the spec says so instead of leaving it to be
   inferred.
-- **Verification.** The row 9 bench,
-  `verification/ctrl/test_row09_max_cs_low.py`, proves enforcement against the
-  model's `tCSM` parameter. A result at +125 °C must not be recorded as
-  covering row 9. Every other row still verifies at +125 °C.
+- **Catalog limit.** The v1 row 9 guarantee ends at +105 °C. A deployment
+  requiring a +125 °C rating needs its own documented limit. The temperature
+  range of the pad and chain simulations supplies no retention evidence.
+- **Reset and verification gap.** At 50 MHz, 1.00 µs allows 50 elapsed CK
+  periods. The [RTL](../../rtl/hyperram_ctrl/hyperram_ctrl.v) resets
+  `cfg_tcsm` to `TCSM_DEFAULT = 64` (1.28 µs of counter ticks). The
+  [row 9 bench](../../verification/ctrl/test_row09_max_cs_low.py) programs
+  the counter against placeholder model timings. Its rule reserves three
+  clocks for transaction overhead, giving 47 programmed clocks for a 50-clock
+  limit (22 for 25 clocks at 25 MHz). The proof still needed is a reset-default
+  transaction test against the sourced 1.00 µs limit, measuring the entire
+  CS#-low pulse. A passing test after programming the counter establishes
+  burst splitting under that configuration only.
 - **A smaller figure is a configuration value, not a redesign.** The
   controller's CS#-low budget is the configuration register `cfg_tcsm`,
   counted in core clocks (`rtl/hyperram_ctrl/hyperram_ctrl.v`, read at
   `64a99ca`). A sourced *Extended* figure, when one exists, is transcribed
   into [../device-model-params.md](../device-model-params.md) and recorded by a
   new decision that amends this one.
-- **A deployment that needs +125 °C** must supply its own *Extended*-basis
-  `tCSM`. This spec provides none and makes no claim for it.
 - **Reopens** on publication of an *Extended* figure in the public interface
   definition, or on a decision to drop the +125 °C point from 0004.

@@ -46,6 +46,16 @@ whose supply lies in 1.62–1.98 V** (`ff_100C_1v65`, `ff_100C_1v95`,
 SPICE is graded at all of its corners (45 core-only, 75 with a pad cell,
 decision [0012](0012-corner-set-tie-breaks.md)).
 
+**Core coverage limit.** The only in-window slow-process library is
+`ss_n40C_1v76`. The hottest shipped Liberty temperature is +100 °C.
+For rows 1, 4, 12, 14 and 19, passing the eight corners leaves the
+slow/hot/low-voltage core paths and the +125 °C core endpoint ungraded.
+The pre-layout `ss_100C_1v60` result is useful stress evidence at 20 mV
+below the core supply floor. It cannot establish setup and hold at
++125 °C or bound every path at 1.62 V without a demonstrated dependence
+on supply and temperature. Full-range closure needs characterized libraries
+or validated bounds for the missing combinations.
+
 ### One grading rule per affected row
 
 | Row | Graded by | Corners that decide it |
@@ -78,46 +88,64 @@ ratified. This record fixes the two values that sentence left open:
 The data-valid window tDV is a cross-check on the eye and never a
 denominator. The wording in `device-model-params.md` is corrected to say so.
 
-Let d be the delay from the device's RWDS edge to the capture flop's clock pin,
-minus the same pin-to-flop delay of DQ. d is the chain plus the tap mux plus
-the pad-to-pad mismatch. Over all corners:
+For each RWDS edge let `a_min, a_max` be its tap-node delay extrema across
+the 45 core SPICE corners in [taps.csv](../../sim/delay-chain/records/taps.csv).
+For a first calculation, let `x ≥ 0` be a constant additional strobe delay
+relative to DQ after the tap. Reserve a separate one-sided `e_pad = 0.20 ns`
+for RWDS/DQ pad mismatch, the proposal in [pad-interface.md](../pad-interface.md).
+With `tDSS = tDSH = 0.80 ns` carried from the 100 MHz column, the **same x**
+must meet both inequalities on each edge:
 
-- **setup:** d_min ≥ M + tDSS + e_pad + t_su
-- **hold:** d_max ≤ P_min − M − tDSH − e_pad − t_h
+```
+x ≥ M + tDSS + e_pad + t_su − a_min
+x ≤ P_min − M − tDSH − e_pad − t_h − a_max
+```
 
-with tDSS = tDSH = 0.80 ns (100 MHz column, carried as an assumption: no 50 or
-25 MHz column exists), e_pad = 0.20 ns (the proposal in
-[../pad-interface.md](../pad-interface.md), bounded by nothing upstream), and
-t_su, t_h the capture flop's own terms, not yet measured (taken as 0 below, so
-every result below is optimistic). From the committed
-[`taps.csv`](../../sim/delay-chain/records/taps.csv), minimum and maximum
-over rise, fall and all 45 corners, **at the tap node, before the mux and the
-pads**, tap 0 to 7 span 0.5090–1.4779, 0.9926–2.9525, 1.4759–4.4270,
-1.9614–5.9019, 2.4466–7.3764, 2.9318–8.8503, 3.4159–10.3243 and
-3.8938–11.7813 ns (spreads 0.9689, 1.9599, 2.9511, 3.9405, 4.9298, 5.9185,
-6.9084, 7.8875 ns). A constant extra strobe-only delay x ≥ 0 (mux and pad
-terms) shifts a tap's range; the tap fits when its spread is within the
-allowed spread and x lies in the stated interval:
+The [routed netlist](../../layout/records/hyperram_ctrl.routed.v) maps rising
+RWDS to the resettable first-byte flops (e.g. `u_cap/_951_`) and falling RWDS
+through an inverter to the enabled ring flops (e.g. `u_cap/_916_`). Both
+cells sample on a rising CLK pin. In the pinned open_pdks
+`f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7` library, take the largest entry
+of the D-pin `rise_constraint` and `fall_constraint` tables across both data
+polarities, all tabulated CLK/D transition pairs and the eight grading
+corners, separately for `setup_rising` and `hold_rising`. The four maxima
+occur at `ss_n40C_1v76`; the numbers below are in ns.
 
-| Rate | Window for d (min / max) | Allowed spread | Best candidates | Result on committed evidence |
-|---|---|---|---|---|
-| 50 MHz | ≥ 3.00 ns / ≤ 6.00 ns | 3.00 ns | tap 2: x in 1.524–1.573 ns. Tap 1: x in 2.007–3.047 ns. Tap 0: x in 2.491–4.522 ns | **does not close on committed evidence.** Tap 3 (spread 3.9405) and every higher tap exceed the allowed 3.00 ns by spread alone, so no added delay rescues them. Taps 0–2 fit by spread only if the mux and pads add 1.5–2.5 ns or more of strobe-only delay that tracks the chain across PVT within 0.05 ns (tap 2), 1.04 ns (tap 1) or 2.03 ns (tap 0). That is unmeasured, and the tap-node chain alone is far short of it |
-| 25 MHz | ≥ 5.00 ns / ≤ 13.00 ns | 8.00 ns | tap 6: x in 1.584–2.676 ns. Tap 7: x in 1.106–1.219 ns | **closes only with extra delay.** Every tap fits by spread, but each needs strobe-only delay beyond the tap node (tap 6 at least 1.58 ns; tap 7, the longest, only a 0.11 ns window). Shorter taps need more added delay (tap 5 at least 2.07 ns, tap 4 2.55 ns) but have wider windows (2.08, 3.07 ns), so the choice is set by how much mux and pad delay is measured. That is unmeasured |
+| RWDS edge | Capture cell in sky130_fd_sc_hd | Setup | Hold |
+|---|---|---:|---:|
+| Rising | dfrtp_1 | 1.0027650 | 0.3191712 |
+| Falling | edfxtp_1 | 1.1748841 | 0.1177552 |
 
-Without e_pad the 50 MHz window is 2.80–6.20 ns (allowed spread 3.40 ns): tap
-2 then needs x in 1.324–1.773 ns, and tap 3 still exceeds the spread, so the
-conclusion is the same. A previous revision of this record used P = 10 / 20 ns
-in the hold bound, which gave windows of 3.00–7.00 and 5.00–15.00 ns and made
-tap 3 (50 MHz) and tap 7 (25 MHz) the candidates; that was the nominal
-half-period, not the minimum, and is withdrawn.
+Intersect the two edge intervals per tap. For example, tap 5 at 25 MHz has
+rise extrema 3.0999 and 8.2602 ns, and fall extrema 2.9318 and 8.8503 ns.
+The falling edge sets both bounds: `5 + 1.1748841 − 2.9318` and
+`13 − 0.1177552 − 8.8503`. The table gives the surviving common-delay
+intervals in ns, rounded inward to 0.001 ns. A dash means the lower bound
+exceeds the upper bound.
 
-**Assumptions awaiting measurement**, each named by what would supply it:
-the tap-mux delay (taps.csv is at the tap node); layout RC of the chain (no
-`klt pex` of it yet); pad input delay minimum and maximum and RWDS-to-DQ
-matching (io-ring `GE.8` is one-sided, nothing bounds matching; the ask is
-`2AMLogic/sky130-io-ring#7`); the capture flop's setup and hold; tDSS and tDSH
-and tCKD at 50 and 25 MHz (carried from the 100 MHz column); board trace skew
-between RWDS and DQ; the C1 slew.
+| Tap | 50 MHz | 25 MHz |
+|---:|---:|---:|
+| 0 | 3.666–4.299 | 5.666–11.299 |
+| 1 | — | 5.183–9.922 |
+| 2 | — | 4.699–8.455 |
+| 3 | — | 4.214–6.980 |
+| 4 | — | 3.729–5.505 |
+| 5 | — | 3.244–4.031 |
+| 6 | — | — |
+| 7 | — | — |
+
+**Pin timing is open at both rates.** At 50 MHz only tap 0 admits a common
+delay. At 25 MHz taps 0–5 admit one. Tap 7 would need at least 2.281 ns
+and at most 1.101 ns. None of the candidates works with zero added delay.
+
+For signoff, use the actual per-edge, per-corner delays of mux, clock buffers
+and falling-edge inverter, routed chain and DQ paths, board skew, and the
+loaded pad mismatch. Count each mismatch once. Apply the corresponding
+flop constraints at the measured pin slews, checking they lie within the
+characterized tables. The independent table extrema above are conservative
+within that grid. A constant-delay calculation cannot establish that real
+paths track across corners or rule out a solution with different delays on
+the two edges. The carried device timings and C1 also remain assumptions.
 
 **What reopens.** Decision 0003 already says the response to a 50 MHz miss is
 the 25 MHz fallback, not a calibrated line, and this table says 50 MHz does not
@@ -136,32 +164,31 @@ that SPICE consumes the same device AC timings. **Row 1 is conditional on C1
 with rows 11, 12, 14 and 19**, and is not met while C1 is open. Every list of
 conditional rows in `spec/` now reads **1, 11, 12, 14 and 19**.
 
-**What a closing measurement must show.** Slew is measured on the simulated pad
-output into the real load at all 75 corners, 20–80 % of VDDIO, converted as
-0.6·VDDIO ÷ t(20–80). Then:
+**Required pad evidence.** For each driven DQ, write RWDS and single-ended
+CK, characterize both output transitions at the selected drive setting and
+board load across all 75 corners. Report the minimum achieved rise and fall
+slew, limiting corners and the loaded waveforms to evaluate setup and hold.
+Use `0.6 × VDDIO / t(20–80 %)` in V/ns. The 3.0 V-class comparison gives a
+2.06 V/ns data floor. Single-ended CK has a 1 V/ns floor. GE.3 and GE.4
+give one-sided limits at different corners and cannot establish these minima.
+[Pad comparison and measurement request for io-ring#7](../pad-interface.md)
 
-1. If every corner gives ≥ 2 V/ns (≥ 1 V/ns for CK, Table 9.3 note 1), the
-   published tIS and tIH apply as written and C1 closes on the write-path
-   setup and hold at 50 MHz against them.
-2. If any corner is below 2 V/ns, the published constants are **not**
-   validated by a simulation that merely passes with them. The write path is
-   checked instead at the device's input thresholds (VIL max 0.30 × VCC,
-   VIH min 0.70 × VCC, Table 8.2) on the simulated waveform: DQ settled across
-   the threshold at least tIS before and tIH after the CK crossing, with tIS
-   and tIH at the 100 MHz-column 1.00 ns, so a slower edge costs time directly
-   and no derating is invented. Passing at all 75 corners narrows C1 but the
-   residual assumption, that the device meets its published setup and hold at
-   a slew below the stated 2 V/ns, is not in the public definition at 50 MHz.
-   The closing record names it, and accepting it is an operator decision
-   record.
-3. If the check fails at 50 MHz, the response is the 25 MHz fallback or a pad
-   change requested from io-ring, each by a new decision record, as 0013 says.
-
-**What the cited io-ring limit tells us.** `GE.3` (tr/tf ≤ 3 ns at
-ss / 125 °C / 2.97 V) is a **bound**: it implies a slew of **at least
-0.59 V/ns** there, and `GE.4` (≥ 0.8 ns at ff / −40 °C / 3.63 V) implies at most
-2.72 V/ns. The actual slew lies between and is **not measured**. It is not
-"about 0.59 V/ns".
+1. **Measured floors met.** With DQ/write RWDS ≥ 2.06 V/ns and CK ≥ 1 V/ns
+   on both transitions everywhere, check 50 MHz setup and hold at all corners
+   against the carried 100 MHz tIS/tIH (1.00 ns each). C1 closes if timing
+   also passes.
+2. **Threshold-waveform check.** Plan for this route while the floors are
+   unproven. If any measured edge misses its floor, use the loaded waveforms
+   to check the whole stable DQ and mask interval around both CK edges.
+   A valid low is at or below VIL(max) = 0.30 × VCC and a valid high at or
+   above VIH(min) = 0.70 × VCC. Allow the earliest CK crossing for setup
+   and the latest for hold over the possible input threshold range. Require
+   1.00 ns on both sides at all corners. An operator must explicitly accept
+   any residual below-floor device timing assumption in a decision record
+   before C1 closes. A missing waveform leaves the row ungraded.
+3. **Timing miss.** Evaluate the 25 MHz fallback or request a pad change
+   from io-ring and record the decision. A lower clock alone cannot
+   establish the electrical slew floor.
 
 ## 4. Board supply and reset requirements
 

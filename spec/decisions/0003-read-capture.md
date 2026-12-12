@@ -22,8 +22,8 @@ operation). Option 3 is a stretch for 100 MHz and does not influence v1.
 Option 2 is taken only if the monotonicity experiment (target-spec open
 question b) fails; that would supersede this record.
 
-Margin: setup and hold at the capturing flop each at least 20 % of the half
-period (2 ns at 50 MHz, 4 ns at the 25 MHz fallback) at the worst corner after
+Margin: setup and hold at the capturing flop each at least 20 % of the nominal
+half-period (2 ns at 50 MHz, 4 ns at the 25 MHz fallback) at the worst corner after
 adding the full pad delay spread on both RWDS and DQ paths. The half-period is the only denominator. The budget and its current result
 are in decision [0014](0014-ratification-review-clarifications.md). The 20 % was a
 proposal until ratification and is ratified as proposed

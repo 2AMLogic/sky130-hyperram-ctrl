@@ -28,9 +28,9 @@ results pass; a change to a row is a new decision record.
 
 **C1, input slew rate (open).** Every AC timing in the device interface assumes
 a 2 V/ns input slew (≥ 1 V/ns for a single-ended CK), and the pad's achievable
-slew into the real load is unmeasured; io-ring's edge-rate ceiling (`GE.3`) only
-guarantees at least 0.59 V/ns at its slow corner, and `GE.4` at most about
-2.7 V/ns; the actual slew lies between and is unmeasured. Until the pad is characterized
+slew into the real load is unmeasured. C1 uses the 3.0 V-class comparison
+floor of 2.06 V/ns for DQ and write RWDS. The pad targets only establish
+one-sided bounds at individual corners. Until the pad is characterized
 (`2AMLogic/sky130-io-ring#7`), every claim that consumes a device AC timing
 rests on an assumption this spec has not met. Target-spec rows 1, 11, 12, 14 and
 19 are conditional on C1 and are not met while it is open. Written up in
@@ -59,6 +59,7 @@ This list must match `ls spec/decisions/` exactly:
 - 0012 corner-set tie-breaks (C4)
 - 0013 ratification, with C1 as the single named rider
 - 0014 ratification review: timing grading, read-capture budget, C1 acceptance, board requirements
+- 0015 [Host integration with the v1 even-word register map](decisions/0015-v1-register-access-consequences.md)
 
 HyperBus and HyperRAM only name the interface. Nothing here claims
 conformance to any device.
