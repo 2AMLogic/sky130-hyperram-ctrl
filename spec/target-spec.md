@@ -18,8 +18,9 @@ the benches run against the behavioural device model at placeholder
 parameters chosen for functional coverage, not the sourced values in
 [device-model-params.md](device-model-params.md). Ratification makes no row
 met: each row is met by its proof at its corners. Rows 1, 11, 12, 14 and 19 are
-conditional on rider C1 and are not met while it is open (decision 0013;
-row 1 because its pin SPICE consumes the same device AC timings). The
+conditional on rider C1 at the claimed rate. A 25 MHz fallback pass leaves
+C1 open for the 50 MHz target (decision 0013). Row 1 depends on C1 because
+its pin SPICE consumes the device AC timings. The
 pin-level proof of row 10 also depends on C1. Decision
 [0014](decisions/0014-ratification-review-clarifications.md) defines that
 proof and the grading rules for strobe-domain timing.

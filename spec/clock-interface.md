@@ -47,9 +47,10 @@ matched paths. The record then states that the interface "depends on a consumer
 phase window that is not recorded in `DR-009`".
 
 At 50 MHz the shortest DDR beat permits a nominal CK delay of 1–8 ns
-(18°–144°) before pad mismatch, core skew and relative jitter. Each ns of
-uncertainty removes 18° at each end. The 25 and 100 MHz windows are 9°–153°
-and 36°–126°. With the proposed 180·D° phase, the later 99° edge leaves
+(18°–144°) before core skew, pad mismatch, differential board flight time
+and relative jitter. Each ns of uncertainty removes 18° at each end.
+The 25 and 100 MHz windows are 9°–153° and 36°–126°. With the proposed
+180·D° phase, the later 99° edge leaves
 6.0, 2.5 and 0.75 ns for the combined uncertainty at 25, 50 and 100 MHz.
 The pad contribution still needs characterization.
 [Phase derivation and worked checks](clock-phase-requirement.md)

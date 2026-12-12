@@ -57,10 +57,14 @@ corner. The write-up is
   [../target-spec.md](../target-spec.md) that covers rows **1, 11, 12, 14
   and 19**, and the **pin-level proof of row 10**. These proofs depend on C1.
   Row 10's functional check of latency selection can run while C1 is open.
-- **How it closes.** Characterize the pad slew into the real load across
-  the corner set, including CS# at the device. Show passing write-path
-  setup and hold at 50 MHz and check the CS#-referenced RWDS indication at
-  25 and 50 MHz. The ask is filed as
+- **How it closes.** The 50 MHz target requires the slew evidence below,
+  passing write setup and hold at 50 MHz, and a passing CS#-referenced
+  RWDS indication check (H3) at **both 25 and 50 MHz**. If write timing
+  passes only at 25 MHz, the same slew evidence and two-rate H3 pass
+  satisfy C1 for the **25 MHz fallback only**. Record the fallback in a
+  new decision record. C1 stays open for the target until write setup and
+  hold also pass at 50 MHz. Each row still requires its own proof.
+  The pad characterization request is filed as
   `2AMLogic/sky130-io-ring#7`, item 5 of the restated list. #98 closed on
   2026-11-15 with the finding that the pad liberty gives delay arcs but no
   fast-corner figure at this voltage class, so liberty alone cannot close C1.
@@ -69,7 +73,7 @@ corner. The write-up is
   passing pin timing at all 75 corners. Case 2 requires device timing
   characterized for below-floor waveforms, including a CS#-to-RWDS bound
   for below-floor CS#, passing pin checks at the required rates, and an
-  operator decision. C1 stays open while any of that evidence is missing.
+  operator decision. Both cases use the same rate rule above.
   [Acceptance criteria](0014-ratification-review-clarifications.md)
 - **If it does not close.** The response is the 25 MHz fallback (decision 0003)
   or a pad change requested from io-ring, each by a new decision record. Agents

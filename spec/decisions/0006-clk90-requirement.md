@@ -15,9 +15,8 @@ At 50 MHz this permits 18°–144° before uncertainty, with 3.0 ns left at
 ## Consequences
 - tIS/tIH are carried from the 100 MHz column to 50 and 25 MHz because the
   source tabulates no lower column; that is a stated assumption.
-- The pad, skew and relative-jitter terms are unmeasured. The requirement is
-  not a claim that any corner passes; it is the tolerance a clock source and
-  the pad characterization are judged against.
+- Core skew, pad mismatch, differential board flight time and peak relative
+  jitter share the phase budget. Grading requires bounds on all four.
 - No ratified row is changed or relaxed. The separate 20 % margin in target-spec row 12
   is recorded in [0003](0003-read-capture.md).
 - Rejected: simulating a PLL or pad here (no `consumes:` edge). Rejected:

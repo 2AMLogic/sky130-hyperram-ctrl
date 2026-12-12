@@ -201,7 +201,6 @@ limits at different corners and cannot establish these minima.
    at the rate being qualified, 50 MHz or the 25 MHz fallback, against the
    carried 100 MHz tIS/tIH (1.00 ns each).
    Run H3 at 25 and 50 MHz using 12 ns from the loaded CS# falling edge.
-   C1 closes when both timing checks pass.
 2. **Below-floor slew.** Use the loaded waveforms to bound the external
    stable DQ and mask interval around both CK edges.
    A valid low is at or below VIL(max) = 0.30 × VCC and a valid high at or
@@ -219,8 +218,17 @@ limits at different corners and cannot establish these minima.
    results for the operator decision. Missing slew or receiver evidence keeps
    C1 open.
 3. **Timing miss.** Evaluate the 25 MHz fallback or request a pad change
-   from io-ring and record the decision. A lower clock alone cannot
-   establish the electrical slew floor.
+   from io-ring and record the choice in a new decision record. The same
+   slew evidence is required at either rate.
+
+**Rate qualification for cases 1 and 2.** Both rates require the evidence
+for the applicable slew case, the operator decision for case 2, and an H3
+pass at **both 25 and 50 MHz**. Grade write setup and hold on both CK edges
+for every DQ lane and the write mask at the device across all 75 pad corners.
+If write timing passes only at 25 MHz, record C1 as satisfied for the
+fallback. The rider stays open for the 50 MHz target until write setup
+and hold also pass at 50 MHz. Each row still requires its own proof.
+[Write-phase budget](../clock-phase-requirement.md)
 
 ## 4. Board supply and reset requirements
 
