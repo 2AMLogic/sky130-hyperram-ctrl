@@ -32,7 +32,51 @@ closed:
 |---|---|---|
 | H1 data capture | DQ into the capture flops (`u_cap`), clocked by the delayed strobe | the row 12 budget in section 2 (SPICE pad+chain, then arithmetic). STA cannot express a DQ delay relative to the strobe clock (klayout-tools#7399), so no STA number grades H1 until the tool can |
 | H2 ring to core | ring data cross directly into the core. Only the Gray write pointer passes through two synchronizer flops | Use the CT skew sweep to check that the pointer exposes only settled entries. Bound Gray-bit skew at the first synchronizer inputs below the minimum interval between pointer increments. Bound ring-data arrival, including setup, before the earliest core capture that can use the synchronized pointer. Report both checks on routed paths while the asynchronous clock cut is active. These bounds are unverified |
-| H3 extra-latency sample | RWDS level sampled by `clk` during CA for reads and memory-space writes in variable mode (row 10); the path behind the related reading's −1.069 ns hold | At 25 and 50 MHz, use the loaded CS# falling edge at the device as the timing origin. Use 12 ns for tDSV once the CS# slew evidence in §3 supports that bound, or the later stimulus required by case 2. Include RWDS board flight and maximum pad input delay. Check that the controller selects single and double latency for RWDS low and high, respectively. The [row 10 bench](../../verification/ctrl/test_row10_rwds_extra_latency.py) sweeps up to 8 ns of added skew from CK and checks functional selection independently of the pin proof |
+| H3 extra-latency sample | Device-driven RWDS to the core `rwds_s` flop during CA (row 10) | Check setup and hold against the indication window below for variable-latency reads and memory writes at both 25 and 50 MHz |
+
+### H3 sampling window
+
+The [command FSM](../../rtl/hyperram_ctrl/hr_cmd_fsm.v) captures the
+deciding RWDS level on the rising **core** clock edge with pre-edge
+`st == ST_CA` and `cnt == 2`. This edge also launches CA[15:8] toward
+device CK edge 5. The first `ST_LAT` edge one period later consumes the
+registered value. Use the clock arrival at the sampling flop for the
+following checks. Put the core clock, the loaded CS# falling edge and the
+loaded CK edges at the device on the same time axis.
+
+- **Setup.** Start at the latest CS# fall at the device. Add the maximum
+  tDSV and the maximum RWDS return delay through the board, input pad and
+  routed core path to the flop D pin. This latest valid arrival must precede
+  the earliest sampling clock arrival by at least the flop setup time.
+- **Hold.** Start at the earliest time the device can change the indication
+  on a read or change or release it on a memory write. Conservatively end
+  the guaranteed window at the last CA falling CK edge (edge 6) at the
+  device. Figure 9.5 shows the read-high indication dropping after this
+  edge. Figures 9.7–9.8 show write turnaround there. Table 9.5 gives only
+  a **maximum** tDSZ, so credit zero additional write hold after edge 6.
+  Add the **minimum** RWDS return delay to the D pin. The earliest loss of
+  validity must follow the latest sampling clock arrival by at least the
+  flop hold time. A released pin can retain its previous voltage in a
+  simulation. Treat release as loss of validity.
+
+Table 9.1 specifies a **20 pF device output load** for the carried
+100 MHz column. Document the load seen by the device on RWDS, including
+package, board and controller input. Use the 12 ns tDSV assumption only
+where the load is covered and the CS# slew meets §3. For a different
+load, establish a device timing bound at that load before grading and
+use the later of 12 ns and the characterized maximum. Apply §3 case 2
+to below-floor slew. [Rev. \*H, Tables 9.1, 9.4–9.5 and transaction diagrams](../device-model-params.md#source-and-provenance)
+
+At each rate exercise both RWDS levels for reads and memory writes. Drive
+the latest valid arrival and earliest legal change or release, include
+relative jitter and path variation, and report setup and hold slack with
+the limiting corners. Require nonnegative slack on both sides and the
+correct single or doubled latency. The [row 10 bench](../../verification/ctrl/test_row10_rwds_extra_latency.py)
+checks functional selection with up to 8 ns of added skew. A zero-delay
+Icarus probe toggled RWDS at the controller input 1 ns before or after
+the specified core edge. At both rates, reads and memory writes selected
+6 or 12 clocks according to the level on that edge. The loaded timing
+window remains unverified.
 
 ### Which liberty corners decide pass/fail
 
@@ -62,11 +106,31 @@ or validated bounds for the missing combinations.
 |---|---|---|
 | 1 bus clock | clk-domain STA (asynchronous groups) at the rate, plus the pin SPICE of rows 11, 12, 14 | 8 in-window liberty corners; 75 SPICE corners |
 | 4 latency | clk-domain STA at 25 and 50 MHz, plus CT | 8 in-window liberty corners |
-| 10 RWDS extra latency | CT for selection; H3 for C1-conditional pin timing | functional and clock period corners, with CS# slew across 75 pad corners |
+| 10 RWDS extra latency | CT for selection and the H3 sampling window under C1 | both rates, 75 pad corners, routed core timing with the coverage limits above |
 | 11 read capture | H1 budget, section 2 | 75 SPICE corners |
 | 12 read-capture margin | H1 budget, section 2 | 75 SPICE corners; 8 in-window liberty corners for flop setup/hold terms |
 | 14 write path | pad output SPICE plus clk-domain STA | 75 SPICE corners; 8 in-window liberty corners |
-| 19 timing at the pins | H1, H2, H3 above; pad terms from SPICE | as the handoff row |
+| 19 timing at the pins | H1–H3, the row 14 write path and the six CA sampling edges below | each handoff's corners, plus 75 pad corners and the applicable routed core bounds for CA |
+
+### Command/address timing at the device (row 19)
+
+On reads and writes to memory and register space, grade all eight DQ lanes
+on each of the six CA edges at the loaded device pins. The first rising CK
+samples CA[47:40]. Five alternating edges sample the remaining bytes
+through CA[7:0] on the third falling CK. Include output-enable arrival for
+the first byte and the earliest change or release after the last byte.
+[Rev. \*H, figs. 9.4 and 9.7](../device-model-params.md#source-and-provenance)
+
+For each lane and edge measure from latest DQ valid to earliest CK sample
+(setup), and from latest CK sample to earliest DQ invalid (hold). Use
+patterns covering both DQ transitions where the encoding permits and check
+driven validity for constant bits. Include routed launch and clock delays,
+pad delay and slew, board skew, duty variation and relative jitter at the
+claimed rate across the grading corners. Under §3 case 1 both intervals
+must be at least 1.00 ns. Under case 2 use the measured waveforms and any
+stricter characterized device limits. Report the worst setup and hold
+slack, lane, edge and corner for each rate claimed. Row 3's functional
+decode checks byte values. The loaded CA timing remains open.
 
 ### Limits of the routed evidence
 
@@ -201,7 +265,7 @@ limits at different corners and cannot establish the achieved minima.
    CS# ≥ 2 V/ns on both transitions at every corner, check setup and hold
    at the rate being qualified, 50 MHz or the 25 MHz fallback, against the
    carried 100 MHz tIS/tIH (1.00 ns each).
-   Run H3 at 25 and 50 MHz using 12 ns from the loaded CS# falling edge.
+   Run both sides of H3 at 25 and 50 MHz with the RWDS load bound above.
 2. **Below-floor slew.** A CK edge from 1 to below 2 V/ns requires
    receiver timing characterized at that slew. A CK edge below 1 V/ns
    also fails the electrical minimum. Use the loaded waveforms to bound the
@@ -214,7 +278,8 @@ limits at different corners and cannot establish the achieved minima.
    requires device timing characterized over the applicable loads and corners
    for the measured waveforms. For data, mask and CK, check both edges at
    the rate being qualified using at least 1.00 ns on each side and any
-   stricter characterized setup and hold limit. For below-floor CS#, obtain
+   stricter characterized setup and hold limit. Include the six CA edges
+   in the DQ checks. For below-floor CS#, obtain
    a device CS#-to-RWDS bound that covers the measured falling waveform.
    Run H3 at both rates using the later of 12 ns and that bound, with the
    corresponding CS# timing reference. Record the characterization and timing
