@@ -35,10 +35,10 @@ rest of the burst cannot make that configuration fit.
 ## Verification boundary
 
 At 50 MHz, check that each base count from 3 through 16 round-trips through
-the latency register and takes effect for reads and writes with a model
-configured to match. Verify the observed first-data beat, data and completion
-in variable mode with RWDS low and high, and in fixed mode. At 25 MHz, check
-counts 3 through 9 with the same mode coverage.
+the latency register and takes effect for reads and memory-space writes
+with a model configured to match. Verify the observed first-data beat, data
+and completion in variable mode with RWDS low and high, and in fixed mode.
+At 25 MHz, check counts 3 through 9 with the same mode coverage.
 
 At each rate, program the budget above and exercise a single 32-bit memory
 write and a single 32-bit memory read at the maximum base count (16 at
@@ -46,7 +46,9 @@ write and a single 32-bit memory read at the maximum base count (16 at
 high. For each case, check the doubled count, data and completion. Require
 a full CS#-low pulse of at most 1.00 µs with no `tcsm_small` indication.
 Also check all pulses in long read and write bursts, including reissues.
-At 25 MHz, the 9-clock ceiling applies to both reads and writes.
+At 25 MHz, the 9-clock ceiling applies to reads and memory-space writes.
+Grade the zero-latency CR0 transfer separately under
+[row 7](../target-spec.md#row-7-cr0-write).
 
 ## Current implementation and evidence
 

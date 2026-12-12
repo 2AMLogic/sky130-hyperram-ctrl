@@ -6,8 +6,10 @@ and 50 MHz.
 
 ## Decision
 v1 covers: 48-bit CA over three CK cycles; variable latency with RWDS-
-signalled extra latency (and a configured fixed-latency mode as the fallback);
-linear bursts; byte write masking via RWDS; register-space access; reset and
+signalled extra latency for reads and memory-space writes (and a configured
+fixed-latency mode as the fallback); linear bursts; byte masking via RWDS on
+memory-space writes; register-space access, including
+[zero-latency CR0 writes](../target-spec.md#row-7-cr0-write); reset and
 power-up sequencing with a configurable interval; enforcement of the maximum
 CS-low time by a down-counter that ends the burst before the limit and
 re-issues the remainder (the limit value comes from device-model-params.md).

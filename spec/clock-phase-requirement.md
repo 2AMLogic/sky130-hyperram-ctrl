@@ -35,7 +35,7 @@ to the edge that launches sampling CK, including the source's static phase
 offset. Each DDR beat ends at the next data launch. For either polarity,
 the shortest permitted beat is `P_min = 0.45T` from tCKHP.
 
-For each DQ lane and the RWDS write mask, use
+For each DQ lane and for RWDS when it carries the memory-space write mask, use
 `U = e_skew + e_pad + e_board + e_jit` to bound how far the sampling edge
 can move relative to that signal at the device pins. Bound differential
 core clock-tree and clk-to-Q delay in `e_skew`, output-pad delay mismatch
