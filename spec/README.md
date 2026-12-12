@@ -39,7 +39,8 @@ rests on an assumption this spec has not met. Target-spec rows 1, 11, 12, 14 and
 
 The power-up sequencing consequence in [pad-interface.md](pad-interface.md) is
 not a rider; it is settled as a board requirement by decision
-[0014](decisions/0014-ratification-review-clarifications.md).
+[0014](decisions/0014-ratification-review-clarifications.md), with the first-access
+timing origin defined in [0016](decisions/0016-power-up-and-host-handshake.md).
 
 ## Decision records
 
@@ -59,7 +60,8 @@ This list must match `ls spec/decisions/` exactly:
 - 0012 corner-set tie-breaks (C4)
 - 0013 ratification, with C1 as the single named rider
 - 0014 ratification review: timing grading, read-capture budget, C1 acceptance, board requirements
-- 0015 [Host integration with the v1 even-word register map](decisions/0015-v1-register-access-consequences.md)
+- 0015 host integration with the v1 even-word register map
+- 0016 power-up timing and pipelined host transfers
 
 HyperBus and HyperRAM only name the interface. Nothing here claims
 conformance to any device.

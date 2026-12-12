@@ -75,10 +75,12 @@ Why the other two options were rejected:
   [row 9 bench](../../verification/ctrl/test_row09_max_cs_low.py) programs
   the counter against placeholder model timings. Its rule reserves three
   clocks for transaction overhead, giving 47 programmed clocks for a 50-clock
-  limit (22 for 25 clocks at 25 MHz). The proof still needed is a reset-default
-  transaction test against the sourced 1.00 µs limit, measuring the entire
-  CS#-low pulse. A passing test after programming the counter establishes
-  burst splitting under that configuration only.
+  limit (22 for 25 clocks at 25 MHz). A single reset setting used at both
+  rates must fit the tighter 25-clock limit including overhead. The current
+  default exceeds the limit at both rates in the [reset-default burst measurements](0016-power-up-and-host-handshake.md).
+  The repair still needs a passing read/write regression measuring complete
+  pulses, including the first long transaction and every reissue. A passing test after programming
+  the counter establishes burst splitting under that configuration only.
 - **A smaller figure is a configuration value, not a redesign.** The
   controller's CS#-low budget is the configuration register `cfg_tcsm`,
   counted in core clocks (`rtl/hyperram_ctrl/hyperram_ctrl.v`, read at

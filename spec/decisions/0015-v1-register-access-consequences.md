@@ -23,5 +23,5 @@ Software also cannot select partial-array refresh or enter Hybrid Sleep on a
 device that places those controls in CR1. Integrations requiring those modes,
 ID1 discovery or dynamic CR1 refresh polling need a different host register
 interface. Register layouts are device-dependent. The market comparison
-documents these uses in Tables 12–13 of its public reference.
+documents these uses in Tables 12–13 of the part datasheet cited below.
 [Infineon document 002-24692 Rev. *G, pp. 22–23](https://github.com/MJoergen/HyperRAM/tree/adeb1b645e2d1800249d77170d72a5bb2bce2bed/doc)

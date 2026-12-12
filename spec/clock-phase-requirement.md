@@ -110,4 +110,6 @@ and relative jitter together. The 100 MHz stretch leaves 0.75 ns.
 7. The device interface assumes 2 V/ns input slew. C1 requires a measured
    loaded edge-rate floor at the selected voltage class ([pad-interface.md](pad-interface.md) → C1).
    The budget above does not model any slew-dependent degradation of tIS/tIH,
-   because the source states none.
+   because the source gives no bound for it. A below-floor edge requires
+   receiver characterization before this budget can grade pin timing.
+   [C1 acceptance](decisions/0014-ratification-review-clarifications.md)

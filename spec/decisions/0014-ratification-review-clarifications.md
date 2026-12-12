@@ -31,8 +31,8 @@ closed:
 | Handoff | Where | Graded by |
 |---|---|---|
 | H1 data capture | DQ into the capture flops (`u_cap`), clocked by the delayed strobe | the row 12 budget in section 2 (SPICE pad+chain, then arithmetic). STA cannot express a DQ delay relative to the strobe clock (klayout-tools#7399), so no STA number grades H1 until the tool can |
-| H2 ring to core | capture ring and gray write pointer into `clk` through the 2-flop synchroniser | CT with the model's skew sweep (pointer never exposes an unsettled entry), plus an STA bounded-delay or multicycle constraint on the ring data and gray pointer bits once the flow commits one. Until it does, the STA side is recorded as ungraded |
-| H3 extra-latency sample | RWDS level sampled by `clk` during CA (row 10); the path behind the related reading's −1.069 ns hold | CT of row 10 with the model's tDSV at its maximum (12 ns) and the pad input delay at its maximum. It is a level held through CA, not an edge race, so the related reading does not grade it |
+| H2 ring to core | ring data cross directly into the core. Only the Gray write pointer passes through two synchronizer flops | Use the CT skew sweep to check that the pointer exposes only settled entries. Bound Gray-bit skew at the first synchronizer inputs below the minimum interval between pointer increments. Bound ring-data arrival, including setup, before the earliest core capture that can use the synchronized pointer. Report both checks on routed paths while the asynchronous clock cut is active. These bounds are unverified |
+| H3 extra-latency sample | RWDS level sampled by `clk` during CA (row 10); the path behind the related reading's −1.069 ns hold | At 25 and 50 MHz drive the latest CA indication 12 ns (tDSV) after CS# falls at the device, include board flight and maximum pad input delay, and check the sampled single/double latency for both RWDS levels. The [row 10 bench](../../verification/ctrl/test_row10_rwds_extra_latency.py) sweeps up to 8 ns of added skew from its CK-based stimulus. That sweep does not establish this CS#-referenced bound |
 
 ### Which liberty corners decide pass/fail
 
@@ -66,6 +66,24 @@ or validated bounds for the missing combinations.
 | 12 read-capture margin | H1 budget, section 2 | 75 SPICE corners; 8 in-window liberty corners for flop setup/hold terms |
 | 14 write path | pad output SPICE plus clk-domain STA | 75 SPICE corners; 8 in-window liberty corners |
 | 19 timing at the pins | H1, H2, H3 above; pad terms from SPICE | as the handoff row |
+
+### Limits of the routed evidence
+
+At 50 MHz each CK half-cycle must be 9–11 ns. The routed tap-3 trace at
+`tt_025C_1v80` shows 11.006 ns high and 8.994 ns low on one register write.
+Both miss the limit by 6 ps at the core output, before pad and board loading.
+The annotated suite reports 4 passes and 39 failures in 43 tests. Its model
+uses a 10 ns minimum half-cycle, so the failure count alone cannot grade
+the 9 ns limit. Rows 1, 14 and 19 require a passing routed duty and functional
+check plus both loaded edges at all 75 pad corners.
+[CK trace](../../sim/hyperram/records/CK-TRACE.md) · [Annotated run](../../sim/hyperram/records/functional-verification-ctrl-sdf.report.json)
+
+The post-route STA reader discarded 1,043 SPEF records, including delay-chain
+clock nets and capture-ring data nets with escaped bus indices. Clock-domain
+slack above applies only to the parasitics the reader retained. Grading
+requires verified annotation of the clock and data nets on each checked path,
+in addition to the missing corner bounds above.
+[STA annotation gaps](../../sim/hyperram/records/STA-postroute.md)
 
 ## 2. The read-path budget, and what it says today
 
@@ -138,9 +156,9 @@ exceeds the upper bound.
 delay. At 25 MHz taps 0–5 admit one. Tap 7 would need at least 2.281 ns
 and at most 1.101 ns. None of the candidates works with zero added delay.
 
-For signoff, use the actual per-edge, per-corner delays of mux, clock buffers
-and falling-edge inverter, routed chain and DQ paths, board skew, and the
-loaded pad mismatch. Count each mismatch once. Apply the corresponding
+For signoff at 50 and 25 MHz, grade both edges with extracted delays for
+the mux, clock buffers, falling-edge inverter, chain and DQ paths at each
+corner. Include board skew and loaded pad mismatch. Count each mismatch once. Apply the corresponding
 flop constraints at the measured pin slews, checking they lie within the
 characterized tables. The independent table extrema above are conservative
 within that grid. A constant-delay calculation cannot establish that real
@@ -177,15 +195,18 @@ give one-sided limits at different corners and cannot establish these minima.
    on both transitions everywhere, check 50 MHz setup and hold at all corners
    against the carried 100 MHz tIS/tIH (1.00 ns each). C1 closes if timing
    also passes.
-2. **Threshold-waveform check.** Plan for this route while the floors are
-   unproven. If any measured edge misses its floor, use the loaded waveforms
-   to check the whole stable DQ and mask interval around both CK edges.
+2. **Below-floor slew.** Use the loaded waveforms to bound the external
+   stable DQ and mask interval around both CK edges.
    A valid low is at or below VIL(max) = 0.30 × VCC and a valid high at or
    above VIH(min) = 0.70 × VCC. Allow the earliest CK crossing for setup
-   and the latest for hold over the possible input threshold range. Require
-   1.00 ns on both sides at all corners. An operator must explicitly accept
-   any residual below-floor device timing assumption in a decision record
-   before C1 closes. A missing waveform leaves the row ungraded.
+   and the latest for hold over the possible input threshold range. Threshold
+   crossings bound the time available at the pins. The receiver's internal
+   setup and hold requirements can change with slew. Closing C1 on this path
+   also requires device timing characterized for the measured data and clock
+   slews over the applicable loads and corners. Check both edges at 50 MHz
+   using at least 1.00 ns on each side and any stricter characterized limit.
+   Record the characterization and result for the operator decision. Missing
+   slew or receiver evidence keeps C1 open.
 3. **Timing miss.** Evaluate the 25 MHz fallback or request a pad change
    from io-ring and record the decision. A lower clock alone cannot
    establish the electrical slew floor.
@@ -205,8 +226,8 @@ v1 verification, which is run on the shared rail only.
 
 **Power-up and reset (row 8).** RTL behaviour: RESET# is low while the core
 reset is asserted, and is released on the first clock after it; CS# is held
-high for the whole power-up interval; the interval is a register counted from
-core-reset release.
+high during power-up. The device-pin timing origin and register minimum
+are specified in [0016](0016-power-up-and-host-handshake.md).
 
 1. **Before the core supply is up** the pad is high-Z (io-ring `SUP.6`). The
    **board holds RESET# low and CS# high** with pulls. These are board-owned
@@ -216,17 +237,11 @@ core-reset release.
    and the driven level are equal, so no glitch occurs at the handoff. The
    core reset must be held at least tRP (200 ns) after the core supply is
    stable.
-3. **The wait starts** at core-reset release, and is valid only if device
-   VCC and VCCQ are at or above 2.70 V by then. The controller cannot observe
-   the device supply. The board must guarantee that condition, for example by
-   releasing the core reset from a supervisor on the same rail. If it cannot,
-   the interval register must be set to cover the ramp as well.
-4. **No access before** `max(interval, tVCS 150 µs)` has elapsed since that
-   condition. tRH (200 ns, RESET# high to CS# low), tRPH (400 ns) and tCSHI
-   (10 ns) are covered by the 150 µs minimum.
-
-Row 8's proof is CT from the core-reset release. The span from device supply
-good to core-reset release is the board's, and no claim here covers it.
+3. **First access.** The board guarantees device VCC and VCCQ ≥ 2.70 V
+   by core-reset release. Measure the wait from the later of valid rails
+   and RESET# high at the device. The 150 µs minimum also covers tRH
+   (200 ns), tRPH (400 ns) and tCSHI (10 ns). Decision 0016 gives the
+   earliest-access test and the observed reset-default shortfall.
 
 ## Consequences
 

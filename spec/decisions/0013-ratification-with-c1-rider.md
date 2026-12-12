@@ -32,7 +32,7 @@ issue #2):
 
 1. **The target spec is ratified**: [../target-spec.md](../target-spec.md)
    rows 1–20, the interface files its [index](../README.md) names, and decision
-   records 0001–0012.
+   records 0001–0012 and 0014–0016. This record governs the merge.
 2. **C2, C3 and C4 are settled** by 0010, 0011 and 0012, each from the evidence
    already in the draft, as the ruling directs.
 3. **C1 is the single named rider.** Its scope is set out below.
@@ -64,11 +64,12 @@ corner. The write-up is
   `2AMLogic/sky130-io-ring#7`, item 5 of the restated list. #98 closed on
   2026-11-15 with the finding that the pad liberty gives delay arcs but no
   fast-corner figure at this voltage class, so liberty alone cannot close C1.
-- **What passes.** Use the threshold-waveform route in 0014 §3 case 2
-  while the loaded edge-rate floors are unproven. A below-floor result
-  requires both the 50 MHz threshold check and an operator decision. Case 1
-  requires measured minima of 2.06 V/ns for data and write mask and 1 V/ns
-  for single-ended CK, plus passing pin timing at all 75 corners.
+- **What passes.** Case 1 requires measured minima of 2.06 V/ns for data
+  and write mask and 1 V/ns for single-ended CK, plus passing pin timing at
+  all 75 corners. If a measured edge misses its floor, case 2 requires
+  receiver timing characterized for that slew, a passing 50 MHz pin check
+  against those bounds, and an operator decision. C1 stays open while any
+  of that evidence is missing.
   [Acceptance criteria](0014-ratification-review-clarifications.md)
 - **If it does not close.** The response is the 25 MHz fallback (decision 0003)
   or a pad change requested from io-ring, each by a new decision record. Agents
@@ -86,10 +87,9 @@ and CS# before its own supply is up. Target-spec row 8's guarantee therefore
 begins when the core supply is up, and the board must hold the pins until then.
 
 It was recorded here as open; decision [0014](0014-ratification-review-clarifications.md)
-now settles it as a board requirement and a row 8 clarification. The ruling
-delegates C2–C4 and names C1 as the single rider, so this item is neither. It does not condition a target row the way C1 does: it states where
-row 8's guarantee starts rather than resting on an unmet device assumption.
-That reading is the reviewer's to check.
+settles the board handoff. Decision [0016](0016-power-up-and-host-handshake.md)
+sets the first-access wait from the later of valid device rails and RESET# high.
+The board handoff is an integration requirement for row 8.
 
 ## What ratification does not do
 
@@ -99,8 +99,8 @@ That reading is the reviewer's to check.
   is the I/O supply upper corner, 3.63 V to 3.60 V, a tightening
   ([0010](0010-io-supply-window-bounded-by-device-vccq.md)). Figures the draft
   marked as proposals, the 20 % read-capture margin (0003) and the 0.10 mm²
-  area budget (row 17), are ratified as proposed. Row 18's power budget is
-  still to be set at first synthesis, as the row says.
+  area budget (row 17), are ratified as proposed. Row 18's first-synthesis power
+  budget is overdue. Synthesis reports cell leakage only. The row specifies the operating evidence needed to set it.
 - **It binds no one else.** `2AMLogic/sky130-io-ring` and
   `2AMLogic/sky130-pll` are compared at the commits `spec/` names. Their own
   ratification is theirs.
