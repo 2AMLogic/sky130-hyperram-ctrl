@@ -72,12 +72,41 @@ written analysis.
 | 17 | Area | ≤ 0.10 mm² core (budget, ratified as proposed). [Routed core area](../layout/records/area.json) 0.08029 mm² | none | none | OpenROAD report | typ |
 | 18 | Power | first-synthesis budget due. The [synthesis report](../sim/hyperram/records/synth-stat.json) gives 10.48 nW cell leakage at the [typical corner](../flow/synthesize-hyperram.json). Total controller power and a numeric budget remain open | — | — | OpenROAD / ngspice. Record frequency, load, workload and switching activity with internal, switching and leakage power at each corner, then set the budget by decision record | typ + ff hot |
 | 19 | Timing at the pins | setup/hold met at pins incl. pads | — | — | STA where it sees pads; SPICE otherwise | all |
-| 20 | Signoff | DRC + LVS clean | — | — | `klt` | n/a |
+| 20 | Physical verification | zero DRC violations in the declared deck scope and a matching LVS comparison of the routed core to its reference netlist | — | — | `klt` reports bound to the routed inputs, with coverage exclusions and warning dispositions recorded ([acceptance below](#row-20-physical-verification)) | n/a |
 
 Row 1 assumes two bytes per CK period on the 8-bit DDR bus. The raw peaks
 exclude CA, latency and CS# gaps and depend on timing closure at the loaded
 pins. The routed trace misses the CK duty limit at the target rate.
 [Decision 0014](decisions/0014-ratification-review-clarifications.md)
+
+The v1 interface is intended for linear transfers such as sequential buffer
+reads and writes. A host that needs a critical-word-first cache-line fill must
+split the fill into linear requests at the wrap boundary. See
+[decision 0015](decisions/0015-v1-register-access-consequences.md) for workloads
+that require ID1 or CR1.
+
+### Row 20 physical verification
+
+Grade the routed core with the pinned `klt` flows. Bind the DRC report and LVS
+extraction to the GDS being graded and the LVS report to its extracted and
+reference netlists. Record the DRC deck scope, layers without rules, and skipped
+and unmodeled rules. Explain why each skipped group is inapplicable or what
+other evidence covers it. For LVS, require zero comparison errors and matching
+power connectivity within the declared extraction scope. Record which cells
+were abstracted and justify each warning against the reference and layout.
+
+The committed DRC run records zero violations in the executed SKY130 rules.
+It lists 18 stream layers without deck rules and 48 skipped rules, all
+tagged `no_applicable_geometry`. The result covers only the rules that ran.
+[DRC report](../layout/records/drc.report.json)
+
+The committed LVS run matches signal and checked power connectivity at the
+abstracted standard-cell level. Its two topology warnings record the
+deliberate pruning of five power-only cell types (fillers and tap cells)
+before the signal comparison and the anchoring of 165 top-level pins by
+name to detect boundary swaps. The extraction excludes standard-cell
+internals and the dropped substrate port.
+[LVS report](../layout/lvs/records/report.json) · [Extraction scope and warnings](../manifests/README.md#item-4-lvs)
 
 ## Open questions (answers or experiments)
 

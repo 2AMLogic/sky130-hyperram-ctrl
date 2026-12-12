@@ -74,9 +74,12 @@ At 50 MHz each CK half-cycle must be 9–11 ns. The routed tap-3 trace at
 `tt_025C_1v80` shows 11.006 ns high and 8.994 ns low on one register write.
 Both miss the limit by 6 ps at the core output, before pad and board loading.
 The annotated suite reports 4 passes and 39 failures in 43 tests. Its model
-uses a 10 ns minimum half-cycle, so the failure count alone cannot grade
-the 9 ns limit. Rows 1, 14 and 19 require a passing routed duty and functional
-check plus both loaded edges at all 75 pad corners.
+uses a 10 ns minimum half-cycle. Rerun the annotated suite with the
+45–55 % duty window (9–11 ns at 50 MHz and 18–22 ns at 25 MHz at nominal
+period), and resolve any remaining functional failures. Measure high and
+low intervals independently at the routed CK output and at the loaded
+device pin across all 75 pad corners. Rows 1, 14 and 19 require passing
+duty and functional checks at the rate being qualified.
 [CK trace](../../sim/hyperram/records/CK-TRACE.md) · [Annotated run](../../sim/hyperram/records/functional-verification-ctrl-sdf.report.json)
 
 The post-route STA reader discarded 1,043 SPEF records, including delay-chain
@@ -194,8 +197,9 @@ limits at different corners and cannot establish these minima.
 [Pad comparison and measurement request for io-ring#7](../pad-interface.md)
 
 1. **Measured floors met.** With DQ/write RWDS ≥ 2.06 V/ns, CK ≥ 1 V/ns
-   and CS# ≥ 2 V/ns on both transitions at every corner, check 50 MHz
-   setup and hold against the carried 100 MHz tIS/tIH (1.00 ns each).
+   and CS# ≥ 2 V/ns on both transitions at every corner, check setup and hold
+   at the rate being qualified, 50 MHz or the 25 MHz fallback, against the
+   carried 100 MHz tIS/tIH (1.00 ns each).
    Run H3 at 25 and 50 MHz using 12 ns from the loaded CS# falling edge.
    C1 closes when both timing checks pass.
 2. **Below-floor slew.** Use the loaded waveforms to bound the external
@@ -207,12 +211,13 @@ limits at different corners and cannot establish these minima.
    setup and hold requirements can change with slew. Closing C1 on this path
    requires device timing characterized over the applicable loads and corners
    for the measured waveforms. For data, mask and CK, check both edges at
-   50 MHz using at least 1.00 ns on each side and any stricter characterized
-   setup and hold limit. For below-floor CS#, obtain a device CS#-to-RWDS
-   bound that covers the measured falling waveform. Run H3 at both rates
-   using the later of 12 ns and that bound, with the corresponding CS#
-   timing reference. Record the characterization and timing results for
-   the operator decision. Missing slew or receiver evidence keeps C1 open.
+   the rate being qualified using at least 1.00 ns on each side and any
+   stricter characterized setup and hold limit. For below-floor CS#, obtain
+   a device CS#-to-RWDS bound that covers the measured falling waveform.
+   Run H3 at both rates using the later of 12 ns and that bound, with the
+   corresponding CS# timing reference. Record the characterization and timing
+   results for the operator decision. Missing slew or receiver evidence keeps
+   C1 open.
 3. **Timing miss.** Evaluate the 25 MHz fallback or request a pad change
    from io-ring and record the decision. A lower clock alone cannot
    establish the electrical slew floor.

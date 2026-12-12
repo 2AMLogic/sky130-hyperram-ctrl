@@ -34,10 +34,11 @@ rest of the burst cannot make that configuration fit.
 
 ## Verification boundary
 
-At 50 MHz, check that each base count from 3 through 16 takes effect for
-reads and writes with a model configured to match. Exercise variable mode
-with RWDS low and high, and fixed mode. At 25 MHz, check counts 3 through 9
-with the same mode coverage.
+At 50 MHz, check that each base count from 3 through 16 round-trips through
+the latency register and takes effect for reads and writes with a model
+configured to match. Verify the observed first-data beat, data and completion
+in variable mode with RWDS low and high, and in fixed mode. At 25 MHz, check
+counts 3 through 9 with the same mode coverage.
 
 At each rate, program the budget above and exercise a single 32-bit memory
 write and a single 32-bit memory read at the maximum base count (16 at
@@ -53,8 +54,9 @@ The effective base counts in the current RTL span 4–15. The
 [command FSM](../../rtl/hyperram_ctrl/hr_cmd_fsm.v) clamps a configured
 count of 3 to 4, and the
 [configuration register](../../rtl/hyperram_ctrl/hyperram_ctrl.v) retains
-four bits, which cannot represent 16. Both endpoints need implementation
-and passing regressions where the rate permits them.
+four bits, which cannot represent 16. The FSM's five-bit `n_total` also
+cannot represent the required 32 clocks for doubled count 16. Both endpoints
+need implementation and passing regressions where the rate permits them.
 
 An Icarus run using the [controller bench](../../verification/ctrl/hrbench.py)
 at the nominal periods measured the same results in both doubled modes.
