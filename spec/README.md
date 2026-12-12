@@ -66,6 +66,7 @@ This list must match `ls spec/decisions/` exactly:
 - 0015 host integration with the v1 even-word register map
 - 0016 power-up timing and pipelined host transfers
 - 0017 initial latency within the CS#-low budget
+- 0018 device qualification for the optional RWDS read-error indication
 
 HyperBus and HyperRAM only name the interface. Nothing here claims
 conformance to any device.

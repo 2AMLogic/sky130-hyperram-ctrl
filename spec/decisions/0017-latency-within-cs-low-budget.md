@@ -39,9 +39,10 @@ rest of the burst cannot make that configuration fit.
 The device may keep RWDS low between 16-bit words while CK continues.
 This can happen between the two words of **one** 32-bit host beat.
 Rev. \*H §3.2 leaves the pause length and the boundaries where it occurs
-to the device. A device may signal an error by holding RWDS low for 32 or
-more clocks and requiring the master to end the read. The CS#-low limit
-also applies in that case. [Interface source, printed p. 13](../device-model-params.md#source-and-provenance)
+to the device. Before using the normal pause budget below, verify that
+the selected device cannot use the optional RWDS read-error indication
+in the enabled configuration. If it can, that configuration is excluded
+from v1. [Device qualification](0018-read-error-indication.md) · [Interface source, printed p. 13](../device-model-params.md#source-and-provenance)
 
 For each configuration, record the selected device's guaranteed maximum
 number of **extra CK periods per word boundary**, the boundaries where the

@@ -55,6 +55,10 @@ More than one beat can be outstanding. Each accepted beat completes in order
 with one ACK cycle. Read data are valid with ACK. Dropping CYC after
 acceptance does not cancel that beat.
 
+A memory-read ACK requires both 16-bit words. The integration must exclude
+device modes that can terminate word delivery with an RWDS error indication
+before enabling reads. [Device qualification](0018-read-error-indication.md)
+
 The row 15 bench checks outstanding reads, ACK counts and STALL on a long
 transfer. Row 16 checks incrementing addresses, host gaps and ordered data
 across CS# splits.
