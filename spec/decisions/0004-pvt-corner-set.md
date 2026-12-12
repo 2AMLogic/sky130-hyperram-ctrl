@@ -1,11 +1,19 @@
 # 0004 PVT corner set
 
-Status: proposed (unratified).
+Status: ratified on merge under the reviewer keys, with the target spec
+([0013](0013-ratification-with-c1-rider.md)). Settled at ratification: the two
+tie-breaks below by [0012](0012-corner-set-tie-breaks.md), the tCSM thermal
+basis (C3) by [0011](0011-tcsm-thermal-basis.md), and the I/O supply window by
+[0010](0010-io-supply-window-bounded-by-device-vccq.md).
 
 ## Decision
-Core STA: all `sky130_fd_sc_hd` liberty corners in the pinned PDK. ngspice:
+Core STA: all `sky130_fd_sc_hd` liberty corners in the pinned PDK are run and
+recorded; those inside 1.62–1.98 V decide pass/fail and the rest are reported
+(decision [0014](0014-ratification-review-clarifications.md)). ngspice:
 tt/ff/ss/fs/sf, temperature −40 … +125 °C sampled at −40/27/125 °C. Supplies:
-core 1.8 V ±10 %, I/O supply ±10 % around its nominal (decision 0002).
+core 1.8 V ±10 %, I/O supply ±10 % around its nominal (decision 0002), amended
+by decision 0010 to 2.97–3.60 V. A simulation that includes a pad cell also
+crosses the two supplies (decision 0012).
 
 ## Context
 The −40 … +125 °C range is the one proposed in issue #2; this record
@@ -30,8 +38,10 @@ This is corroboration, not a new argument, and it changes no number here.
   in the inspected PDK.
 
 So three blocks on the same PDK converge on the same five process corners and
-the same temperature range. Two differences are left for the ratifier rather
-than settled here:
+the same temperature range. Two differences were left for the ratifier. Both
+are settled by decision [0012](0012-corner-set-tie-breaks.md): the 27 °C sample
+is kept, and the cross-supply codes are adopted for pad-inclusive simulation.
+The reasoning each was settled on:
 
 1. **Mid temperature sample point.** sky130-pll ratified **27 °C** (as here);
    sky130-io-ring proposes **25 °C**. A 2 °C difference changes no verdict, but
@@ -46,7 +56,7 @@ than settled here:
    but it widens the corner set, so it is a ratification choice, not a
    Builder's.
 
-Neither point is a reason to change a number in this record now.
+Neither point changed a number in this record.
 
 ### C3 — the +125 °C point is outside the device's published tCSM basis
 
@@ -66,10 +76,11 @@ adopting 1.00 µs at +125 °C is the **loose** direction, not the conservative
 one: a down-counter sized to it could hold CS# low longer than the device
 tolerates between refreshes, and that would not show up at 27 °C.
 
-Not settled here, and no number in this record changes. `tCSM` is kept
+Settled by decision [0011](0011-tcsm-thermal-basis.md): option 1. No number in
+this record changes. `tCSM` is kept
 **parameterized** in [`../target-spec.md`](../target-spec.md) row 9 with 1.00 µs
 recorded as an *Industrial Plus*-basis default, and the +125 °C point is marked
-not covered for that row. The ratifier's choice — stated, not implied:
+not covered for that row. The choice — stated, not implied:
 
 1. accept an explicitly Industrial Plus thermal basis for this row, leaving
    +125 °C uncovered for tCSM while the rest of the corner set stands; or
@@ -78,8 +89,10 @@ not covered for that row. The ratifier's choice — stated, not implied:
 3. obtain or measure an Extended-range figure, which the public definition does
    not supply.
 
-Like C1/C2 in [`../pad-interface.md`](../pad-interface.md), this is owed a
-decision record before ratification, and no row is relaxed to make it go away.
+Like C2 in [`../pad-interface.md`](../pad-interface.md), this was owed a
+decision record before ratification, and no row was relaxed to make it go
+away. C1 there remains open, as the ratified spec's single named rider
+([0013](0013-ratification-with-c1-rider.md)).
 
 ## Consequences
 Each result records its corner in its name; recorded results are append-only.

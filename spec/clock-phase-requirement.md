@@ -1,11 +1,14 @@
-# CLK90 / write-path clock requirement (DRAFT)
+# CLK90 / write-path clock requirement
 
-Status: **DRAFT, unratified** (issue #39, decision [0006](decisions/0006-clk90-requirement.md)).
+Status: **ratified with the target spec** (issue #39, decision
+[0006](decisions/0006-clk90-requirement.md); ratification
+[0013](decisions/0013-ratification-with-c1-rider.md)).
 It states how far the clock that launches the write-path CK may sit from a
 quarter period behind the data-launch clock, and how much jitter is allowed. It
 does not design a clock source, and it does not touch any ratified row. The
 read-capture margin of [target-spec.md](target-spec.md) row 12 (20 %) is a
-separate proposal and is not used here.
+separate figure (decision [0003](decisions/0003-read-capture.md)) and is not
+used here.
 
 ## Source values (from [device-model-params.md](device-model-params.md))
 
