@@ -35,7 +35,10 @@ violate the limit.
 One consequence of the transcription worth recording here, because it changes
 what "initial latency" means for this decision: the interface definition
 **publishes no single initial-latency count**. It defines an encodable range of
-3–16 clocks in a configuration register and leaves the implemented options and
-the reset default device-dependent. Configure the controller and the device
-to the same count and mode within the v1 operating envelope in
-[0017](0017-latency-within-cs-low-budget.md).
+3–16 clocks in a configuration register and leaves the available options and
+the reset default device-dependent. The v1 controller must be configurable
+across 3–16 base clocks in both variable and fixed mode. Configure the
+controller and the device to the same count and mode before memory access.
+[0017](0017-latency-within-cs-low-budget.md) applies the CS#-low budget to
+transactions at each rate, including the ceiling of 9 base clocks at the
+25 MHz fallback, and records the current RTL gaps at counts 3 and 16.

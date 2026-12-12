@@ -83,8 +83,8 @@ Why the other two options were rejected:
   the counter establishes burst splitting under that configuration only.
 - **One-beat boundary.** The whole first beat must fit at maximum doubled
   latency before the controller can split a burst. Decision
-  [0017](0017-latency-within-cs-low-budget.md) sets the supported base counts
-  at 25 and 50 MHz and the single-read and single-write proof.
+  [0017](0017-latency-within-cs-low-budget.md) sets the transaction latency
+  ceiling at each rate and the single-read and single-write proof.
 - **A smaller figure is a configuration value, not a redesign.** The
   controller's CS#-low budget is the configuration register `cfg_tcsm`,
   counted in core clocks (`rtl/hyperram_ctrl/hyperram_ctrl.v`, read at
