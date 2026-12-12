@@ -32,7 +32,7 @@ closed:
 |---|---|---|
 | H1 data capture | DQ into the capture flops (`u_cap`), clocked by the delayed strobe | the row 12 budget in section 2 (SPICE pad+chain, then arithmetic). STA cannot express a DQ delay relative to the strobe clock (klayout-tools#7399), so no STA number grades H1 until the tool can |
 | H2 ring to core | ring data cross directly into the core. Only the Gray write pointer passes through two synchronizer flops | Use the CT skew sweep to check that the pointer exposes only settled entries. Bound Gray-bit skew at the first synchronizer inputs below the minimum interval between pointer increments. Bound ring-data arrival, including setup, before the earliest core capture that can use the synchronized pointer. Report both checks on routed paths while the asynchronous clock cut is active. These bounds are unverified |
-| H3 extra-latency sample | RWDS level sampled by `clk` during CA (row 10); the path behind the related reading's −1.069 ns hold | At 25 and 50 MHz drive the latest CA indication 12 ns (tDSV) after CS# falls at the device, include board flight and maximum pad input delay, and check the sampled single/double latency for both RWDS levels. The [row 10 bench](../../verification/ctrl/test_row10_rwds_extra_latency.py) sweeps up to 8 ns of added skew from its CK-based stimulus. That sweep does not establish this CS#-referenced bound |
+| H3 extra-latency sample | RWDS level sampled by `clk` during CA (row 10); the path behind the related reading's −1.069 ns hold | At 25 and 50 MHz, use the loaded CS# falling edge at the device as the timing origin. Use 12 ns for tDSV once the CS# slew evidence in §3 supports that bound, or the later stimulus required by case 2. Include RWDS board flight and maximum pad input delay. Check that the controller selects single and double latency for RWDS low and high, respectively. The [row 10 bench](../../verification/ctrl/test_row10_rwds_extra_latency.py) sweeps up to 8 ns of added skew from CK and checks functional selection independently of the pin proof |
 
 ### Which liberty corners decide pass/fail
 
@@ -62,6 +62,7 @@ or validated bounds for the missing combinations.
 |---|---|---|
 | 1 bus clock | clk-domain STA (asynchronous groups) at the rate, plus the pin SPICE of rows 11, 12, 14 | 8 in-window liberty corners; 75 SPICE corners |
 | 4 latency | clk-domain STA at 25 and 50 MHz, plus CT | 8 in-window liberty corners |
+| 10 RWDS extra latency | CT for selection; H3 for C1-conditional pin timing | functional and clock period corners, with CS# slew across 75 pad corners |
 | 11 read capture | H1 budget, section 2 | 75 SPICE corners |
 | 12 read-capture margin | H1 budget, section 2 | 75 SPICE corners; 8 in-window liberty corners for flop setup/hold terms |
 | 14 write path | pad output SPICE plus clk-domain STA | 75 SPICE corners; 8 in-window liberty corners |
@@ -177,24 +178,26 @@ mismatch is the other lever, filed on the sibling.
 
 ## 3. C1 acceptance
 
-Row 1 (bus clock, 50 MHz target) is graded by "STA + SPICE pad timing", and
-that SPICE consumes the same device AC timings. **Row 1 is conditional on C1
-with rows 11, 12, 14 and 19**, and is not met while C1 is open. Every list of
-conditional rows in `spec/` now reads **1, 11, 12, 14 and 19**.
+Rows **1, 11, 12, 14 and 19** depend on device AC timings and are conditional
+on C1. **Row 10's pin proof (H3) is also conditional on C1** because tDSV is
+measured from CS# falling at the device. The functional check of latency
+selection can run while C1 is open.
 
-**Required pad evidence.** For each driven DQ, write RWDS and single-ended
-CK, characterize both output transitions at the selected drive setting and
-board load across all 75 corners. Report the minimum achieved rise and fall
-slew, limiting corners and the loaded waveforms to evaluate setup and hold.
-Use `0.6 × VDDIO / t(20–80 %)` in V/ns. The 3.0 V-class comparison gives a
-2.06 V/ns data floor. Single-ended CK has a 1 V/ns floor. GE.3 and GE.4
-give one-sided limits at different corners and cannot establish these minima.
+**Required pad evidence.** For each driven DQ, write RWDS, single-ended CK
+and CS#, characterize both output transitions at the selected drive setting
+and actual board load across all 75 corners. Report the minimum achieved
+rise and fall slew, limiting corners and loaded waveforms at the device
+pins. Use `0.6 × VDDIO / t(20–80 %)` in V/ns. The 3.0 V-class comparison
+gives the 2.06 V/ns data floor, single-ended CK has a 1 V/ns floor, and
+CS# uses the interface's 2 V/ns AC assumption. GE.3 and GE.4 give one-sided
+limits at different corners and cannot establish these minima.
 [Pad comparison and measurement request for io-ring#7](../pad-interface.md)
 
-1. **Measured floors met.** With DQ/write RWDS ≥ 2.06 V/ns and CK ≥ 1 V/ns
-   on both transitions everywhere, check 50 MHz setup and hold at all corners
-   against the carried 100 MHz tIS/tIH (1.00 ns each). C1 closes if timing
-   also passes.
+1. **Measured floors met.** With DQ/write RWDS ≥ 2.06 V/ns, CK ≥ 1 V/ns
+   and CS# ≥ 2 V/ns on both transitions at every corner, check 50 MHz
+   setup and hold against the carried 100 MHz tIS/tIH (1.00 ns each).
+   Run H3 at 25 and 50 MHz using 12 ns from the loaded CS# falling edge.
+   C1 closes when both timing checks pass.
 2. **Below-floor slew.** Use the loaded waveforms to bound the external
    stable DQ and mask interval around both CK edges.
    A valid low is at or below VIL(max) = 0.30 × VCC and a valid high at or
@@ -202,11 +205,14 @@ give one-sided limits at different corners and cannot establish these minima.
    and the latest for hold over the possible input threshold range. Threshold
    crossings bound the time available at the pins. The receiver's internal
    setup and hold requirements can change with slew. Closing C1 on this path
-   also requires device timing characterized for the measured data and clock
-   slews over the applicable loads and corners. Check both edges at 50 MHz
-   using at least 1.00 ns on each side and any stricter characterized limit.
-   Record the characterization and result for the operator decision. Missing
-   slew or receiver evidence keeps C1 open.
+   requires device timing characterized over the applicable loads and corners
+   for the measured waveforms. For data, mask and CK, check both edges at
+   50 MHz using at least 1.00 ns on each side and any stricter characterized
+   setup and hold limit. For below-floor CS#, obtain a device CS#-to-RWDS
+   bound that covers the measured falling waveform. Run H3 at both rates
+   using the later of 12 ns and that bound, with the corresponding CS#
+   timing reference. Record the characterization and timing results for
+   the operator decision. Missing slew or receiver evidence keeps C1 open.
 3. **Timing miss.** Evaluate the 25 MHz fallback or request a pad change
    from io-ring and record the decision. A lower clock alone cannot
    establish the electrical slew floor.

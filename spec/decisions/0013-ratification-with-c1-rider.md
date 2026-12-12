@@ -32,7 +32,7 @@ issue #2):
 
 1. **The target spec is ratified**: [../target-spec.md](../target-spec.md)
    rows 1–20, the interface files its [index](../README.md) names, and decision
-   records 0001–0012 and 0014–0016. This record governs the merge.
+   records 0001–0012 and 0014–0017. This record governs the merge.
 2. **C2, C3 and C4 are settled** by 0010, 0011 and 0012, each from the evidence
    already in the draft, as the ruling directs.
 3. **C1 is the single named rider.** Its scope is set out below.
@@ -54,22 +54,22 @@ corner. The write-up is
 [../pad-interface.md](../pad-interface.md), section C1.
 
 - **What it conditions.** Any claim that consumes a device AC timing. In
-  [../target-spec.md](../target-spec.md) those are rows **1, 11, 12, 14 and 19** (row 1 because its pin SPICE consumes them).
-  They are conditional on C1, and **a conditional row is not met while C1 is
-  open**. Results may still be recorded, and each states the unmet assumption.
-- **How it closes.** By an experiment, not an argument: characterize the pad's
-  actual output slew into the real load across the corner set, then show the
-  write-path setup and hold still close at 50 MHz with that slew, against a
-  model whose tIS and tIH are the 100 MHz-column values. The ask is filed as
+  [../target-spec.md](../target-spec.md) that covers rows **1, 11, 12, 14
+  and 19**, and the **pin-level proof of row 10**. These proofs depend on C1.
+  Row 10's functional check of latency selection can run while C1 is open.
+- **How it closes.** Characterize the pad slew into the real load across
+  the corner set, including CS# at the device. Show passing write-path
+  setup and hold at 50 MHz and check the CS#-referenced RWDS indication at
+  25 and 50 MHz. The ask is filed as
   `2AMLogic/sky130-io-ring#7`, item 5 of the restated list. #98 closed on
   2026-11-15 with the finding that the pad liberty gives delay arcs but no
   fast-corner figure at this voltage class, so liberty alone cannot close C1.
 - **What passes.** Case 1 requires measured minima of 2.06 V/ns for data
-  and write mask and 1 V/ns for single-ended CK, plus passing pin timing at
-  all 75 corners. If a measured edge misses its floor, case 2 requires
-  receiver timing characterized for that slew, a passing 50 MHz pin check
-  against those bounds, and an operator decision. C1 stays open while any
-  of that evidence is missing.
+  and write mask, 1 V/ns for single-ended CK and 2 V/ns for CS#, plus
+  passing pin timing at all 75 corners. Case 2 requires device timing
+  characterized for below-floor waveforms, including a CS#-to-RWDS bound
+  for below-floor CS#, passing pin checks at the required rates, and an
+  operator decision. C1 stays open while any of that evidence is missing.
   [Acceptance criteria](0014-ratification-review-clarifications.md)
 - **If it does not close.** The response is the 25 MHz fallback (decision 0003)
   or a pad change requested from io-ring, each by a new decision record. Agents

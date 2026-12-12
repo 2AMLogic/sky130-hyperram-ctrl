@@ -29,12 +29,14 @@ results pass; a change to a row is a new decision record.
 **C1, input slew rate (open).** Every AC timing in the device interface assumes
 a 2 V/ns input slew (≥ 1 V/ns for a single-ended CK), and the pad's achievable
 slew into the real load is unmeasured. C1 uses the 3.0 V-class comparison
-floor of 2.06 V/ns for DQ and write RWDS. The pad targets only establish
-one-sided bounds at individual corners. Until the pad is characterized
-(`2AMLogic/sky130-io-ring#7`), every claim that consumes a device AC timing
+floor of 2.06 V/ns for DQ and write RWDS and the interface's 2 V/ns floor
+for CS#. The pad targets only establish one-sided bounds at individual
+corners. Until the pad is characterized (`2AMLogic/sky130-io-ring#7`),
+every claim that consumes a device AC timing
 rests on an assumption this spec has not met. Target-spec rows 1, 11, 12, 14 and
-19 are conditional on C1 and are not met while it is open. Written up in
-[pad-interface.md](pad-interface.md), section C1; scope and closure in decision
+19 are conditional on C1 and are not met while it is open. Row 10's pin-level
+proof is also conditional on C1. Its functional latency-selection check can
+run independently. See [pad-interface.md](pad-interface.md) and decision
 [0013](decisions/0013-ratification-with-c1-rider.md).
 
 The power-up sequencing consequence in [pad-interface.md](pad-interface.md) is
@@ -62,6 +64,7 @@ This list must match `ls spec/decisions/` exactly:
 - 0014 ratification review: timing grading, read-capture budget, C1 acceptance, board requirements
 - 0015 host integration with the v1 even-word register map
 - 0016 power-up timing and pipelined host transfers
+- 0017 initial latency within the CS#-low budget
 
 HyperBus and HyperRAM only name the interface. Nothing here claims
 conformance to any device.

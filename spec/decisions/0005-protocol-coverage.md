@@ -36,6 +36,6 @@ One consequence of the transcription worth recording here, because it changes
 what "initial latency" means for this decision: the interface definition
 **publishes no single initial-latency count**. It defines an encodable range of
 3–16 clocks in a configuration register and leaves the implemented options and
-the reset default device-dependent. So the variable/fixed latency coverage this
-record decides must be *configurable over that range*, not built against a
-constant.
+the reset default device-dependent. Configure the controller and the device
+to the same count and mode within the v1 operating envelope in
+[0017](0017-latency-within-cs-low-budget.md).
