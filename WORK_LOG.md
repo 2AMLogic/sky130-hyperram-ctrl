@@ -3,6 +3,17 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Guide triage role; entries are append-only.
 
+### 2026-12-13
+
+- **PR #267**: fix(flow): print the layout status line from the computed area
+- **PR #266**: fix(rtl): keep hb_rwds_oe low during zero-latency CR0 writes
+- **PR #262**: fix(characterization): validate report counts and spec bindings
+- **PR #260**: feat: derive traceable characterization table from controller records
+- **Issue #265** (closed): flow/hyperram.py: publish() raises NameError on undefined 'core' after commit a51e8db
+- **Issue #261** (closed): Harden derive_characterization.py: reconcile report header counts with test tallies, fail on unparsed sibling commit
+- **Issue #259** (closed): T1 item 8 — derive a traceable characterization table from the controller records
+- **Issue #256** (closed): RTL drives RWDS during zero-latency CR0 writes
+
 ### 2026-11-30
 
 - **PR #250**: refactor: drop klt reason-inventory gate from signoff reason checker
