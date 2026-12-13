@@ -94,8 +94,16 @@ async def negative_control_limit_disabled_is_flagged(dut):
 async def budget_too_small_sets_status_bit(dut):
     """A budget too small for even one beat is reported (STATUS[1]), not hidden."""
     b = await Bench(dut).start()
-    await b.wait_ready()
-    await b.configure(lat=6, tcsm=8)
-    await b.read(0x10, 2)
-    await b.idle(10)
-    assert (await b.cfg_read(6)) & 2
+    for write in (False, True):
+        await b.wait_ready()
+        await b.configure(lat=6, tcsm=8)
+        assert (await b.cfg_read(6)) & 2 == 0
+        if write:
+            await b.write(0x10, [0xabcdef01])
+            assert b.mem_beat(0x10) == 0xabcdef01
+        else:
+            assert await b.read(0x10, 2) == [0, 0]
+        await b.idle(10)
+        assert (await b.cfg_read(6)) & 2
+        if not write:
+            await b.restart()

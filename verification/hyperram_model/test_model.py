@@ -18,7 +18,7 @@ from model import (CR0_FIXED_LATENCY_BIT, PLACEHOLDER, REG_CR0, REG_ID0,
                    REG_ID1, HyperRamModel, ca_bytes)
 
 HALF = 10.0                                   # half CK period, ns (50 MHz)
-LAT = PLACEHOLDER.initial_latency_clk         # CK cycles, CA included
+LAT = PLACEHOLDER.initial_latency_clk         # CK cycles after CA1 capture
 CS_PAD_NS = 5.0                               # Host pad either side of CS# low
 # Host gap between transactions: one CK period, but never shorter than tCSHI.
 CS_HIGH_NS = max(2 * HALF, PLACEHOLDER.t_cshi_ns + HALF)
@@ -26,19 +26,19 @@ CS_HIGH_NS = max(2 * HALF, PLACEHOLDER.t_cshi_ns + HALF)
 
 def latency_idle_edges(lat=LAT):
     """Edges ``Host`` must idle after CA before the first data edge: latency
-    is ``2 * lat`` half-periods from the first CA edge, and CA took 6."""
-    return 2 * lat - 6
+    starts on falling edge 4, and the last two CA edges overlap the wait."""
+    return 2 * (lat - 1)
 
 
 def read_cs_low_ns(nwords, lat=LAT):
     """CS# low time of ``Host.read(_, nwords)``: a CS_PAD_NS pad at each end
     plus one HALF per CK edge (6 CA + latency_idle_edges + 2 * nwords data)."""
-    return 2 * CS_PAD_NS + HALF * (2 * lat + 2 * nwords)
+    return 2 * CS_PAD_NS + HALF * (6 + latency_idle_edges(lat) + 2 * nwords)
 
 
 def words_within_tcsm(lat=LAT):
     """Largest ``Host.read`` word count whose CS# low still fits inside tCSM."""
-    return int((PLACEHOLDER.t_csm_ns - 2 * CS_PAD_NS - 2 * HALF * lat) // (2 * HALF))
+    return int((PLACEHOLDER.t_csm_ns - read_cs_low_ns(0, lat)) // (2 * HALF))
 
 
 class Host:
@@ -80,7 +80,7 @@ class Host:
     def read(self, word, nwords, register=False):
         rwds_ca = self.begin(ca_bytes(word, True, register))
         lat = self.m.p.initial_latency_clk * (2 if rwds_ca else 1)
-        self.idle(2 * lat - 6)
+        self.idle(latency_idle_edges(lat))
         data = [self._edge().dq for _ in range(2 * nwords)]
         self.end()
         return bytes(data)
@@ -88,7 +88,7 @@ class Host:
     def write(self, word, data, mask=None, register=False):
         rwds_ca = self.begin(ca_bytes(word, False, register))
         lat = 0 if register else self.m.p.initial_latency_clk * (2 if rwds_ca else 1)
-        self.idle(2 * lat - 6 if lat else 0)
+        self.idle(latency_idle_edges(lat) if lat else 0)
         for i, b in enumerate(data):
             self._edge(dq=b, rwds=(mask[i] if mask else 0))
         self.end()

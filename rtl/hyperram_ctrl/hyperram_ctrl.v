@@ -12,8 +12,8 @@
 //
 // Configuration port (cfg_*): 16-bit registers, read combinationally.
 //   0 CTRL    [0] fixed latency, [1] restart power-up interval (self-clearing)
-//   1 LAT     [3:0] initial latency in clocks (clamped to >= 4)
-//   2 TCSM    CS#-low budget in core clocks (row 9)
+//   1 LAT     [4:0] base latency in clocks (effective range 3..16)
+//   2 TCSM    CS#-low budget in core clocks, excluding the three CA clocks
 //   3 PU      power-up interval in core clocks (row 8)
 //   4 CS_HI   [3:0] minimum CS#-high clocks (clamped to >= 4)
 //   5 TAPS    [2:0] read-capture tap, [6:4] CK-shift tap (static in operation)
@@ -23,7 +23,7 @@
 `default_nettype none
 
 module hyperram_ctrl #(
-    parameter [3:0]  LAT_DEFAULT    = 4'd6,
+    parameter [4:0]  LAT_DEFAULT    = 5'd6,
     parameter [15:0] TCSM_DEFAULT   = 16'd64,
     parameter [15:0] PU_DEFAULT     = 16'd256,
     parameter [3:0]  CS_HI_DEFAULT  = 4'd4,
@@ -60,7 +60,7 @@ module hyperram_ctrl #(
 );
     // ---- configuration registers ------------------------------------------
     reg        cfg_fixed_lat;
-    reg [3:0]  cfg_lat;
+    reg [4:0]  cfg_lat;
     reg [15:0] cfg_tcsm;
     reg [15:0] cfg_pu;
     reg [3:0]  cfg_cs_hi;
@@ -85,7 +85,7 @@ module hyperram_ctrl #(
             if (cfg_we) begin
                 case (cfg_adr)
                     3'd0: begin cfg_fixed_lat <= cfg_wdata[0]; cfg_restart <= cfg_wdata[1]; end
-                    3'd1: cfg_lat    <= cfg_wdata[3:0];
+                    3'd1: cfg_lat    <= cfg_wdata[4:0];
                     3'd2: cfg_tcsm   <= cfg_wdata;
                     3'd3: cfg_pu     <= cfg_wdata;
                     3'd4: cfg_cs_hi  <= cfg_wdata[3:0];
@@ -99,7 +99,7 @@ module hyperram_ctrl #(
     always @(*) begin
         case (cfg_adr)
             3'd0:    cfg_rdata = {15'd0, cfg_fixed_lat};
-            3'd1:    cfg_rdata = {12'd0, cfg_lat};
+            3'd1:    cfg_rdata = {11'd0, cfg_lat};
             3'd2:    cfg_rdata = cfg_tcsm;
             3'd3:    cfg_rdata = cfg_pu;
             3'd4:    cfg_rdata = {12'd0, cfg_cs_hi};
