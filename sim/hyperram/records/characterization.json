@@ -50,12 +50,12 @@
     {
       "id": "#184",
       "role": "postroute_setup_violation",
-      "scope": "u_cap -> wb_dat_r setup violation (-6.76799 ns at ss_n40C_1v76, related clocks)"
+      "scope": "u_cap -> wb_dat_r setup violation under related clocks"
     },
     {
       "id": "#185",
       "role": "postroute_hold_violation",
-      "scope": "hb_rwds_i -> u_fsm hold violation (-1.069 ns at ss_n40C_1v76, related clocks)"
+      "scope": "hb_rwds_i -> u_fsm hold violation under related clocks"
     },
     {
       "id": "2AMLogic/sky130-io-ring#7",
@@ -153,7 +153,17 @@
             "max_transition_violation_count": 29,
             "max_capacitance_violation_count": 1
           }
-        ]
+        ],
+        "unconstrained_endpoint_counts_by_corner": {
+          "ff_100C_1v65": 137,
+          "ff_100C_1v95": 137,
+          "ff_n40C_1v65": 137,
+          "ff_n40C_1v76": 137,
+          "ff_n40C_1v95": 137,
+          "ss_n40C_1v76": 137,
+          "tt_025C_1v80": 137,
+          "tt_100C_1v80": 137
+        }
       },
       "corners": [
         {
@@ -948,7 +958,17 @@
             "max_transition_violation_count": 29,
             "max_capacitance_violation_count": 1
           }
-        ]
+        ],
+        "unconstrained_endpoint_counts_by_corner": {
+          "ff_100C_1v65": 137,
+          "ff_100C_1v95": 137,
+          "ff_n40C_1v65": 137,
+          "ff_n40C_1v76": 137,
+          "ff_n40C_1v95": 137,
+          "ss_n40C_1v76": 137,
+          "tt_025C_1v80": 137,
+          "tt_100C_1v80": 137
+        }
       },
       "corners": [
         {
@@ -1718,7 +1738,17 @@
           "unit": "ns",
           "corner": "ff_n40C_1v95"
         },
-        "in_window_electrical_violations": []
+        "in_window_electrical_violations": [],
+        "unconstrained_endpoint_counts_by_corner": {
+          "ff_100C_1v65": 341,
+          "ff_100C_1v95": 341,
+          "ff_n40C_1v65": 341,
+          "ff_n40C_1v76": 341,
+          "ff_n40C_1v95": 341,
+          "ss_n40C_1v76": 341,
+          "tt_025C_1v80": 341,
+          "tt_100C_1v80": 341
+        }
       },
       "corners": [
         {
@@ -3161,7 +3191,12 @@
     "delay_chain_ngspice": {
       "source_path": "sim/delay-chain/records/sim.report.json",
       "source_sha256": "sha256:ac05854cd9cb1a5c3eb1ed41aafa8e189726300afb3dca99e0ce2de93f3f36d4",
-      "summary_csv_path": "sim/delay-chain/records/summary.csv",
+      "source_entry": "corners",
+      "source_fields": [
+        "corner_id",
+        "status",
+        "measurements"
+      ],
       "corners_matrix_path": "sim/delay-chain/corners.json",
       "scope": "controller_delay_chain_schematic_only",
       "parasitics": "none (schematic-level MOSFET subckts only; post-layout klt pex not yet run)",
@@ -3199,94 +3234,100 @@
         "failed": 0,
         "status": "pass"
       },
+      "monotonicity": {
+        "monotonic_corners": 45,
+        "total_corners": 45,
+        "measurement_failed_corners": 0,
+        "nonmonotonic_corner_ids": []
+      },
       "taps": [
         {
           "tap": 0,
           "cells": 2,
+          "units": "ns",
           "rise_min_ns": 0.5248,
           "rise_max_ns": 1.3814,
           "rise_max_over_min": 2.632,
           "fall_min_ns": 0.509,
           "fall_max_ns": 1.4779,
-          "fall_max_over_min": 2.9034,
-          "units": "ns"
+          "fall_max_over_min": 2.9034
         },
         {
           "tap": 1,
           "cells": 4,
+          "units": "ns",
           "rise_min_ns": 1.0415,
           "rise_max_ns": 2.7579,
           "rise_max_over_min": 2.6479,
           "fall_min_ns": 0.9926,
           "fall_max_ns": 2.9525,
-          "fall_max_over_min": 2.9744,
-          "units": "ns"
+          "fall_max_over_min": 2.9744
         },
         {
           "tap": 2,
           "cells": 6,
+          "units": "ns",
           "rise_min_ns": 1.5529,
           "rise_max_ns": 4.1342,
           "rise_max_over_min": 2.6623,
           "fall_min_ns": 1.4759,
           "fall_max_ns": 4.427,
-          "fall_max_over_min": 2.9994,
-          "units": "ns"
+          "fall_max_over_min": 2.9994
         },
         {
           "tap": 3,
           "cells": 8,
+          "units": "ns",
           "rise_min_ns": 2.072,
           "rise_max_ns": 5.5104,
           "rise_max_over_min": 2.6594,
           "fall_min_ns": 1.9614,
           "fall_max_ns": 5.9019,
-          "fall_max_over_min": 3.009,
-          "units": "ns"
+          "fall_max_over_min": 3.009
         },
         {
           "tap": 4,
           "cells": 10,
+          "units": "ns",
           "rise_min_ns": 2.5798,
           "rise_max_ns": 6.8858,
           "rise_max_over_min": 2.6692,
           "fall_min_ns": 2.4466,
           "fall_max_ns": 7.3764,
-          "fall_max_over_min": 3.0149,
-          "units": "ns"
+          "fall_max_over_min": 3.0149
         },
         {
           "tap": 5,
           "cells": 12,
+          "units": "ns",
           "rise_min_ns": 3.0999,
           "rise_max_ns": 8.2602,
           "rise_max_over_min": 2.6646,
           "fall_min_ns": 2.9318,
           "fall_max_ns": 8.8503,
-          "fall_max_over_min": 3.0188,
-          "units": "ns"
+          "fall_max_over_min": 3.0188
         },
         {
           "tap": 6,
           "cells": 14,
+          "units": "ns",
           "rise_min_ns": 3.6082,
           "rise_max_ns": 9.6347,
           "rise_max_over_min": 2.6702,
           "fall_min_ns": 3.4159,
           "fall_max_ns": 10.3243,
-          "fall_max_over_min": 3.0224,
-          "units": "ns"
+          "fall_max_over_min": 3.0224
         },
         {
           "tap": 7,
           "cells": 16,
+          "units": "ns",
           "rise_min_ns": 4.1202,
           "rise_max_ns": 10.9936,
           "rise_max_over_min": 2.6682,
           "fall_min_ns": 3.8938,
           "fall_max_ns": 11.7813,
-          "fall_max_over_min": 3.0257,
-          "units": "ns"
+          "fall_max_over_min": 3.0257
         }
       ]
     },
@@ -3659,14 +3700,33 @@
       "declared_corners": "all core + all ngspice",
       "spec_ratified": false,
       "verdict": "unresolved",
-      "verdict_basis": "Controller-only post-route STA extrapolates in-window clk Fmax >= 256.187 MHz, but related-clocks reading fails setup (-6.76799 ns, #184) and hold (-1.069 ns, #185), electrical checks fail (#173), I/O ports are unconstrained, and SPICE pad timing is absent.",
+      "verdict_basis": "Controller-only post-route STA provides extrapolated Fmax and in-window timing and electrical results. Clock, I/O and pad constraints still require closure.",
       "controller_only_evidence": [
         {
           "kind": "sta_postroute_related",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/sta-postroute.json",
-          "source_entry": "corners[0..15]",
-          "condition_or_corner": "16 sky130_fd_sc_hd corners (8 in 1.62-1.98 V window)",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner",
+            "fmax_mhz",
+            "estimated_power_mw",
+            "power_basis",
+            "worst_slack_ns",
+            "worst_hold_slack_ns",
+            "electrical_checks",
+            "constraint_completeness.unconstrained_endpoints.count"
+          ],
+          "condition_or_corner": [
+            "ff_100C_1v65",
+            "ff_100C_1v95",
+            "ff_n40C_1v65",
+            "ff_n40C_1v76",
+            "ff_n40C_1v95",
+            "ss_n40C_1v76",
+            "tt_025C_1v80",
+            "tt_100C_1v80"
+          ],
           "clock_assumption": {
             "clock_mode": "propagated",
             "clocks": [
@@ -3737,15 +3797,44 @@
                 "max_transition_violation_count": 29,
                 "max_capacitance_violation_count": 1
               }
-            ]
+            ],
+            "unconstrained_endpoint_counts_by_corner": {
+              "ff_100C_1v65": 137,
+              "ff_100C_1v95": 137,
+              "ff_n40C_1v65": 137,
+              "ff_n40C_1v76": 137,
+              "ff_n40C_1v95": 137,
+              "ss_n40C_1v76": 137,
+              "tt_025C_1v80": 137,
+              "tt_100C_1v80": 137
+            }
           }
         },
         {
           "kind": "sta_postroute_async",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/sta-postroute-async.json",
-          "source_entry": "corners[0..15]",
-          "condition_or_corner": "16 sky130_fd_sc_hd corners (8 in 1.62-1.98 V window)",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner",
+            "fmax_mhz",
+            "estimated_power_mw",
+            "power_basis",
+            "worst_slack_ns",
+            "worst_hold_slack_ns",
+            "electrical_checks",
+            "constraint_completeness.unconstrained_endpoints.count"
+          ],
+          "condition_or_corner": [
+            "ff_100C_1v65",
+            "ff_100C_1v95",
+            "ff_n40C_1v65",
+            "ff_n40C_1v76",
+            "ff_n40C_1v95",
+            "ss_n40C_1v76",
+            "tt_025C_1v80",
+            "tt_100C_1v80"
+          ],
           "clock_assumption": {
             "clock_mode": "propagated",
             "clocks": [
@@ -3823,15 +3912,44 @@
                 "max_transition_violation_count": 29,
                 "max_capacitance_violation_count": 1
               }
-            ]
+            ],
+            "unconstrained_endpoint_counts_by_corner": {
+              "ff_100C_1v65": 137,
+              "ff_100C_1v95": 137,
+              "ff_n40C_1v65": 137,
+              "ff_n40C_1v76": 137,
+              "ff_n40C_1v95": 137,
+              "ss_n40C_1v76": 137,
+              "tt_025C_1v80": 137,
+              "tt_100C_1v80": 137
+            }
           }
         },
         {
           "kind": "sta_prelayout",
           "scope": "controller_core_only_synthesized",
           "source_path": "sim/hyperram/records/sta.json",
-          "source_entry": "corners[0..15]",
-          "condition_or_corner": "16 sky130_fd_sc_hd corners (8 in 1.62-1.98 V window)",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner",
+            "fmax_mhz",
+            "estimated_power_mw",
+            "power_basis",
+            "worst_slack_ns",
+            "worst_hold_slack_ns",
+            "electrical_checks",
+            "constraint_completeness.unconstrained_endpoints.count"
+          ],
+          "condition_or_corner": [
+            "ff_100C_1v65",
+            "ff_100C_1v95",
+            "ff_n40C_1v65",
+            "ff_n40C_1v76",
+            "ff_n40C_1v95",
+            "ss_n40C_1v76",
+            "tt_025C_1v80",
+            "tt_100C_1v80"
+          ],
           "clock_assumption": {
             "clock_mode": "ideal",
             "clocks": [
@@ -3884,34 +4002,51 @@
               "unit": "ns",
               "corner": "ff_n40C_1v95"
             },
-            "in_window_electrical_violations": []
+            "in_window_electrical_violations": [],
+            "unconstrained_endpoint_counts_by_corner": {
+              "ff_100C_1v65": 341,
+              "ff_100C_1v95": 341,
+              "ff_n40C_1v65": 341,
+              "ff_n40C_1v76": 341,
+              "ff_n40C_1v95": 341,
+              "ss_n40C_1v76": 341,
+              "tt_025C_1v80": 341,
+              "tt_100C_1v80": 341
+            }
           }
         }
       ],
       "pad_wrapper_evidence": [
         {
-          "kind": "pad_wrapper_sta",
+          "kind": "pad_liberty_inventory",
           "scope": "pad_wrapper_experiment_only",
-          "source_path": "sim/pad-sta/records/RECORD.md",
-          "source_entry": "opensta_runs + liberty_corner_coverage",
-          "condition_or_corner": "tt_025C_1v80 (5/10/20 pF), ss_100C_1v60 (10 pF), ff_n40C_1v95 OOW 5.5V",
-          "clock_assumption": {
-            "clock_mode": "ideal",
-            "port": "clk",
-            "period_ns": 20.0,
-            "wire_parasitics": "none (netlist-only)"
-          },
+          "source_path": "sim/pad-sta/records/inventory.tsv",
+          "source_entry": "rows where cell == top_gpiov2",
+          "condition_or_corner": [
+            2.97,
+            3.63
+          ],
+          "clock_assumption": null,
           "netlist_or_layout_identity": {
             "verilog_path": "sim/pad-sta/records/padwrap.v",
             "verilog_sha256": "sha256:8f4d6c15d2305edab855d0e8245c4e841d3d81ba080c39a5a4af6eb4d25ba3a4",
             "note": "Synthetic two-flop + two-pad wrapper (not the hyperram_ctrl controller netlist)"
           },
           "values": {
-            "in_window_pad_liberty_corners": [
+            "inventory_path": "sim/pad-sta/records/inventory.tsv",
+            "inventory_sha256": "sha256:6566902d0bfa0b083ab7d7940dd3a015c48e2a28a8979bc5f486e06912119393",
+            "decision_0002_vddio_window_v": [
+              2.97,
+              3.63
+            ],
+            "top_gpiov2_total_corners": 21,
+            "in_window_corner_count": 2,
+            "in_window_corners": [
               "ss_ss_100C_1v60_3v00",
               "tt_tt_025C_1v80_3v30"
             ],
-            "fast_in_window_corner_count": 0
+            "fast_in_window_corner_count": 0,
+            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window; Liberty provides only typ (3.30 V) and slow (3.00 V), so min/max pad delay spread requires ngspice characterization."
           }
         }
       ],
@@ -3935,13 +4070,13 @@
       "declared_corners": "n/a",
       "spec_ratified": false,
       "verdict": "unresolved",
-      "verdict_basis": "Single-ended hb_ck implemented in controller core; pad table unratified and typ SDF CK low half-period (8.994 ns) triggers model tCK violations.",
+      "verdict_basis": "The routed pin trace records single-ended hb_ck pulse widths at the typical corner. The pad requirements and PVT pulse-width margins remain unratified.",
       "controller_only_evidence": [
         {
           "kind": "ck_trace_observation",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/CK-TRACE.md",
-          "source_entry": "CK duty and tap latency at the pins",
+          "source_entry": "What the annotated pins do (typ corner only)",
           "condition_or_corner": "tt_025C_1v80 (typ SDF, single corner)",
           "clock_assumption": "20.0 ns core period, cfg_ck_tap=3",
           "netlist_or_layout_identity": {
@@ -3981,7 +4116,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "ratified pad cell list from 2AMLogic/sky130-io-ring",
-        "CK duty cycle (11.006 / 8.994 ns at typ) interpretation and PVT margin (#2)"
+        "CK duty cycle interpretation and PVT margin (#2)"
       ]
     },
     {
@@ -3998,11 +4133,14 @@
       "controller_only_evidence": [],
       "pad_wrapper_evidence": [
         {
-          "kind": "pad_liberty_inventory_and_review",
+          "kind": "pad_liberty_inventory",
           "scope": "pad_wrapper_experiment_only",
           "source_path": "sim/pad-sta/records/inventory.tsv",
-          "source_entry": "top_gpiov2 rows (21 corners)",
-          "condition_or_corner": "decision 0002 I/O supply window 2.97-3.63 V",
+          "source_entry": "rows where cell == top_gpiov2",
+          "condition_or_corner": [
+            2.97,
+            3.63
+          ],
           "clock_assumption": null,
           "netlist_or_layout_identity": {
             "verilog_path": "sim/pad-sta/records/padwrap.v",
@@ -4049,6 +4187,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row03_command_address.py",
@@ -4130,6 +4269,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row03_command_address.py",
           "condition_or_corner": "zero_delay_functional",
@@ -4191,7 +4331,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (4/4 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2"
       ]
     },
@@ -4211,6 +4351,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row04_latency.py",
@@ -4308,6 +4449,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row04_latency.py",
           "condition_or_corner": "zero_delay_functional",
@@ -4384,8 +4526,27 @@
           "kind": "sta_postroute_related",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/sta-postroute.json",
-          "source_entry": "in_window_summary",
-          "condition_or_corner": "8 in-window corners (1.62-1.98 V)",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner",
+            "fmax_mhz",
+            "estimated_power_mw",
+            "power_basis",
+            "worst_slack_ns",
+            "worst_hold_slack_ns",
+            "electrical_checks",
+            "constraint_completeness.unconstrained_endpoints.count"
+          ],
+          "condition_or_corner": [
+            "ff_100C_1v65",
+            "ff_100C_1v95",
+            "ff_n40C_1v65",
+            "ff_n40C_1v76",
+            "ff_n40C_1v95",
+            "ss_n40C_1v76",
+            "tt_025C_1v80",
+            "tt_100C_1v80"
+          ],
           "clock_assumption": {
             "clock_mode": "propagated",
             "clocks": [
@@ -4456,7 +4617,17 @@
                 "max_transition_violation_count": 29,
                 "max_capacitance_violation_count": 1
               }
-            ]
+            ],
+            "unconstrained_endpoint_counts_by_corner": {
+              "ff_100C_1v65": 137,
+              "ff_100C_1v95": 137,
+              "ff_n40C_1v65": 137,
+              "ff_n40C_1v76": 137,
+              "ff_n40C_1v95": 137,
+              "ss_n40C_1v76": 137,
+              "tt_025C_1v80": 137,
+              "tt_100C_1v80": 137
+            }
           }
         }
       ],
@@ -4464,7 +4635,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (4/6 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2",
         "STA at 25/50 MHz with settled clk/hb_rwds_i relationship (#2 C4, #184, #185)"
       ]
@@ -4485,6 +4656,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row05_bursts.py",
@@ -4554,6 +4726,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row05_bursts.py",
           "condition_or_corner": "zero_delay_functional",
@@ -4607,7 +4780,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (3/3 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2"
       ]
     },
@@ -4627,6 +4800,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row06_write_mask.py",
@@ -4696,6 +4870,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row06_write_mask.py",
           "condition_or_corner": "zero_delay_functional",
@@ -4749,7 +4924,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (3/3 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2"
       ]
     },
@@ -4769,6 +4944,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row07_register_space.py",
@@ -4850,6 +5026,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row07_register_space.py",
           "condition_or_corner": "zero_delay_functional",
@@ -4911,7 +5088,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (4/4 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2"
       ]
     },
@@ -4931,6 +5108,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row08_power_up.py",
@@ -5000,6 +5178,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row08_power_up.py",
           "condition_or_corner": "zero_delay_functional",
@@ -5053,7 +5232,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (3/3 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2",
         "pad power-up sequencing gap SUP.6 before VDD rises (spec/pad-interface.md)"
       ]
@@ -5074,6 +5253,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row09_max_cs_low.py",
@@ -5167,6 +5347,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row09_max_cs_low.py",
           "condition_or_corner": "zero_delay_functional",
@@ -5236,7 +5417,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (5/5 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2",
         "open gap C3: tCSM not published for +125 C Extended range (#2)"
       ]
@@ -5257,6 +5438,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row10_rwds_extra_latency.py",
@@ -5338,6 +5520,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row10_rwds_extra_latency.py",
           "condition_or_corner": "zero_delay_functional",
@@ -5399,7 +5582,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (4/4 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2",
         "hb_rwds_i -> u_fsm hold violation in related-clocks post-route STA (#185)"
       ]
@@ -5414,14 +5597,48 @@
       "declared_corners": "all ngspice",
       "spec_ratified": false,
       "verdict": "unresolved",
-      "verdict_basis": "Schematic delay chain is monotonic across 45/45 corners, but post-layout PEX, pad SPICE spread, DQ-vs-RWDS STA constraint (klayout-tools#7399) and cross-domain closure (#184/#185) are missing.",
+      "verdict_basis": "Strictly increasing rise and fall delays were measured in 45/45 schematic corners. Incomplete measurements: 0 corners. Post-layout PEX, pad SPICE spread, DQ-vs-RWDS STA constraints (klayout-tools#7399) and cross-domain closure (#184/#185) remain outstanding.",
       "controller_only_evidence": [
         {
           "kind": "delay_chain_ngspice_schematic",
           "scope": "controller_delay_chain_schematic_only",
           "source_path": "sim/delay-chain/records/sim.report.json",
-          "source_entry": "summary.csv taps 0..7",
-          "condition_or_corner": "45 decision-0004 ngspice corners (tt/ff/ss/fs/sf x -40/27/125C x 1.62/1.80/1.98V)",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner_id",
+            "status",
+            "measurements"
+          ],
+          "condition_or_corner": {
+            "process": [
+              "tt",
+              "ff",
+              "ss",
+              "fs",
+              "sf"
+            ],
+            "temperature_c": [
+              -40,
+              27,
+              125
+            ],
+            "supply_v": {
+              "vdd": [
+                1.62,
+                1.8,
+                1.98
+              ],
+              "vrwds": [
+                1.62,
+                1.8,
+                1.98
+              ]
+            },
+            "corner_count": 45,
+            "passed": 45,
+            "failed": 0,
+            "status": "pass"
+          },
           "clock_assumption": "full-rail pulse stimulus, static tap_sel, no wire/layout parasitics",
           "netlist_or_layout_identity": {
             "spice_netlist_path": "sim/delay-chain/dlychain.sp",
@@ -5430,6 +5647,8 @@
           "values": {
             "monotonic_corners": 45,
             "total_corners": 45,
+            "measurement_failed_corners": 0,
+            "nonmonotonic_corner_ids": [],
             "tap7_rise_range_ns": [
               4.1202,
               10.9936
@@ -5438,15 +5657,34 @@
               3.8938,
               11.7813
             ],
-            "units": "ns"
+            "tap_delay_unit": "ns"
           }
         },
         {
           "kind": "sta_postroute_related",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/sta-postroute.json",
-          "source_entry": "in_window_summary",
-          "condition_or_corner": "8 in-window corners",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner",
+            "fmax_mhz",
+            "estimated_power_mw",
+            "power_basis",
+            "worst_slack_ns",
+            "worst_hold_slack_ns",
+            "electrical_checks",
+            "constraint_completeness.unconstrained_endpoints.count"
+          ],
+          "condition_or_corner": [
+            "ff_100C_1v65",
+            "ff_100C_1v95",
+            "ff_n40C_1v65",
+            "ff_n40C_1v76",
+            "ff_n40C_1v95",
+            "ss_n40C_1v76",
+            "tt_025C_1v80",
+            "tt_100C_1v80"
+          ],
           "clock_assumption": {
             "clock_mode": "propagated",
             "clocks": [
@@ -5517,7 +5755,17 @@
                 "max_transition_violation_count": 29,
                 "max_capacitance_violation_count": 1
               }
-            ]
+            ],
+            "unconstrained_endpoint_counts_by_corner": {
+              "ff_100C_1v65": 137,
+              "ff_100C_1v95": 137,
+              "ff_n40C_1v65": 137,
+              "ff_n40C_1v76": 137,
+              "ff_n40C_1v95": 137,
+              "ss_n40C_1v76": 137,
+              "tt_025C_1v80": 137,
+              "tt_100C_1v80": 137
+            }
           }
         }
       ],
@@ -5525,9 +5773,16 @@
         {
           "kind": "pad_wrapper_sta",
           "scope": "pad_wrapper_experiment_only",
-          "source_path": "sim/pad-sta/records/RECORD.md",
-          "source_entry": "opensta_runs (PAD -> IN arcs)",
-          "condition_or_corner": "tt_025C_1v80, ss_100C_1v60 (in-window); ff_n40C_1v95 (OOW 5.5V)",
+          "source_path": "sim/pad-sta/records/opensta-tt-10pf.log",
+          "source_entry": "rise/fall incremental delays at u_ipad/IN",
+          "condition_or_corner": {
+            "core_corner": "tt_025C_1v80",
+            "pad_liberty_corner": "tt_tt_025C_1v80_3v30",
+            "load": {
+              "value": 10.0,
+              "unit": "pF"
+            }
+          },
           "clock_assumption": {
             "clock_mode": "ideal",
             "port": "clk",
@@ -5540,15 +5795,49 @@
             "note": "Synthetic two-flop + two-pad wrapper (not the hyperram_ctrl controller netlist)"
           },
           "values": {
-            "tt_pad_to_in_ns": [
-              1.1423,
-              1.2983
-            ],
-            "ss_pad_to_in_ns": [
-              1.7975,
-              2.077
-            ],
-            "units": "ns"
+            "rise": {
+              "value": 1.1423,
+              "unit": "ns"
+            },
+            "fall": {
+              "value": 1.2983,
+              "unit": "ns"
+            }
+          }
+        },
+        {
+          "kind": "pad_wrapper_sta",
+          "scope": "pad_wrapper_experiment_only",
+          "source_path": "sim/pad-sta/records/opensta-ss-10pf.log",
+          "source_entry": "rise/fall incremental delays at u_ipad/IN",
+          "condition_or_corner": {
+            "core_corner": "ss_100C_1v60",
+            "pad_liberty_corner": "ss_ss_100C_1v60_3v00",
+            "load": {
+              "value": 10.0,
+              "unit": "pF"
+            }
+          },
+          "clock_assumption": {
+            "clock_mode": "ideal",
+            "port": "clk",
+            "period_ns": 20.0,
+            "wire_parasitics": "none (netlist-only)"
+          },
+          "netlist_or_layout_identity": {
+            "verilog_path": "sim/pad-sta/records/padwrap.v",
+            "verilog_sha256": "sha256:8f4d6c15d2305edab855d0e8245c4e841d3d81ba080c39a5a4af6eb4d25ba3a4",
+            "note": "Synthetic two-flop + two-pad wrapper (not the hyperram_ctrl controller netlist)"
+          },
+          "values": {
+            "rise": {
+              "value": 1.7975,
+              "unit": "ns"
+            },
+            "fall": {
+              "value": 2.077,
+              "unit": "ns"
+            }
           }
         }
       ],
@@ -5575,9 +5864,43 @@
         {
           "kind": "delay_chain_ngspice_schematic",
           "scope": "controller_delay_chain_schematic_only",
-          "source_path": "sim/delay-chain/records/summary.csv",
-          "source_entry": "taps 0..7 min/max spread",
-          "condition_or_corner": "45 decision-0004 ngspice corners (schematic-only)",
+          "source_path": "sim/delay-chain/records/sim.report.json",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner_id",
+            "status",
+            "measurements"
+          ],
+          "condition_or_corner": {
+            "process": [
+              "tt",
+              "ff",
+              "ss",
+              "fs",
+              "sf"
+            ],
+            "temperature_c": [
+              -40,
+              27,
+              125
+            ],
+            "supply_v": {
+              "vdd": [
+                1.62,
+                1.8,
+                1.98
+              ],
+              "vrwds": [
+                1.62,
+                1.8,
+                1.98
+              ]
+            },
+            "corner_count": 45,
+            "passed": 45,
+            "failed": 0,
+            "status": "pass"
+          },
           "clock_assumption": "no wire/layout parasitics, no pads",
           "netlist_or_layout_identity": {
             "spice_netlist_path": "sim/delay-chain/dlychain.sp",
@@ -5592,11 +5915,14 @@
       ],
       "pad_wrapper_evidence": [
         {
-          "kind": "pad_wrapper_coverage_gap",
+          "kind": "pad_liberty_inventory",
           "scope": "pad_wrapper_experiment_only",
-          "source_path": "sim/pad-sta/records/RECORD.md",
-          "source_entry": "liberty_corner_coverage",
-          "condition_or_corner": "2.97-3.63 V I/O supply window",
+          "source_path": "sim/pad-sta/records/inventory.tsv",
+          "source_entry": "rows where cell == top_gpiov2",
+          "condition_or_corner": [
+            2.97,
+            3.63
+          ],
           "clock_assumption": null,
           "netlist_or_layout_identity": {
             "verilog_path": "sim/pad-sta/records/padwrap.v",
@@ -5604,7 +5930,20 @@
             "note": "Synthetic two-flop + two-pad wrapper (not the hyperram_ctrl controller netlist)"
           },
           "values": {
-            "fast_in_window_corner_count": 0
+            "inventory_path": "sim/pad-sta/records/inventory.tsv",
+            "inventory_sha256": "sha256:6566902d0bfa0b083ab7d7940dd3a015c48e2a28a8979bc5f486e06912119393",
+            "decision_0002_vddio_window_v": [
+              2.97,
+              3.63
+            ],
+            "top_gpiov2_total_corners": 21,
+            "in_window_corner_count": 2,
+            "in_window_corners": [
+              "ss_ss_100C_1v60_3v00",
+              "tt_tt_025C_1v80_3v30"
+            ],
+            "fast_in_window_corner_count": 0,
+            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window; Liberty provides only typ (3.30 V) and slow (3.00 V), so min/max pad delay spread requires ngspice characterization."
           }
         }
       ],
@@ -5625,12 +5964,13 @@
       "declared_corners": "functional",
       "spec_ratified": false,
       "verdict": "unresolved",
-      "verdict_basis": "Post-route SDF passes 1/1 at tt_025C_1v80 with partial annotation and placeholder model parameters; unratified (#2).",
+      "verdict_basis": "Post-route SDF passes 1/1 at tt_025C_1v80 (partial SDF annotation; placeholder model parameters; unratified #2).",
       "controller_only_evidence": [
         {
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row13_no_calibration.py",
@@ -5672,6 +6012,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row13_no_calibration.py",
           "condition_or_corner": "zero_delay_functional",
@@ -5708,7 +6049,7 @@
       "pad_wrapper_evidence": [],
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2"
       ]
     },
@@ -5725,11 +6066,11 @@
       "verdict_basis": "Controller-only CK trace exists at typ only; pad SPICE output/OE timing across PVT is absent, slew conflict C1 is open, and sky130-pll phase ruling #332 is open.",
       "controller_only_evidence": [
         {
-          "kind": "ck_trace_and_delay_chain",
-          "scope": "controller_core_only_routed + schematic_delay_chain",
+          "kind": "ck_trace_observation",
+          "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/CK-TRACE.md",
           "source_entry": "What the annotated pins do (typ corner only)",
-          "condition_or_corner": "tt_025C_1v80 typ SDF (single corner); 45-corner schematic delay chain",
+          "condition_or_corner": "tt_025C_1v80 typ SDF (single corner)",
           "clock_assumption": "20.0 ns core period, cfg_ck_tap=3",
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
@@ -5753,9 +6094,16 @@
         {
           "kind": "pad_wrapper_sta",
           "scope": "pad_wrapper_experiment_only",
-          "source_path": "sim/pad-sta/records/RECORD.md",
-          "source_entry": "opensta_runs (OUT -> PAD arcs at 5/10/20 pF)",
-          "condition_or_corner": "tt_025C_1v80 (5/10/20 pF), ss_100C_1v60 (10 pF), ff_n40C_1v95 OOW 5.5V",
+          "source_path": "sim/pad-sta/records/opensta-tt-10pf.log",
+          "source_entry": "rise/fall incremental delays at u_opad/PAD",
+          "condition_or_corner": {
+            "core_corner": "tt_025C_1v80",
+            "pad_liberty_corner": "tt_tt_025C_1v80_3v30",
+            "load": {
+              "value": 10.0,
+              "unit": "pF"
+            }
+          },
           "clock_assumption": {
             "clock_mode": "ideal",
             "port": "clk",
@@ -5768,15 +6116,49 @@
             "note": "Synthetic two-flop + two-pad wrapper (not the hyperram_ctrl controller netlist)"
           },
           "values": {
-            "tt_10pf_out_to_pad_ns": [
-              4.584,
-              4.8057
-            ],
-            "ss_10pf_out_to_pad_ns": [
-              7.1329,
-              7.2719
-            ],
-            "units": "ns"
+            "rise": {
+              "value": 4.584,
+              "unit": "ns"
+            },
+            "fall": {
+              "value": 4.8057,
+              "unit": "ns"
+            }
+          }
+        },
+        {
+          "kind": "pad_wrapper_sta",
+          "scope": "pad_wrapper_experiment_only",
+          "source_path": "sim/pad-sta/records/opensta-ss-10pf.log",
+          "source_entry": "rise/fall incremental delays at u_opad/PAD",
+          "condition_or_corner": {
+            "core_corner": "ss_100C_1v60",
+            "pad_liberty_corner": "ss_ss_100C_1v60_3v00",
+            "load": {
+              "value": 10.0,
+              "unit": "pF"
+            }
+          },
+          "clock_assumption": {
+            "clock_mode": "ideal",
+            "port": "clk",
+            "period_ns": 20.0,
+            "wire_parasitics": "none (netlist-only)"
+          },
+          "netlist_or_layout_identity": {
+            "verilog_path": "sim/pad-sta/records/padwrap.v",
+            "verilog_sha256": "sha256:8f4d6c15d2305edab855d0e8245c4e841d3d81ba080c39a5a4af6eb4d25ba3a4",
+            "note": "Synthetic two-flop + two-pad wrapper (not the hyperram_ctrl controller netlist)"
+          },
+          "values": {
+            "rise": {
+              "value": 7.1329,
+              "unit": "ns"
+            },
+            "fall": {
+              "value": 7.2719,
+              "unit": "ns"
+            }
           }
         }
       ],
@@ -5803,6 +6185,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row15_host_interface.py",
@@ -5892,6 +6275,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row15_host_interface.py",
           "condition_or_corner": "zero_delay_functional",
@@ -5961,7 +6345,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (4/5 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2"
       ]
     },
@@ -5981,6 +6365,7 @@
           "kind": "functional_post_route_sdf",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+          "source_entry": "tests",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row16_host_bursts.py",
@@ -6062,6 +6447,7 @@
           "kind": "functional_pre_layout_gl_zero_delay",
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+          "source_entry": "tests",
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row16_host_bursts.py",
           "condition_or_corner": "zero_delay_functional",
@@ -6123,7 +6509,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (4/4 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
-        "SDF annotation is partial (TIMINGCHECK dropped by Icarus)",
+        "SDF annotation is partial; see the functional report's environment.sdf",
         "device model uses PLACEHOLDER timing parameters pending #2"
       ]
     },
@@ -6137,13 +6523,20 @@
       "declared_corners": "typ",
       "spec_ratified": false,
       "verdict": "unresolved",
-      "verdict_basis": "Routed controller core area is 0.08029 mm^2 (80287 um^2; die 86544.8 um^2, utilization 32.7718%), within the proposed 0.10 mm^2 budget, but row 17 budget is unratified (#2) and excludes the I/O pad ring.",
+      "verdict_basis": "The area record compares the routed controller core to the proposed row 17 budget. The core excludes the I/O pad ring, and budget ratification is pending (#2).",
       "controller_only_evidence": [
         {
           "kind": "physical_and_synthesis_area",
           "scope": "controller_core_only (excludes I/O pad ring)",
           "source_path": "layout/records/area.json",
-          "source_entry": "core_area_um2, core_area_mm2, die_area_um2, utilization_pct, synth_stdcell_area_um2",
+          "source_fields": [
+            "core_area_um2",
+            "core_area_mm2",
+            "die_area_um2",
+            "utilization_pct",
+            "synth_stdcell_area_um2",
+            "within_row17_budget"
+          ],
           "condition_or_corner": "tt_025C_1v80",
           "clock_assumption": null,
           "netlist_or_layout_identity": {
@@ -6220,7 +6613,7 @@
       "pad_wrapper_evidence": [],
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
-        "ratification of proposed <= 0.10 mm^2 core area budget (#2)",
+        "ratification of the proposed core area budget (#2)",
         "re-check if layout regenerates for #173/#184/#185 fixes"
       ]
     },
@@ -6234,14 +6627,22 @@
       "declared_corners": "typ + ff hot",
       "spec_ratified": false,
       "verdict": "unresolved",
-      "verdict_basis": "Per-corner controller-only estimated power is recorded (3.5736 mW at tt_025C_1v80, 4.5137 mW at ff_100C_1v95, engine_default activity, spef_annotated), but no power budget is ratified (#2) and pad/ngspice power is unmeasured.",
+      "verdict_basis": "Per-corner controller power estimates carry their reported power basis. Power budget ratification (#2) and pad/ngspice power measurements remain outstanding.",
       "controller_only_evidence": [
         {
           "kind": "sta_postroute_related_power",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/sta-postroute.json",
-          "source_entry": "corners[*].estimated_power_mw + power_basis",
-          "condition_or_corner": "16 corners (highlighted: tt_025C_1v80, ff_100C_1v95)",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner",
+            "estimated_power_mw",
+            "power_basis"
+          ],
+          "condition_or_corner": [
+            "tt_025C_1v80",
+            "ff_100C_1v95"
+          ],
           "clock_assumption": {
             "clock_mode": "propagated",
             "clocks": [
@@ -6298,8 +6699,16 @@
           "kind": "sta_postroute_async_power",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/sta-postroute-async.json",
-          "source_entry": "corners[*].estimated_power_mw + power_basis",
-          "condition_or_corner": "16 corners (highlighted: tt_025C_1v80, ff_100C_1v95)",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner",
+            "estimated_power_mw",
+            "power_basis"
+          ],
+          "condition_or_corner": [
+            "tt_025C_1v80",
+            "ff_100C_1v95"
+          ],
           "clock_assumption": {
             "clock_mode": "propagated",
             "clocks": [
@@ -6363,7 +6772,10 @@
           "kind": "pnr_estimate_only_power",
           "scope": "controller_core_only_routed",
           "source_path": "layout/records/place-and-route.response.json",
-          "source_entry": "estimated_power_mw + power_basis",
+          "source_fields": [
+            "estimated_power_mw",
+            "power_basis"
+          ],
           "condition_or_corner": "tt_025C_1v80",
           "clock_assumption": "single clock clk 20.0 ns (place-and-route estimate_only)",
           "netlist_or_layout_identity": {
@@ -6393,7 +6805,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "ratified power budget decision record (#2)",
-        "workload switching activity (VCD/SAIF); current numbers use engine_default activity only",
+        "power characterization using workload switching activity (VCD/SAIF)",
         "I/O pad switching power and ngspice power characterization"
       ]
     },
@@ -6407,14 +6819,33 @@
       "declared_corners": "all",
       "spec_ratified": false,
       "verdict": "unresolved",
-      "verdict_basis": "Pin-level setup/hold including pads is unclosed: controller STA excludes pads and leaves 137 boundary endpoints unconstrained; pad wrapper lacks fast in-window Liberty; related-clocks STA fails #184/#185 and electrical checks #173.",
+      "verdict_basis": "Controller-only STA reports constraint completeness and timing under both clock relationships. An integrated controller-to-pad timing model is still needed for pin-level setup and hold closure.",
       "controller_only_evidence": [
         {
           "kind": "sta_postroute_related",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/sta-postroute.json",
-          "source_entry": "in_window_summary (137 unconstrained I/O endpoints; no pads)",
-          "condition_or_corner": "16 corners (8 in-window)",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner",
+            "fmax_mhz",
+            "estimated_power_mw",
+            "power_basis",
+            "worst_slack_ns",
+            "worst_hold_slack_ns",
+            "electrical_checks",
+            "constraint_completeness.unconstrained_endpoints.count"
+          ],
+          "condition_or_corner": [
+            "ff_100C_1v65",
+            "ff_100C_1v95",
+            "ff_n40C_1v65",
+            "ff_n40C_1v76",
+            "ff_n40C_1v95",
+            "ss_n40C_1v76",
+            "tt_025C_1v80",
+            "tt_100C_1v80"
+          ],
           "clock_assumption": {
             "clock_mode": "propagated",
             "clocks": [
@@ -6485,15 +6916,44 @@
                 "max_transition_violation_count": 29,
                 "max_capacitance_violation_count": 1
               }
-            ]
+            ],
+            "unconstrained_endpoint_counts_by_corner": {
+              "ff_100C_1v65": 137,
+              "ff_100C_1v95": 137,
+              "ff_n40C_1v65": 137,
+              "ff_n40C_1v76": 137,
+              "ff_n40C_1v95": 137,
+              "ss_n40C_1v76": 137,
+              "tt_025C_1v80": 137,
+              "tt_100C_1v80": 137
+            }
           }
         },
         {
           "kind": "sta_postroute_async",
           "scope": "controller_core_only_routed",
           "source_path": "sim/hyperram/records/sta-postroute-async.json",
-          "source_entry": "in_window_summary (137 unconstrained I/O endpoints; no pads)",
-          "condition_or_corner": "16 corners (8 in-window)",
+          "source_entry": "corners",
+          "source_fields": [
+            "corner",
+            "fmax_mhz",
+            "estimated_power_mw",
+            "power_basis",
+            "worst_slack_ns",
+            "worst_hold_slack_ns",
+            "electrical_checks",
+            "constraint_completeness.unconstrained_endpoints.count"
+          ],
+          "condition_or_corner": [
+            "ff_100C_1v65",
+            "ff_100C_1v95",
+            "ff_n40C_1v65",
+            "ff_n40C_1v76",
+            "ff_n40C_1v95",
+            "ss_n40C_1v76",
+            "tt_025C_1v80",
+            "tt_100C_1v80"
+          ],
           "clock_assumption": {
             "clock_mode": "propagated",
             "clocks": [
@@ -6571,34 +7031,51 @@
                 "max_transition_violation_count": 29,
                 "max_capacitance_violation_count": 1
               }
-            ]
+            ],
+            "unconstrained_endpoint_counts_by_corner": {
+              "ff_100C_1v65": 137,
+              "ff_100C_1v95": 137,
+              "ff_n40C_1v65": 137,
+              "ff_n40C_1v76": 137,
+              "ff_n40C_1v95": 137,
+              "ss_n40C_1v76": 137,
+              "tt_025C_1v80": 137,
+              "tt_100C_1v80": 137
+            }
           }
         }
       ],
       "pad_wrapper_evidence": [
         {
-          "kind": "pad_wrapper_sta",
+          "kind": "pad_liberty_inventory",
           "scope": "pad_wrapper_experiment_only",
-          "source_path": "sim/pad-sta/records/RECORD.md",
-          "source_entry": "opensta_runs + klt_0_9_2_probe",
-          "condition_or_corner": "tt_025C_1v80, ss_100C_1v60 (in-window); ff_n40C_1v95 (OOW 5.5V)",
-          "clock_assumption": {
-            "clock_mode": "ideal",
-            "port": "clk",
-            "period_ns": 20.0,
-            "wire_parasitics": "none (netlist-only)"
-          },
+          "source_path": "sim/pad-sta/records/inventory.tsv",
+          "source_entry": "rows where cell == top_gpiov2",
+          "condition_or_corner": [
+            2.97,
+            3.63
+          ],
+          "clock_assumption": null,
           "netlist_or_layout_identity": {
             "verilog_path": "sim/pad-sta/records/padwrap.v",
             "verilog_sha256": "sha256:8f4d6c15d2305edab855d0e8245c4e841d3d81ba080c39a5a4af6eb4d25ba3a4",
             "note": "Synthetic two-flop + two-pad wrapper (not the hyperram_ctrl controller netlist)"
           },
           "values": {
-            "in_window_pad_liberty_corners": [
+            "inventory_path": "sim/pad-sta/records/inventory.tsv",
+            "inventory_sha256": "sha256:6566902d0bfa0b083ab7d7940dd3a015c48e2a28a8979bc5f486e06912119393",
+            "decision_0002_vddio_window_v": [
+              2.97,
+              3.63
+            ],
+            "top_gpiov2_total_corners": 21,
+            "in_window_corner_count": 2,
+            "in_window_corners": [
               "ss_ss_100C_1v60_3v00",
               "tt_tt_025C_1v80_3v30"
             ],
-            "fast_in_window_corner_count": 0
+            "fast_in_window_corner_count": 0,
+            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window; Liberty provides only typ (3.30 V) and slow (3.00 V), so min/max pad delay spread requires ngspice characterization."
           }
         }
       ],
@@ -6619,29 +7096,67 @@
       "declared_corners": "n/a",
       "spec_ratified": false,
       "verdict": "unresolved",
-      "verdict_basis": "Controller-core DRC clean (with disclosed deck coverage gaps), LVS match (with power match) and supply ERC clean are met provisionally in signoff, but spec is DRAFT (#2), antenna is not_checked (#173), and I/O pad ring is excluded.",
+      "verdict_basis": "The controller-core records report DRC, LVS, supply ERC and antenna results. Spec ratification and I/O pad ring integration are still pending.",
       "controller_only_evidence": [
         {
-          "kind": "layout_drc_lvs_erc",
+          "kind": "layout_drc",
           "scope": "controller_core_only_routed",
-          "source_path": "layout/records/drc.report.json, layout/lvs/records/report.json, layout/records/erc.report.json",
-          "source_entry": "drc.status, lvs.status + power_connectivity.status, erc.erc_status",
+          "source_path": "layout/records/drc.report.json",
+          "source_fields": [
+            "status",
+            "violation_count"
+          ],
+          "condition_or_corner": "n/a (physical geometry)",
+          "clock_assumption": null,
+          "netlist_or_layout_identity": {
+            "gds_path": "layout/records/hyperram_ctrl.gds",
+            "gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc"
+          },
+          "values": {
+            "status": "clean",
+            "violation_count": 0
+          }
+        },
+        {
+          "kind": "layout_lvs",
+          "scope": "controller_core_only_routed",
+          "source_path": "layout/lvs/records/report.json",
+          "source_fields": [
+            "status",
+            "power_connectivity.status"
+          ],
           "condition_or_corner": "n/a (physical geometry)",
           "clock_assumption": null,
           "netlist_or_layout_identity": {
             "gds_path": "layout/records/hyperram_ctrl.gds",
             "gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc",
-            "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
+            "gds_binding_source": "layout/lvs/records/extract.response.json",
+            "reference_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "extracted_spice_path": "layout/lvs/records/hyperram_ctrl.gate.spice",
             "extracted_spice_sha256": "sha256:a0a4b1c39854964effc5471be5a7d5421f74ebd8d2d80f4df77f67b780d6ac93"
           },
           "values": {
-            "drc_status": "clean",
-            "drc_violation_count": 0,
-            "lvs_status": "match",
-            "lvs_power_connectivity_status": "match",
-            "erc_supply_status": "clean",
-            "erc_antenna_status": "not_checked"
+            "status": "match",
+            "power_connectivity.status": "match"
+          }
+        },
+        {
+          "kind": "layout_erc",
+          "scope": "controller_core_only_routed",
+          "source_path": "layout/records/erc.report.json",
+          "source_fields": [
+            "erc_status",
+            "status"
+          ],
+          "condition_or_corner": "n/a (physical geometry)",
+          "clock_assumption": null,
+          "netlist_or_layout_identity": {
+            "gds_path": "layout/records/hyperram_ctrl.gds",
+            "gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc"
+          },
+          "values": {
+            "erc_status": "clean",
+            "status": "not_checked"
           }
         }
       ],
@@ -6649,7 +7164,7 @@
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "provisional only until spec ratification (#2)",
-        "routed layout electrical and antenna finding #173 (ERC antenna status is not_checked)",
+        "routed layout electrical and antenna finding #173",
         "excludes I/O pad ring integration"
       ]
     }
@@ -6663,7 +7178,7 @@
     {
       "id": "passing_post_route_sdf",
       "owner": "T1 item 7",
-      "requirement": "Resolve the 39/43 failures in sim/hyperram/records/functional-verification-ctrl-sdf.report.json (reproducer: make post-route-verify), address partial SDF annotation (504 dropped TIMINGCHECK entries under Icarus), and run against ratified ModelParams."
+      "requirement": "Resolve the recorded failures in sim/hyperram/records/functional-verification-ctrl-sdf.report.json (reproducer: make post-route-verify), verify complete SDF annotation, and run against ratified ModelParams."
     },
     {
       "id": "post_route_timing_and_electrical_closure",
@@ -6683,7 +7198,7 @@
     {
       "id": "workload_power_and_budget",
       "owner": "#2 (row 18)",
-      "requirement": "Ratify a power budget and collect workload-driven switching power including I/O pads (current STA power uses engine_default activity for controller core only)."
+      "requirement": "Ratify a power budget and collect workload-driven switching power including I/O pads."
     },
     {
       "id": "item8_attestation_and_manifest_citation",

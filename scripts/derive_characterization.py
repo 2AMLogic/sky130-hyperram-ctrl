@@ -23,6 +23,9 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "flow"))
+import delay_chain  # noqa: E402
+
 DEFAULT_OUT = "sim/hyperram/records/characterization.json"
 
 SPEC_PATH = "spec/target-spec.md"
@@ -58,7 +61,6 @@ GL_REQ = "flow/functional-verification-ctrl-gl.json"
 CK_TRACE_NOTE = "sim/hyperram/records/CK-TRACE.md"
 
 DELAY_REPORT = "sim/delay-chain/records/sim.report.json"
-DELAY_SUMMARY = "sim/delay-chain/records/summary.csv"
 DELAY_CORNERS = "sim/delay-chain/corners.json"
 DELAY_NETLIST = "sim/delay-chain/dlychain.sp"
 
@@ -303,11 +305,16 @@ def extract_sta_reading(
     }
 
     corners_out = []
+    unconstrained_endpoints = {}
     for cname in requested_corners:
         idx, entry = by_name[cname]
         v = corner_supply_v(cname)
         in_win = CORE_VMIN_V <= v <= CORE_VMAX_V
         elec = entry.get("electrical_checks") or {}
+        completeness = entry.get("constraint_completeness") or {}
+        unconstrained = (completeness.get("unconstrained_endpoints") or {}).get("count")
+        if in_win and isinstance(unconstrained, int):
+            unconstrained_endpoints[cname] = unconstrained
         corners_out.append(
             {
                 "corner": cname,
@@ -398,6 +405,7 @@ def extract_sta_reading(
                 "corner": worst_in_win_hold["corner"],
             },
             "in_window_electrical_violations": elec_in_win_viols,
+            "unconstrained_endpoint_counts_by_corner": unconstrained_endpoints,
         },
         "corners": corners_out,
     }
@@ -408,15 +416,31 @@ def extract_sdf_functional(root: Path) -> dict:
     sta = load_json(root, STA_SDF_REC)
     req = load_json(root, SDF_REQ)
 
-    recorded = {e["path"]: e["sha256"] for e in book.get("inputs", [])}
-    report_entry = book.get("report") or {}
+    inputs = book.get("inputs")
+    if not isinstance(inputs, list):
+        raise CharacterizationError(f"{SDF_CHECKSUMS} carries no inputs list")
+    recorded = {}
+    for entry in inputs:
+        rel = entry.get("path") if isinstance(entry, dict) else None
+        want = entry.get("sha256") if isinstance(entry, dict) else None
+        if not (isinstance(rel, str) and isinstance(want, str)):
+            raise CharacterizationError(f"{SDF_CHECKSUMS} has an input without a path/sha256")
+        if rel in recorded:
+            raise CharacterizationError(f"{SDF_CHECKSUMS} lists input {rel} more than once")
+        recorded[rel] = want
+    for rel in (ROUTED_NETLIST, ROUTED_SDF):
+        if rel not in recorded:
+            raise CharacterizationError(f"{SDF_CHECKSUMS} is missing the input digest for {rel}")
+
+    report_entry = book.get("report")
+    if not isinstance(report_entry, dict):
+        raise CharacterizationError(f"{SDF_CHECKSUMS} carries no report entry for {SDF_REPORT}")
     report_rel = report_entry.get("path")
     report_want = report_entry.get("sha256")
-    if not (isinstance(report_rel, str) and isinstance(report_want, str)):
-        raise CharacterizationError(f"{SDF_CHECKSUMS} carries no report path/sha256")
-    recorded[report_rel] = report_want
+    if report_rel != SDF_REPORT or not isinstance(report_want, str):
+        raise CharacterizationError(f"{SDF_CHECKSUMS} must name {SDF_REPORT} and its report digest")
 
-    for rel, want in sorted(recorded.items()):
+    for rel, want in [*sorted(recorded.items()), (report_rel, report_want)]:
         got = sha256_file(root / rel)
         if got != want:
             raise CharacterizationError(
@@ -534,9 +558,9 @@ def extract_sdf_functional(root: Path) -> dict:
         },
         "netlist_or_layout_identity": {
             "routed_verilog_path": ROUTED_NETLIST,
-            "routed_verilog_sha256": recorded.get(ROUTED_NETLIST),
+            "routed_verilog_sha256": recorded[ROUTED_NETLIST],
             "sdf_path": ROUTED_SDF,
-            "sdf_sha256": recorded.get(ROUTED_SDF),
+            "sdf_sha256": recorded[ROUTED_SDF],
             "sta_sdf_response_path": STA_SDF_REC,
             "def_path": def_rel,
             "def_sha256": prov_hash,
@@ -732,29 +756,32 @@ def extract_delay_chain(root: Path) -> dict:
         raise CharacterizationError(
             f"{DELAY_NETLIST} digest {actual_sp} disagrees with {DELAY_REPORT} provenance {prov_hash}"
         )
-    summary_path = root / DELAY_SUMMARY
-    if not summary_path.is_file():
-        raise CharacterizationError(f"missing delay-chain summary: {DELAY_SUMMARY}")
+    corners = rep.get("corners") or []
+    corner_ids = {c["corner_id"] for c in corners if c.get("corner_id")}
+    if len(corners) != delay_chain.N_CORNERS or len(corner_ids) != len(corners):
+        raise CharacterizationError(
+            f"{DELAY_REPORT} must contain {delay_chain.N_CORNERS} distinct corners"
+        )
+    derived = delay_chain.derive(rep)
+    nonmonotonic_corners = [
+        c["corner_id"] for c in derived["rows"]
+        if c["monotonic_rise"] is False or c["monotonic_fall"] is False
+    ]
     taps = []
-    with summary_path.open("r", encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh):
-            taps.append(
-                {
-                    "tap": int(row["tap"]),
-                    "cells": int(row["cells"]),
-                    "rise_min_ns": float(row["rise_min_ns"]),
-                    "rise_max_ns": float(row["rise_max_ns"]),
-                    "rise_max_over_min": float(row["rise_minmax_ratio"]),
-                    "fall_min_ns": float(row["fall_min_ns"]),
-                    "fall_max_ns": float(row["fall_max_ns"]),
-                    "fall_max_over_min": float(row["fall_minmax_ratio"]),
-                    "units": "ns",
-                }
-            )
+    # Match the precision of delay_chain.py's summary.csv.
+    for row in derived["summary"]:
+        tap = {"tap": row["tap"], "cells": row["cells"], "units": "ns"}
+        for edge in ("rise", "fall"):
+            for statistic in ("min_ns", "max_ns", "minmax_ratio"):
+                value = row[f"{edge}_{statistic}"]
+                name = "max_over_min" if statistic == "minmax_ratio" else statistic
+                tap[f"{edge}_{name}"] = round(value, 4) if value is not None else None
+        taps.append(tap)
     return {
         "source_path": DELAY_REPORT,
         "source_sha256": sha256_file(root / DELAY_REPORT),
-        "summary_csv_path": DELAY_SUMMARY,
+        "source_entry": "corners",
+        "source_fields": ["corner_id", "status", "measurements"],
         "corners_matrix_path": DELAY_CORNERS,
         "scope": "controller_delay_chain_schematic_only",
         "parasitics": "none (schematic-level MOSFET subckts only; post-layout klt pex not yet run)",
@@ -770,6 +797,12 @@ def extract_delay_chain(root: Path) -> dict:
             "passed": rep.get("passed"),
             "failed": rep.get("failed"),
             "status": rep.get("status"),
+        },
+        "monotonicity": {
+            "monotonic_corners": derived["n_corners"] - derived["n_failed"] - len(nonmonotonic_corners),
+            "total_corners": derived["n_corners"],
+            "measurement_failed_corners": derived["n_failed"],
+            "nonmonotonic_corner_ids": nonmonotonic_corners,
         },
         "taps": taps,
     }
@@ -1021,6 +1054,59 @@ def extract_interface_comparisons(root: Path) -> dict:
     }
 
 
+def sta_summary_evidence(kind: str, sta: dict) -> dict:
+    return {
+        "kind": kind,
+        "scope": sta["scope"],
+        "source_path": sta["source_path"],
+        "source_entry": "corners",
+        "source_fields": [
+            "corner",
+            "fmax_mhz",
+            "estimated_power_mw",
+            "power_basis",
+            "worst_slack_ns",
+            "worst_hold_slack_ns",
+            "electrical_checks",
+            "constraint_completeness.unconstrained_endpoints.count",
+        ],
+        "condition_or_corner": [c["corner"] for c in sta["corners"] if c["in_decision_0004_window"]],
+        "clock_assumption": sta["clock_assumption"],
+        "netlist_or_layout_identity": sta["netlist_or_layout_identity"],
+        "values": sta["in_window_summary"],
+    }
+
+
+def pad_coverage_evidence(pad: dict) -> dict:
+    return {
+        "kind": "pad_liberty_inventory",
+        "scope": pad["scope"],
+        "source_path": PAD_INVENTORY,
+        "source_entry": "rows where cell == top_gpiov2",
+        "condition_or_corner": pad["liberty_corner_coverage"]["decision_0002_vddio_window_v"],
+        "clock_assumption": None,
+        "netlist_or_layout_identity": pad["netlist_or_layout_identity"],
+        "values": pad["liberty_corner_coverage"],
+    }
+
+
+def pad_arc_evidence(pad: dict, run: dict, pin: str, arc: str) -> dict:
+    return {
+        "kind": "pad_wrapper_sta",
+        "scope": pad["scope"],
+        "source_path": run["source_path"],
+        "source_entry": f"rise/fall incremental delays at {pin}",
+        "condition_or_corner": {
+            "core_corner": run["core_corner"],
+            "pad_liberty_corner": run["pad_liberty_corner"],
+            "load": run["load"],
+        },
+        "clock_assumption": pad["clock_assumption"],
+        "netlist_or_layout_identity": pad["netlist_or_layout_identity"],
+        "values": {edge: run["arcs"][f"{arc}_{edge}"] for edge in ("rise", "fall")},
+    }
+
+
 def build_spec_row_entries(
     spec_rows: list,
     row_to_tests: dict,
@@ -1038,6 +1124,8 @@ def build_spec_row_entries(
 ) -> list:
     sdf_by_name = sdf_fv["_by_name"]
     gl_by_name = gl_fv["_by_name"]
+    annotation_partial = sdf_fv["annotation"]["partial"]
+    annotation_note = "partial SDF annotation; " if annotation_partial else ""
     pad_tt_10pf = next(
         r for r in pad["opensta_runs"] if r["core_corner"] == "tt_025C_1v80" and r["load"]["value"] == 10.0
     )
@@ -1068,6 +1156,7 @@ def build_spec_row_entries(
                     "kind": "functional_post_route_sdf",
                     "scope": sdf_fv["scope"],
                     "source_path": sdf_fv["source_path"],
+                    "source_entry": "tests",
                     "checksum_companion_path": sdf_fv["checksum_companion_path"],
                     "report_sha256": sdf_fv["report_sha256"],
                     "bench_module": mod_info["module"],
@@ -1093,6 +1182,7 @@ def build_spec_row_entries(
                     "kind": "functional_pre_layout_gl_zero_delay",
                     "scope": gl_fv["scope"],
                     "source_path": gl_fv["source_path"],
+                    "source_entry": "tests",
                     "report_sha256": gl_fv["report_sha256"],
                     "bench_module": mod_info["module"],
                     "condition_or_corner": gl_fv["condition"]["corner"],
@@ -1112,7 +1202,7 @@ def build_spec_row_entries(
                 verdict = "fail"
                 verdict_basis = (
                     f"Post-route SDF functional check fails {len(sdf_failed)}/{len(sdf_entries)} tests "
-                    f"at {sdf_fv['condition']['corner']} (partial SDF annotation; separate pre-layout "
+                    f"at {sdf_fv['condition']['corner']} ({annotation_note}separate pre-layout "
                     f"zero-delay GL passes {len(gl_passed)}/{len(gl_entries)} with placeholder model params)."
                 )
                 unresolved.append(
@@ -1122,24 +1212,14 @@ def build_spec_row_entries(
                 verdict = "unresolved"
                 verdict_basis = (
                     f"Post-route SDF passes {len(sdf_passed)}/{len(sdf_entries)} at {sdf_fv['condition']['corner']} "
-                    f"with partial annotation and placeholder model parameters; unratified (#2)."
+                    f"({annotation_note}placeholder model parameters; unratified #2)."
                 )
-            unresolved.append("SDF annotation is partial (TIMINGCHECK dropped by Icarus)")
+            if annotation_partial:
+                unresolved.append("SDF annotation is partial; see the functional report's environment.sdf")
             unresolved.append("device model uses PLACEHOLDER timing parameters pending #2")
 
             if rid == "4":
-                ctrl_ev.append(
-                    {
-                        "kind": "sta_postroute_related",
-                        "scope": sta_rel["scope"],
-                        "source_path": sta_rel["source_path"],
-                        "source_entry": "in_window_summary",
-                        "condition_or_corner": "8 in-window corners (1.62-1.98 V)",
-                        "clock_assumption": sta_rel["clock_assumption"],
-                        "netlist_or_layout_identity": sta_rel["netlist_or_layout_identity"],
-                        "values": sta_rel["in_window_summary"],
-                    }
-                )
+                ctrl_ev.append(sta_summary_evidence("sta_postroute_related", sta_rel))
                 unresolved.append("STA at 25/50 MHz with settled clk/hb_rwds_i relationship (#2 C4, #184, #185)")
             elif rid == "8":
                 unresolved.append("pad power-up sequencing gap SUP.6 before VDD rises (spec/pad-interface.md)")
@@ -1151,58 +1231,15 @@ def build_spec_row_entries(
         elif rid == "1":
             ctrl_ev.extend(
                 [
-                    {
-                        "kind": "sta_postroute_related",
-                        "scope": sta_rel["scope"],
-                        "source_path": sta_rel["source_path"],
-                        "source_entry": "corners[0..15]",
-                        "condition_or_corner": "16 sky130_fd_sc_hd corners (8 in 1.62-1.98 V window)",
-                        "clock_assumption": sta_rel["clock_assumption"],
-                        "netlist_or_layout_identity": sta_rel["netlist_or_layout_identity"],
-                        "values": sta_rel["in_window_summary"],
-                    },
-                    {
-                        "kind": "sta_postroute_async",
-                        "scope": sta_async["scope"],
-                        "source_path": sta_async["source_path"],
-                        "source_entry": "corners[0..15]",
-                        "condition_or_corner": "16 sky130_fd_sc_hd corners (8 in 1.62-1.98 V window)",
-                        "clock_assumption": sta_async["clock_assumption"],
-                        "netlist_or_layout_identity": sta_async["netlist_or_layout_identity"],
-                        "values": sta_async["in_window_summary"],
-                    },
-                    {
-                        "kind": "sta_prelayout",
-                        "scope": sta_pre["scope"],
-                        "source_path": sta_pre["source_path"],
-                        "source_entry": "corners[0..15]",
-                        "condition_or_corner": "16 sky130_fd_sc_hd corners (8 in 1.62-1.98 V window)",
-                        "clock_assumption": sta_pre["clock_assumption"],
-                        "netlist_or_layout_identity": sta_pre["netlist_or_layout_identity"],
-                        "values": sta_pre["in_window_summary"],
-                    },
+                    sta_summary_evidence("sta_postroute_related", sta_rel),
+                    sta_summary_evidence("sta_postroute_async", sta_async),
+                    sta_summary_evidence("sta_prelayout", sta_pre),
                 ]
             )
-            pad_ev.append(
-                {
-                    "kind": "pad_wrapper_sta",
-                    "scope": pad["scope"],
-                    "source_path": pad["record_path"],
-                    "source_entry": "opensta_runs + liberty_corner_coverage",
-                    "condition_or_corner": "tt_025C_1v80 (5/10/20 pF), ss_100C_1v60 (10 pF), ff_n40C_1v95 OOW 5.5V",
-                    "clock_assumption": pad["clock_assumption"],
-                    "netlist_or_layout_identity": pad["netlist_or_layout_identity"],
-                    "values": {
-                        "in_window_pad_liberty_corners": pad["liberty_corner_coverage"]["in_window_corners"],
-                        "fast_in_window_corner_count": pad["liberty_corner_coverage"]["fast_in_window_corner_count"],
-                    },
-                }
-            )
-            verdict = "unresolved"
+            pad_ev.append(pad_coverage_evidence(pad))
             verdict_basis = (
-                "Controller-only post-route STA extrapolates in-window clk Fmax >= 256.187 MHz, "
-                "but related-clocks reading fails setup (-6.76799 ns, #184) and hold (-1.069 ns, #185), "
-                "electrical checks fail (#173), I/O ports are unconstrained, and SPICE pad timing is absent."
+                "Controller-only post-route STA provides extrapolated Fmax and in-window timing "
+                "and electrical results. Clock, I/O and pad constraints still require closure."
             )
             unresolved.extend(
                 [
@@ -1221,7 +1258,7 @@ def build_spec_row_entries(
                     "kind": "ck_trace_observation",
                     "scope": "controller_core_only_routed",
                     "source_path": CK_TRACE_NOTE,
-                    "source_entry": "CK duty and tap latency at the pins",
+                    "source_entry": "What the annotated pins do (typ corner only)",
                     "condition_or_corner": "tt_025C_1v80 (typ SDF, single corner)",
                     "clock_assumption": "20.0 ns core period, cfg_ck_tap=3",
                     "netlist_or_layout_identity": sdf_fv["netlist_or_layout_identity"],
@@ -1246,27 +1283,19 @@ def build_spec_row_entries(
                     "values": {"sibling_repo": interfaces["pad_interface"]["sibling_repo"], "compared_commit": interfaces["pad_interface"]["compared_commit"]},
                 }
             )
-            verdict_basis = "Single-ended hb_ck implemented in controller core; pad table unratified and typ SDF CK low half-period (8.994 ns) triggers model tCK violations."
+            verdict_basis = (
+                "The routed pin trace records single-ended hb_ck pulse widths at the typical corner. "
+                "The pad requirements and PVT pulse-width margins remain unratified."
+            )
             unresolved.extend(
                 [
                     "ratified pad cell list from 2AMLogic/sky130-io-ring",
-                    "CK duty cycle (11.006 / 8.994 ns at typ) interpretation and PVT margin (#2)",
+                    "CK duty cycle interpretation and PVT margin (#2)",
                 ]
             )
 
         elif rid == "2":
-            pad_ev.append(
-                {
-                    "kind": "pad_liberty_inventory_and_review",
-                    "scope": pad["scope"],
-                    "source_path": PAD_INVENTORY,
-                    "source_entry": "top_gpiov2 rows (21 corners)",
-                    "condition_or_corner": "decision 0002 I/O supply window 2.97-3.63 V",
-                    "clock_assumption": None,
-                    "netlist_or_layout_identity": pad["netlist_or_layout_identity"],
-                    "values": pad["liberty_corner_coverage"],
-                }
-            )
+            pad_ev.append(pad_coverage_evidence(pad))
             verdict_basis = "Decision 0002 selects 3.3 V-class I/O, but conflict C2 (3.63 V vs device 3.60 V max) is open and no fast-corner top_gpiov2 Liberty exists in 2.97-3.63 V."
             unresolved.extend(
                 [
@@ -1276,59 +1305,41 @@ def build_spec_row_entries(
             )
 
         elif rid == "11":
+            monotonicity = delay["monotonicity"]
             ctrl_ev.extend(
                 [
                     {
                         "kind": "delay_chain_ngspice_schematic",
                         "scope": delay["scope"],
                         "source_path": delay["source_path"],
-                        "source_entry": "summary.csv taps 0..7",
-                        "condition_or_corner": "45 decision-0004 ngspice corners (tt/ff/ss/fs/sf x -40/27/125C x 1.62/1.80/1.98V)",
+                        "source_entry": delay["source_entry"],
+                        "source_fields": delay["source_fields"],
+                        "condition_or_corner": delay["condition_or_corner"],
                         "clock_assumption": "full-rail pulse stimulus, static tap_sel, no wire/layout parasitics",
                         "netlist_or_layout_identity": delay["netlist_or_layout_identity"],
                         "values": {
-                            "monotonic_corners": delay["condition_or_corner"]["passed"],
-                            "total_corners": delay["condition_or_corner"]["corner_count"],
+                            **monotonicity,
                             "tap7_rise_range_ns": [delay["taps"][7]["rise_min_ns"], delay["taps"][7]["rise_max_ns"]],
                             "tap7_fall_range_ns": [delay["taps"][7]["fall_min_ns"], delay["taps"][7]["fall_max_ns"]],
-                            "units": "ns",
+                            "tap_delay_unit": "ns",
                         },
                     },
-                    {
-                        "kind": "sta_postroute_related",
-                        "scope": sta_rel["scope"],
-                        "source_path": sta_rel["source_path"],
-                        "source_entry": "in_window_summary",
-                        "condition_or_corner": "8 in-window corners",
-                        "clock_assumption": sta_rel["clock_assumption"],
-                        "netlist_or_layout_identity": sta_rel["netlist_or_layout_identity"],
-                        "values": sta_rel["in_window_summary"],
-                    },
+                    sta_summary_evidence("sta_postroute_related", sta_rel),
                 ]
             )
-            pad_ev.append(
-                {
-                    "kind": "pad_wrapper_sta",
-                    "scope": pad["scope"],
-                    "source_path": pad["record_path"],
-                    "source_entry": "opensta_runs (PAD -> IN arcs)",
-                    "condition_or_corner": "tt_025C_1v80, ss_100C_1v60 (in-window); ff_n40C_1v95 (OOW 5.5V)",
-                    "clock_assumption": pad["clock_assumption"],
-                    "netlist_or_layout_identity": pad["netlist_or_layout_identity"],
-                    "values": {
-                        "tt_pad_to_in_ns": [
-                            pad_tt_10pf["arcs"]["pad_to_in_rise"]["value"],
-                            pad_tt_10pf["arcs"]["pad_to_in_fall"]["value"],
-                        ],
-                        "ss_pad_to_in_ns": [
-                            pad_ss_10pf["arcs"]["pad_to_in_rise"]["value"],
-                            pad_ss_10pf["arcs"]["pad_to_in_fall"]["value"],
-                        ],
-                        "units": "ns",
-                    },
-                }
+            pad_ev.extend(
+                pad_arc_evidence(pad, run, "u_ipad/IN", "pad_to_in")
+                for run in (pad_tt_10pf, pad_ss_10pf)
             )
-            verdict_basis = "Schematic delay chain is monotonic across 45/45 corners, but post-layout PEX, pad SPICE spread, DQ-vs-RWDS STA constraint (klayout-tools#7399) and cross-domain closure (#184/#185) are missing."
+            if monotonicity["nonmonotonic_corner_ids"]:
+                verdict = "fail"
+            verdict_basis = (
+                f"Strictly increasing rise and fall delays were measured in "
+                f"{monotonicity['monotonic_corners']}/{monotonicity['total_corners']} schematic corners. "
+                f"Incomplete measurements: {monotonicity['measurement_failed_corners']} corners. "
+                "Post-layout PEX, pad SPICE spread, DQ-vs-RWDS STA constraints "
+                "(klayout-tools#7399) and cross-domain closure (#184/#185) remain outstanding."
+            )
             unresolved.extend(
                 [
                     "post-layout parasitic extraction (klt pex) of hr_tap_delay",
@@ -1343,9 +1354,10 @@ def build_spec_row_entries(
                 {
                     "kind": "delay_chain_ngspice_schematic",
                     "scope": delay["scope"],
-                    "source_path": delay["summary_csv_path"],
-                    "source_entry": "taps 0..7 min/max spread",
-                    "condition_or_corner": "45 decision-0004 ngspice corners (schematic-only)",
+                    "source_path": delay["source_path"],
+                    "source_entry": delay["source_entry"],
+                    "source_fields": delay["source_fields"],
+                    "condition_or_corner": delay["condition_or_corner"],
                     "clock_assumption": "no wire/layout parasitics, no pads",
                     "netlist_or_layout_identity": delay["netlist_or_layout_identity"],
                     "values": {
@@ -1355,18 +1367,7 @@ def build_spec_row_entries(
                     },
                 }
             )
-            pad_ev.append(
-                {
-                    "kind": "pad_wrapper_coverage_gap",
-                    "scope": pad["scope"],
-                    "source_path": pad["record_path"],
-                    "source_entry": "liberty_corner_coverage",
-                    "condition_or_corner": "2.97-3.63 V I/O supply window",
-                    "clock_assumption": None,
-                    "netlist_or_layout_identity": pad["netlist_or_layout_identity"],
-                    "values": {"fast_in_window_corner_count": pad["liberty_corner_coverage"]["fast_in_window_corner_count"]},
-                }
-            )
+            pad_ev.append(pad_coverage_evidence(pad))
             verdict_basis = "End-to-end read-capture setup/hold margin at the capturing flop is unmeasured; requires pad SPICE min/max + matching spread, delay-chain PEX, and DQ-vs-RWDS STA."
             unresolved.extend(
                 [
@@ -1379,11 +1380,11 @@ def build_spec_row_entries(
         elif rid == "14":
             ctrl_ev.append(
                 {
-                    "kind": "ck_trace_and_delay_chain",
-                    "scope": "controller_core_only_routed + schematic_delay_chain",
+                    "kind": "ck_trace_observation",
+                    "scope": "controller_core_only_routed",
                     "source_path": CK_TRACE_NOTE,
                     "source_entry": "What the annotated pins do (typ corner only)",
-                    "condition_or_corner": "tt_025C_1v80 typ SDF (single corner); 45-corner schematic delay chain",
+                    "condition_or_corner": "tt_025C_1v80 typ SDF (single corner)",
                     "clock_assumption": "20.0 ns core period, cfg_ck_tap=3",
                     "netlist_or_layout_identity": sdf_fv["netlist_or_layout_identity"],
                     "values": {
@@ -1394,27 +1395,9 @@ def build_spec_row_entries(
                     },
                 }
             )
-            pad_ev.append(
-                {
-                    "kind": "pad_wrapper_sta",
-                    "scope": pad["scope"],
-                    "source_path": pad["record_path"],
-                    "source_entry": "opensta_runs (OUT -> PAD arcs at 5/10/20 pF)",
-                    "condition_or_corner": "tt_025C_1v80 (5/10/20 pF), ss_100C_1v60 (10 pF), ff_n40C_1v95 OOW 5.5V",
-                    "clock_assumption": pad["clock_assumption"],
-                    "netlist_or_layout_identity": pad["netlist_or_layout_identity"],
-                    "values": {
-                        "tt_10pf_out_to_pad_ns": [
-                            pad_tt_10pf["arcs"]["out_to_pad_rise"]["value"],
-                            pad_tt_10pf["arcs"]["out_to_pad_fall"]["value"],
-                        ],
-                        "ss_10pf_out_to_pad_ns": [
-                            pad_ss_10pf["arcs"]["out_to_pad_rise"]["value"],
-                            pad_ss_10pf["arcs"]["out_to_pad_fall"]["value"],
-                        ],
-                        "units": "ns",
-                    },
-                }
+            pad_ev.extend(
+                pad_arc_evidence(pad, run, "u_opad/PAD", "out_to_pad")
+                for run in (pad_tt_10pf, pad_ss_10pf)
             )
             verdict_basis = "Controller-only CK trace exists at typ only; pad SPICE output/OE timing across PVT is absent, slew conflict C1 is open, and sky130-pll phase ruling #332 is open."
             unresolved.extend(
@@ -1431,7 +1414,14 @@ def build_spec_row_entries(
                     "kind": "physical_and_synthesis_area",
                     "scope": area["scope_summary"],
                     "source_path": area["source_path"],
-                    "source_entry": "core_area_um2, core_area_mm2, die_area_um2, utilization_pct, synth_stdcell_area_um2",
+                    "source_fields": [
+                        "core_area_um2",
+                        "core_area_mm2",
+                        "die_area_um2",
+                        "utilization_pct",
+                        "synth_stdcell_area_um2",
+                        "within_row17_budget",
+                    ],
                     "condition_or_corner": area["condition_or_corner"],
                     "clock_assumption": None,
                     "netlist_or_layout_identity": area["netlist_or_layout_identity"],
@@ -1441,10 +1431,13 @@ def build_spec_row_entries(
                     },
                 }
             )
-            verdict_basis = "Routed controller core area is 0.08029 mm^2 (80287 um^2; die 86544.8 um^2, utilization 32.7718%), within the proposed 0.10 mm^2 budget, but row 17 budget is unratified (#2) and excludes the I/O pad ring."
+            verdict_basis = (
+                "The area record compares the routed controller core to the proposed row 17 budget. "
+                "The core excludes the I/O pad ring, and budget ratification is pending (#2)."
+            )
             unresolved.extend(
                 [
-                    "ratification of proposed <= 0.10 mm^2 core area budget (#2)",
+                    "ratification of the proposed core area budget (#2)",
                     "re-check if layout regenerates for #173/#184/#185 fixes",
                 ]
             )
@@ -1460,8 +1453,9 @@ def build_spec_row_entries(
                         "kind": "sta_postroute_related_power",
                         "scope": sta_rel["scope"],
                         "source_path": sta_rel["source_path"],
-                        "source_entry": "corners[*].estimated_power_mw + power_basis",
-                        "condition_or_corner": "16 corners (highlighted: tt_025C_1v80, ff_100C_1v95)",
+                        "source_entry": "corners",
+                        "source_fields": ["corner", "estimated_power_mw", "power_basis"],
+                        "condition_or_corner": [tt_rel["corner"], ff_hot_rel["corner"]],
                         "clock_assumption": sta_rel["clock_assumption"],
                         "netlist_or_layout_identity": sta_rel["netlist_or_layout_identity"],
                         "values": {
@@ -1473,8 +1467,9 @@ def build_spec_row_entries(
                         "kind": "sta_postroute_async_power",
                         "scope": sta_async["scope"],
                         "source_path": sta_async["source_path"],
-                        "source_entry": "corners[*].estimated_power_mw + power_basis",
-                        "condition_or_corner": "16 corners (highlighted: tt_025C_1v80, ff_100C_1v95)",
+                        "source_entry": "corners",
+                        "source_fields": ["corner", "estimated_power_mw", "power_basis"],
+                        "condition_or_corner": [tt_async["corner"], ff_hot_async["corner"]],
                         "clock_assumption": sta_async["clock_assumption"],
                         "netlist_or_layout_identity": sta_async["netlist_or_layout_identity"],
                         "values": {
@@ -1486,7 +1481,7 @@ def build_spec_row_entries(
                         "kind": "pnr_estimate_only_power",
                         "scope": "controller_core_only_routed",
                         "source_path": PNR_REC,
-                        "source_entry": "estimated_power_mw + power_basis",
+                        "source_fields": ["estimated_power_mw", "power_basis"],
                         "condition_or_corner": "tt_025C_1v80",
                         "clock_assumption": "single clock clk 20.0 ns (place-and-route estimate_only)",
                         "netlist_or_layout_identity": area["netlist_or_layout_identity"],
@@ -1494,11 +1489,14 @@ def build_spec_row_entries(
                     },
                 ]
             )
-            verdict_basis = "Per-corner controller-only estimated power is recorded (3.5736 mW at tt_025C_1v80, 4.5137 mW at ff_100C_1v95, engine_default activity, spef_annotated), but no power budget is ratified (#2) and pad/ngspice power is unmeasured."
+            verdict_basis = (
+                "Per-corner controller power estimates carry their reported power basis. "
+                "Power budget ratification (#2) and pad/ngspice power measurements remain outstanding."
+            )
             unresolved.extend(
                 [
                     "ratified power budget decision record (#2)",
-                    "workload switching activity (VCD/SAIF); current numbers use engine_default activity only",
+                    "power characterization using workload switching activity (VCD/SAIF)",
                     "I/O pad switching power and ngspice power characterization",
                 ]
             )
@@ -1506,44 +1504,16 @@ def build_spec_row_entries(
         elif rid == "19":
             ctrl_ev.extend(
                 [
-                    {
-                        "kind": "sta_postroute_related",
-                        "scope": sta_rel["scope"],
-                        "source_path": sta_rel["source_path"],
-                        "source_entry": "in_window_summary (137 unconstrained I/O endpoints; no pads)",
-                        "condition_or_corner": "16 corners (8 in-window)",
-                        "clock_assumption": sta_rel["clock_assumption"],
-                        "netlist_or_layout_identity": sta_rel["netlist_or_layout_identity"],
-                        "values": sta_rel["in_window_summary"],
-                    },
-                    {
-                        "kind": "sta_postroute_async",
-                        "scope": sta_async["scope"],
-                        "source_path": sta_async["source_path"],
-                        "source_entry": "in_window_summary (137 unconstrained I/O endpoints; no pads)",
-                        "condition_or_corner": "16 corners (8 in-window)",
-                        "clock_assumption": sta_async["clock_assumption"],
-                        "netlist_or_layout_identity": sta_async["netlist_or_layout_identity"],
-                        "values": sta_async["in_window_summary"],
-                    },
+                    sta_summary_evidence("sta_postroute_related", sta_rel),
+                    sta_summary_evidence("sta_postroute_async", sta_async),
                 ]
             )
-            pad_ev.append(
-                {
-                    "kind": "pad_wrapper_sta",
-                    "scope": pad["scope"],
-                    "source_path": pad["record_path"],
-                    "source_entry": "opensta_runs + klt_0_9_2_probe",
-                    "condition_or_corner": "tt_025C_1v80, ss_100C_1v60 (in-window); ff_n40C_1v95 (OOW 5.5V)",
-                    "clock_assumption": pad["clock_assumption"],
-                    "netlist_or_layout_identity": pad["netlist_or_layout_identity"],
-                    "values": {
-                        "in_window_pad_liberty_corners": pad["liberty_corner_coverage"]["in_window_corners"],
-                        "fast_in_window_corner_count": pad["liberty_corner_coverage"]["fast_in_window_corner_count"],
-                    },
-                }
+            pad_ev.append(pad_coverage_evidence(pad))
+            verdict_basis = (
+                "Controller-only STA reports constraint completeness and timing under both clock "
+                "relationships. An integrated controller-to-pad timing model is still needed for "
+                "pin-level setup and hold closure."
             )
-            verdict_basis = "Pin-level setup/hold including pads is unclosed: controller STA excludes pads and leaves 137 boundary endpoints unconstrained; pad wrapper lacks fast in-window Liberty; related-clocks STA fails #184/#185 and electrical checks #173."
             unresolved.extend(
                 [
                     "core-to-pad seam timing model combining controller and pads across all PVT corners",
@@ -1553,36 +1523,56 @@ def build_spec_row_entries(
             )
 
         elif rid == "20":
-            ctrl_ev.append(
+            drc = signoff_layout["drc"]
+            lvs = signoff_layout["lvs"]
+            erc = signoff_layout["erc"]
+            ctrl_ev.extend(
                 {
-                    "kind": "layout_drc_lvs_erc",
+                    "kind": kind,
                     "scope": signoff_layout["scope"],
-                    "source_path": f"{DRC_REC}, {LVS_REC}, {ERC_REC}",
-                    "source_entry": "drc.status, lvs.status + power_connectivity.status, erc.erc_status",
+                    "source_path": source,
+                    "source_fields": list(values),
                     "condition_or_corner": "n/a (physical geometry)",
                     "clock_assumption": None,
-                    "netlist_or_layout_identity": {
-                        "gds_path": ROUTED_GDS,
-                        "gds_sha256": signoff_layout["drc"]["gds_sha256"],
-                        "routed_verilog_path": ROUTED_NETLIST,
-                        "extracted_spice_path": LVS_SPICE,
-                        "extracted_spice_sha256": signoff_layout["lvs"]["extracted_spice_sha256"],
-                    },
-                    "values": {
-                        "drc_status": signoff_layout["drc"]["status"],
-                        "drc_violation_count": signoff_layout["drc"]["violation_count"],
-                        "lvs_status": signoff_layout["lvs"]["status"],
-                        "lvs_power_connectivity_status": signoff_layout["lvs"]["power_connectivity_status"],
-                        "erc_supply_status": signoff_layout["erc"]["erc_status"],
-                        "erc_antenna_status": signoff_layout["erc"]["antenna_status"],
-                    },
+                    "netlist_or_layout_identity": identity,
+                    "values": values,
                 }
+                for kind, source, identity, values in [
+                    (
+                        "layout_drc",
+                        drc["source_path"],
+                        {"gds_path": drc["gds_path"], "gds_sha256": drc["gds_sha256"]},
+                        {"status": drc["status"], "violation_count": drc["violation_count"]},
+                    ),
+                    (
+                        "layout_lvs",
+                        lvs["source_path"],
+                        {
+                            "gds_path": ROUTED_GDS,
+                            "gds_sha256": lvs["gds_sha256"],
+                            "gds_binding_source": lvs["gds_binding_source"],
+                            "reference_verilog_path": lvs["reference_verilog_path"],
+                            "extracted_spice_path": lvs["extracted_spice_path"],
+                            "extracted_spice_sha256": lvs["extracted_spice_sha256"],
+                        },
+                        {"status": lvs["status"], "power_connectivity.status": lvs["power_connectivity_status"]},
+                    ),
+                    (
+                        "layout_erc",
+                        erc["source_path"],
+                        {"gds_path": erc["gds_path"], "gds_sha256": erc["gds_sha256"]},
+                        {"erc_status": erc["erc_status"], "status": erc["antenna_status"]},
+                    ),
+                ]
             )
-            verdict_basis = "Controller-core DRC clean (with disclosed deck coverage gaps), LVS match (with power match) and supply ERC clean are met provisionally in signoff, but spec is DRAFT (#2), antenna is not_checked (#173), and I/O pad ring is excluded."
+            verdict_basis = (
+                "The controller-core records report DRC, LVS, supply ERC and antenna results. "
+                "Spec ratification and I/O pad ring integration are still pending."
+            )
             unresolved.extend(
                 [
                     "provisional only until spec ratification (#2)",
-                    "routed layout electrical and antenna finding #173 (ERC antenna status is not_checked)",
+                    "routed layout electrical and antenna finding #173",
                     "excludes I/O pad ring integration",
                 ]
             )
@@ -1720,8 +1710,8 @@ def derive_characterization(root: Path) -> dict:
             {"id": "#2", "role": "spec_and_corner_ratification", "scope": "target-spec.md, C1-C4, budgets, sourced ModelParams"},
             {"id": "#5", "role": "t1_tracker", "scope": "overall T1 gap tracker (kept open)"},
             {"id": "#173", "role": "routed_electrical_and_antenna", "scope": "max_transition, max_capacitance and antenna violations on routed controller"},
-            {"id": "#184", "role": "postroute_setup_violation", "scope": "u_cap -> wb_dat_r setup violation (-6.76799 ns at ss_n40C_1v76, related clocks)"},
-            {"id": "#185", "role": "postroute_hold_violation", "scope": "hb_rwds_i -> u_fsm hold violation (-1.069 ns at ss_n40C_1v76, related clocks)"},
+            {"id": "#184", "role": "postroute_setup_violation", "scope": "u_cap -> wb_dat_r setup violation under related clocks"},
+            {"id": "#185", "role": "postroute_hold_violation", "scope": "hb_rwds_i -> u_fsm hold violation under related clocks"},
             {"id": "2AMLogic/sky130-io-ring#7", "role": "pad_characterization", "scope": "pad delay min/max spread, e_pad matching, OE timing, slew, sequencing"},
             {"id": "2AMLogic/sky130-pll#332", "role": "clock_phase_interface", "scope": "CLK90 phase proposal ruling"},
             {"id": "2AMLogic/sky130-pll#232", "role": "clock_output_drive", "scope": "clock output buffer and characterization load"},
@@ -1756,7 +1746,7 @@ def derive_characterization(root: Path) -> dict:
             {
                 "id": "passing_post_route_sdf",
                 "owner": "T1 item 7",
-                "requirement": "Resolve the 39/43 failures in sim/hyperram/records/functional-verification-ctrl-sdf.report.json (reproducer: make post-route-verify), address partial SDF annotation (504 dropped TIMINGCHECK entries under Icarus), and run against ratified ModelParams.",
+                "requirement": "Resolve the recorded failures in sim/hyperram/records/functional-verification-ctrl-sdf.report.json (reproducer: make post-route-verify), verify complete SDF annotation, and run against ratified ModelParams.",
             },
             {
                 "id": "post_route_timing_and_electrical_closure",
@@ -1776,7 +1766,7 @@ def derive_characterization(root: Path) -> dict:
             {
                 "id": "workload_power_and_budget",
                 "owner": "#2 (row 18)",
-                "requirement": "Ratify a power budget and collect workload-driven switching power including I/O pads (current STA power uses engine_default activity for controller core only).",
+                "requirement": "Ratify a power budget and collect workload-driven switching power including I/O pads.",
             },
             {
                 "id": "item8_attestation_and_manifest_citation",
@@ -1821,7 +1811,6 @@ def _stage_fixture(src_root: Path, dst_root: Path) -> None:
         GL_REQ,
         CK_TRACE_NOTE,
         DELAY_REPORT,
-        DELAY_SUMMARY,
         DELAY_CORNERS,
         DELAY_NETLIST,
         PAD_RECORD,
@@ -1897,6 +1886,28 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         assert baseline_doc["pad_wrapper_distinct"]["liberty_corner_coverage"]["fast_in_window_corner_count"] == 0
         passed += 1
 
+        baseline_rows = {row["row_id"]: row for row in baseline_doc["spec_rows"]}
+        for row in baseline_rows.values():
+            for evidence in row["controller_only_evidence"] + row["pad_wrapper_evidence"]:
+                path = evidence["source_path"]
+                assert (baseline_root / path).is_file(), path
+                if not path.endswith(".json"):
+                    continue
+                source = load_json(baseline_root, path)
+                entry = evidence.get("source_entry")
+                if entry is not None:
+                    source = source[entry]
+                for record in source if isinstance(source, list) else [source]:
+                    for field in evidence.get("source_fields", []):
+                        value = record
+                        for key in field.split("."):
+                            assert key in value, f"row {row['row_id']}: {path} missing {field}"
+                            value = value[key]
+        assert {e["source_path"] for e in baseline_rows["20"]["controller_only_evidence"]} == {
+            DRC_REC, LVS_REC, ERC_REC,
+        }
+        passed += 1
+
         sb = baseline_doc["controller_only"]["functional_verification"]["cross_row_scoreboard"]["post_route_sdf_entry"]
         sdf_report_raw = json.loads((baseline_root / SDF_REPORT).read_text(encoding="utf-8"))
         sdf_checksums_raw = json.loads((baseline_root / SDF_CHECKSUMS).read_text(encoding="utf-8"))
@@ -1965,13 +1976,74 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
             raise AssertionError("stale routed netlist (2ff11a6) silently passed")
         passed += 1
 
+        script_path = Path(__file__).resolve()
+        incomplete_checksums_root = tmp_path / "incomplete-checksums"
+        _stage_fixture(repo_root, incomplete_checksums_root)
+        checksums_path = incomplete_checksums_root / SDF_CHECKSUMS
+        (incomplete_checksums_root / ROUTED_NETLIST).write_bytes(old_verilog_bytes)
+        for missing_input in (ROUTED_NETLIST, ROUTED_SDF):
+            incomplete_book = {
+                **sdf_checksums_raw,
+                "inputs": [e for e in sdf_checksums_raw["inputs"] if e["path"] != missing_input],
+            }
+            checksums_path.write_text(json.dumps(incomplete_book), encoding="utf-8")
+            for mode in ("--write", "--check"):
+                output = tmp_path / "incomplete-checksums.json"
+                run = subprocess.run(
+                    [sys.executable, "-I", str(script_path), "--root", str(incomplete_checksums_root),
+                     "--output", str(output), mode],
+                    capture_output=True, text=True, check=False,
+                )
+                assert run.returncode == 1, run.stderr
+                assert SDF_CHECKSUMS in run.stderr and missing_input in run.stderr, run.stderr
+                assert not output.exists()
+            passed += 1
+
+        nonmonotonic_root = tmp_path / "nonmonotonic-delay"
+        _stage_fixture(repo_root, nonmonotonic_root)
+        for edge in ("rise", "fall"):
+            report = load_json(baseline_root, DELAY_REPORT)
+            corner = report["corners"][0]
+            measurements = {m["name"]: m for m in corner["measurements"]}
+            tap1 = measurements[f"tap1_{edge}"]["crossings"]["times"]
+            measurements[f"tap2_{edge}"]["crossings"]["times"][0] = tap1[0] - 0.01e-9
+            (nonmonotonic_root / DELAY_REPORT).write_text(json.dumps(report), encoding="utf-8")
+            rows = derive_characterization(nonmonotonic_root)["spec_rows"]
+            row11 = next(row for row in rows if row["row_id"] == "11")
+            values = row11["controller_only_evidence"][0]["values"]
+            assert row11["verdict"] == "fail" and "44/45" in row11["verdict_basis"]
+            assert values["monotonic_corners"] == 44 and values["measurement_failed_corners"] == 0
+            assert values["nonmonotonic_corner_ids"] == [corner["corner_id"]]
+            assert report["passed"] == values["total_corners"] == 45
+            passed += 1
+
+        changed_records_root = tmp_path / "changed-measurements"
+        _stage_fixture(repo_root, changed_records_root)
+        for path in (STA_PR_REC, STA_PR_AREC):
+            report = load_json(changed_records_root, path)
+            tt = next(c for c in report["corners"] if c["corner"] == "tt_025C_1v80")
+            tt["estimated_power_mw"] = 4.0
+            tt["constraint_completeness"]["unconstrained_endpoints"]["count"] = 100
+            (changed_records_root / path).write_text(json.dumps(report), encoding="utf-8")
+        drc = load_json(changed_records_root, DRC_REC)
+        drc.update(status="violations", violation_count=1)
+        (changed_records_root / DRC_REC).write_text(json.dumps(drc), encoding="utf-8")
+        rows = {row["row_id"]: row for row in derive_characterization(changed_records_root)["spec_rows"]}
+        for evidence in rows["18"]["controller_only_evidence"][:2]:
+            assert evidence["values"]["tt_025C_1v80"]["value"] == 4.0
+        for evidence in rows["19"]["controller_only_evidence"]:
+            assert evidence["values"]["unconstrained_endpoint_counts_by_corner"]["tt_025C_1v80"] == 100
+        assert rows["20"]["controller_only_evidence"][0]["values"]["violation_count"] == 1
+        for row_id in ("18", "19", "20"):
+            assert rows[row_id]["verdict_basis"] == baseline_rows[row_id]["verdict_basis"]
+        passed += 1
+
         stale_out_root = tmp_path / "stale-output"
         _stage_fixture(repo_root, stale_out_root)
         (stale_out_root / DEFAULT_OUT).write_bytes(baseline_bytes + b"\n")
         assert render_json(derive_characterization(stale_out_root)) != (stale_out_root / DEFAULT_OUT).read_bytes()
         passed += 1
 
-        script_path = Path(__file__).resolve()
         cli_baseline_out = tmp_path / "cli-baseline.json"
         r_ok = subprocess.run(
             [sys.executable, "-I", str(script_path), "--root", str(baseline_root), "--output", str(cli_baseline_out), "--write"],
