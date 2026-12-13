@@ -9,7 +9,7 @@
     "klt_version": "0.9.2",
     "klt_git_commit": "046ba74652fc096bd97071fc3237f7159dd40183",
     "klt_reinstall_spec": "klayout-tools==0.9.2",
-    "klayout_version": "0.30.13",
+    "klayout_version": "0.30.14",
     "pdk": {
       "name": "sky130A",
       "source": "PDK_ROOT environment variable",
@@ -29,7 +29,7 @@
         "path": "layout/records/hyperram_ctrl.gds",
         "scope": "repo"
       },
-      "content_hash": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc"
+      "content_hash": "sha256:920c32b768c7ab83749a99e4a6bc383e26ad53f3c062dd2a1a8927a872ca8972"
     }
   }
 }
