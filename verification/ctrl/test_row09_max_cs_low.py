@@ -15,6 +15,9 @@ import cocotb
 
 from hrbench import BENCH_PARAMS, PERIOD_NS, TCSM_MARGIN_CLK, Bench
 
+SOURCED_TCSM_NS = 1000.0
+SOURCED_POWER_UP_NS = 150_000.0
+
 
 def data(n, seed=1):
     return [(0x9E3779B1 * (k + seed)) & 0xFFFFFFFF for k in range(n)]
@@ -29,6 +32,37 @@ async def long_traffic(b, n=40):
     n0 = len(b.model.transactions)
     assert await b.read(0x1000, n) == d
     return n_wr, len(b.model.transactions) - n0
+
+
+async def _check_reset_default_tcsm(dut, period_ns: int):
+    params = dataclasses.replace(
+        BENCH_PARAMS,
+        t_csm_ns=SOURCED_TCSM_NS,
+        power_up_ns=SOURCED_POWER_UP_NS,
+    )
+    b = await Bench(dut, params=params, period_ns=period_ns).start()
+    n_wr, n_rd = await long_traffic(b, n=40)
+    await b.idle(10)
+    assert n_wr > 1 and n_rd > 1, (period_ns, n_wr, n_rd)
+    wr_pulses = [t.cs_low_ns for t in b.model.transactions[:n_wr]]
+    rd_pulses = [t.cs_low_ns for t in b.model.transactions[n_wr:]]
+    assert len(wr_pulses) == n_wr and len(rd_pulses) == n_rd
+    assert all(p is not None and p <= SOURCED_TCSM_NS for p in wr_pulses), wr_pulses
+    assert all(p is not None and p <= SOURCED_TCSM_NS for p in rd_pulses), rd_pulses
+    b.model.assert_clean()
+    print(f"row 9 reset-default ({1000 // period_ns} MHz, T={period_ns} ns): "
+          f"max write CS# low = {max(wr_pulses):.1f} ns ({n_wr} txns), "
+          f"max read CS# low = {max(rd_pulses):.1f} ns ({n_rd} txns)")
+
+
+@cocotb.test()
+async def reset_default_tcsm_50mhz(dut):
+    await _check_reset_default_tcsm(dut, 20)
+
+
+@cocotb.test()
+async def reset_default_tcsm_25mhz(dut):
+    await _check_reset_default_tcsm(dut, 40)
 
 
 @cocotb.test()
