@@ -517,6 +517,37 @@ def functional_sampling(report: dict, report_rel: str) -> dict:
             "source_entry": "environment.env.HRBENCH_SAMPLE_NS"}
 
 
+FUNCTIONAL_COUNT_KEYS = ("test_count", "passed_count", "failed_count", "skipped_count")
+
+
+def functional_status_bucket(status) -> str:
+    if status == "skipped":
+        return "skipped"
+    return "passed" if status == "passed" else "failed"
+
+
+def reconcile_functional_counts(report: dict, report_rel: str) -> dict:
+    tests = report.get("tests")
+    if not isinstance(tests, list):
+        raise CharacterizationError(f"{report_rel} carries no tests list")
+    header = {key: report.get(key) for key in FUNCTIONAL_COUNT_KEYS}
+    tally = dict.fromkeys(FUNCTIONAL_COUNT_KEYS, 0)
+    tally["test_count"] = len(tests)
+    for t in tests:
+        tally[f"{functional_status_bucket(t.get('status'))}_count"] += 1
+    drifted = [
+        f"{key} is {header[key]!r} in the header but {tally[key]} in tests[]"
+        for key in FUNCTIONAL_COUNT_KEYS
+        if type(header[key]) is not int or header[key] != tally[key]
+    ]
+    if drifted:
+        raise CharacterizationError(
+            f"{report_rel} header counts disagree with the tally of its tests[] statuses: "
+            + "; ".join(drifted)
+        )
+    return header
+
+
 def extract_sdf_functional(root: Path) -> dict:
     book = load_json(root, SDF_CHECKSUMS)
     sta = load_json(root, STA_SDF_REC)
@@ -582,13 +613,14 @@ def extract_sdf_functional(root: Path) -> dict:
         raise CharacterizationError(f"{SDF_REQ} options.sdf.file digest disagrees with {STA_SDF_REC}")
 
     report = load_json(root, report_rel)
+    counts = reconcile_functional_counts(report, report_rel)
     env = report.get("environment") or {}
     sdf_meta = env.get("sdf")
     if not (isinstance(sdf_meta, dict) and sdf_meta.get("annotated") is True):
         raise CharacterizationError(f"{report_rel} environment.sdf.annotated is not literal true")
     sampling = functional_sampling(report, report_rel)
 
-    tests = report.get("tests") or []
+    tests = report["tests"]
     by_name = {}
     failed_tests = []
     passed_tests = []
@@ -607,9 +639,10 @@ def extract_sdf_functional(root: Path) -> dict:
             "source_path": report_rel,
             "source_entry": f"tests[{idx}]",
         }
-        if t.get("status") == "skipped":
+        bucket = functional_status_bucket(rec_item["status"])
+        if bucket == "skipped":
             skipped_tests.append(rec_item)
-        elif t.get("status") != "passed":
+        elif bucket == "failed":
             rec_item["error_type"] = t.get("error_type")
             rec_item["error_message_summary"] = first_line
             rec_item["checksum_companion_path"] = SDF_CHECKSUMS
@@ -641,12 +674,7 @@ def extract_sdf_functional(root: Path) -> dict:
             ),
         },
         "verdict": report.get("status"),
-        "counts": {
-            "test_count": report.get("test_count"),
-            "passed_count": report.get("passed_count"),
-            "failed_count": report.get("failed_count"),
-            "skipped_count": report.get("skipped_count"),
-        },
+        "counts": counts,
         "condition": {
             "corner": "tt_025C_1v80",
             "sdf_corner_selector": sdf_meta.get("corner"),
@@ -683,6 +711,7 @@ def extract_sdf_functional(root: Path) -> dict:
 
 def extract_gl_functional(root: Path) -> dict:
     report = load_json(root, GL_REPORT)
+    counts = reconcile_functional_counts(report, GL_REPORT)
     inputs = report.get("inputs") or {}
     net_info = inputs.get("netlist") or {}
     net_rel = net_info.get("path")
@@ -695,7 +724,7 @@ def extract_gl_functional(root: Path) -> dict:
             f"{net_rel} digest {actual_net} disagrees with {GL_REPORT} inputs.netlist.sha256 {net_want}"
         )
     by_name = {}
-    for idx, t in enumerate(report.get("tests") or []):
+    for idx, t in enumerate(report["tests"]):
         by_name[t["name"]] = {
             "test_index": idx,
             "name": t["name"],
@@ -711,12 +740,7 @@ def extract_gl_functional(root: Path) -> dict:
         "report_sha256": sha256_file(root / GL_REPORT),
         "request_path": GL_REQ,
         "verdict": report.get("status"),
-        "counts": {
-            "test_count": report.get("test_count"),
-            "passed_count": report.get("passed_count"),
-            "failed_count": report.get("failed_count"),
-            "skipped_count": report.get("skipped_count"),
-        },
+        "counts": counts,
         "condition": {
             "corner": "zero_delay_functional",
             "sdf_annotated": False,
@@ -1186,17 +1210,26 @@ def extract_ck_trace(root: Path) -> dict:
     }
 
 
+def parse_compared_commit(spec_text: str, spec_rel: str, prose: str) -> str:
+    m = re.search(prose, spec_text)
+    if not m:
+        raise CharacterizationError(
+            f"cannot parse the sibling compared commit from {spec_rel}: no text matches {prose!r}"
+        )
+    return m.group(1)
+
+
 def extract_interface_comparisons(root: Path) -> dict:
     clk_txt = (root / CLOCK_IF_PATH).read_text(encoding="utf-8")
     pad_txt = (root / PAD_IF_PATH).read_text(encoding="utf-8")
-    clk_commit = re.search(r"2AMLogic/sky130-pll` commit\s+`([0-9a-f]{40})`", clk_txt)
-    pad_commit = re.search(r"2AMLogic/sky130-io-ring` at commit\s+`([0-9a-f]{40})`", pad_txt)
+    clk_commit = parse_compared_commit(clk_txt, CLOCK_IF_PATH, r"2AMLogic/sky130-pll` commit\s+`([0-9a-f]{40})`")
+    pad_commit = parse_compared_commit(pad_txt, PAD_IF_PATH, r"2AMLogic/sky130-io-ring` at commit\s+`([0-9a-f]{40})`")
     return {
         "clock_interface": {
             "source_path": CLOCK_IF_PATH,
             "source_sha256": sha256_file(root / CLOCK_IF_PATH),
             "sibling_repo": "2AMLogic/sky130-pll",
-            "compared_commit": clk_commit.group(1) if clk_commit else None,
+            "compared_commit": clk_commit,
             "open_gaps": ["2AMLogic/sky130-pll#332", "2AMLogic/sky130-pll#232"],
             "status": "draft_with_open_gaps",
         },
@@ -1204,7 +1237,7 @@ def extract_interface_comparisons(root: Path) -> dict:
             "source_path": PAD_IF_PATH,
             "source_sha256": sha256_file(root / PAD_IF_PATH),
             "sibling_repo": "2AMLogic/sky130-io-ring",
-            "compared_commit": pad_commit.group(1) if pad_commit else None,
+            "compared_commit": pad_commit,
             "open_gaps": ["2AMLogic/sky130-io-ring#7"],
             "open_conflicts": ["C1 (slew rate vs GE.3)", "C2 (3.3 V +10% = 3.63 V vs device 3.60 V max)"],
             "status": "draft_with_open_gaps_and_conflicts",
@@ -1306,12 +1339,12 @@ def build_spec_row_entries(
             t_names = mod_info["tests"]
             sdf_entries = [sdf_by_name[n] for n in t_names]
             gl_entries = [gl_by_name[n] for n in t_names]
-            sdf_skipped = [e for e in sdf_entries if e["status"] == "skipped"]
-            sdf_failed = [e for e in sdf_entries if e["status"] not in ("passed", "skipped")]
-            sdf_passed = [e for e in sdf_entries if e["status"] == "passed"]
-            gl_skipped = [e for e in gl_entries if e["status"] == "skipped"]
-            gl_failed = [e for e in gl_entries if e["status"] not in ("passed", "skipped")]
-            gl_passed = [e for e in gl_entries if e["status"] == "passed"]
+            sdf_skipped = [e for e in sdf_entries if functional_status_bucket(e["status"]) == "skipped"]
+            sdf_failed = [e for e in sdf_entries if functional_status_bucket(e["status"]) == "failed"]
+            sdf_passed = [e for e in sdf_entries if functional_status_bucket(e["status"]) == "passed"]
+            gl_skipped = [e for e in gl_entries if functional_status_bucket(e["status"]) == "skipped"]
+            gl_failed = [e for e in gl_entries if functional_status_bucket(e["status"]) == "failed"]
+            gl_passed = [e for e in gl_entries if functional_status_bucket(e["status"]) == "passed"]
 
             ctrl_ev.append(
                 {
@@ -2085,6 +2118,8 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         assert prelayout_identity["source_to_netlist_binding_evidence"]["attestation_path"] == ITEM1_EVIDENCE
         assert baseline_doc["pad_wrapper_distinct"]["distinct_from_controller_only"] is True
         assert baseline_doc["pad_wrapper_distinct"]["liberty_corner_coverage"]["fast_in_window_corner_count"] == 0
+        for interface in baseline_doc["interface_comparisons"].values():
+            assert re.fullmatch(r"[0-9a-f]{40}", interface["compared_commit"]), interface
         passed += 1
 
         baseline_rows = {row["row_id"]: row for row in baseline_doc["spec_rows"]}
@@ -2278,6 +2313,54 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
                 assert ev["values"]["skipped_count"] == ev["values"]["test_count"]
             assert row["verdict"] == "unresolved" and "skipped" in row["verdict_basis"]
         passed += 1
+
+        def expect_cli_refusal(root: Path, *needles: str) -> None:
+            output = tmp_path / "refused-output.json"
+            for mode in ("--write", "--check"):
+                run = subprocess.run(
+                    [sys.executable, "-I", str(script_path), "--root", str(root),
+                     "--output", str(output), mode],
+                    capture_output=True, text=True, check=False,
+                )
+                assert run.returncode == 1, f"{mode} returned {run.returncode}: {run.stderr}"
+                assert all(n in run.stderr for n in needles), run.stderr
+                assert not output.exists(), f"{mode} wrote output despite the error"
+
+        def write_functional_report(root: Path, rel: str, report: dict) -> None:
+            (root / rel).write_text(json.dumps(report), encoding="utf-8")
+            if rel == SDF_REPORT:
+                book = load_json(baseline_root, SDF_CHECKSUMS)
+                book["report"]["sha256"] = sha256_file(root / rel)
+                (root / SDF_CHECKSUMS).write_text(json.dumps(book), encoding="utf-8")
+
+        for rel in (SDF_REPORT, GL_REPORT):
+            counts_root = tmp_path / f"drifted-counts-{Path(rel).stem}"
+            _stage_fixture(repo_root, counts_root)
+            variants = []
+            for field in ("test_count", "passed_count", "failed_count", "skipped_count"):
+                report = load_json(baseline_root, rel)
+                report[field] += 1
+                variants.append((field, report))
+            report = load_json(baseline_root, rel)
+            next(t for t in report["tests"] if t["status"] != "skipped")["status"] = "skipped"
+            variants.append(("skipped_count", report))
+            for field, report in variants:
+                write_functional_report(counts_root, rel, report)
+                expect_cli_refusal(counts_root, rel, field)
+            passed += 1
+
+        for rel, prose in (
+            (CLOCK_IF_PATH, "`2AMLogic/sky130-pll` commit"),
+            (PAD_IF_PATH, "`2AMLogic/sky130-io-ring` at commit"),
+        ):
+            reworded_root = tmp_path / f"reworded-{Path(rel).stem}"
+            _stage_fixture(repo_root, reworded_root)
+            spec_path = reworded_root / rel
+            text = spec_path.read_text(encoding="utf-8")
+            assert text.count(prose) == 1, prose
+            spec_path.write_text(text.replace(prose, prose.replace("` ", "`, ", 1)), encoding="utf-8")
+            expect_error(reworded_root, rel, "compared commit")
+            passed += 1
 
         electrical_root = tmp_path / "electrical-coverage"
         _stage_fixture(repo_root, electrical_root)
