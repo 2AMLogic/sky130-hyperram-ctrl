@@ -213,6 +213,10 @@ echo "== 6c/8 post-route STA record is fresh =="
 python3 -I flow/hyperram_selftest.py sta-postroute-check
 python3 -I flow/hyperram.py sta-postroute-check
 
+echo "== 6d/8 characterization table is fresh =="
+python3 -I scripts/derive_characterization.py --self-test
+python3 -I scripts/derive_characterization.py --check
+
 echo "== 7/8 pre-layout STA note is fresh =="
 # The pre-layout STA itself is local_only (needs OpenROAD + PDK; `make
 # hyperram-sta`); this step checks only the note<->record binding: the
