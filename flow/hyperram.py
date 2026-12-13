@@ -766,9 +766,8 @@ KLT_ISSUE_SPEF_DANGLING = 7367        # name-correlation counts dangling tie cel
 
 
 PR_FINDING_ISSUES = {
-    ("setup", "u_cap/_828_/Q", "_519_/D"): 184,
-    ("setup", "u_cap/_844_/Q", "_519_/D"): 184,
-    ("hold", "hb_rwds_i", "u_fsm/_2214_/D"): 185,
+    ("setup", "u_cap/_854_/Q", "_513_/D"): 184,  # Capture memory to wb_dat_r[18].
+    ("hold", "hb_rwds_i", "u_fsm/_2208_/D"): 185,  # RWDS sampler u_fsm/rwds_s.
 }
 
 
@@ -1076,8 +1075,7 @@ def sta_postroute_note(doc, adoc, req, *, marker):
         " Inspected against the committed DEF and routed netlist, the class is: `VDD` (a power"
         " net, which a signal SPEF does not extract) and"
         f" {len(missing) - (1 if 'VDD' in missing else 0)} nets that are each the output of a"
-        " `sky130_fd_sc_hd__conb_1` constant tie cell driving **no other pin** (e.g."
-        " `u_fsm/_0955_` is `u_fsm/_2216_`'s `HI` and nothing else) -- unrouted, unextracted,"
+        " `sky130_fd_sc_hd__conb_1` constant tie cell driving **no other pin** -- unrouted, unextracted,"
         " on no timed path. That they still force `annotation_complete: false` is"
         f" {klt_issue(KLT_ISSUE_SPEF_DANGLING)}. Separately, `read_spef` discarded"
         f" {sa.get('reader_warning_count')} records with STA-1650/1648 warnings: every"

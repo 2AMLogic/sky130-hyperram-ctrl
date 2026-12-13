@@ -95,6 +95,11 @@ CORNER_V_RE = re.compile(r"_(\d)v(\d{2})$")
 VDDIO_RE = re.compile(r"^(\d)v(\d{2})$")
 ROW_BENCH_RE = re.compile(r"^test_row(\d+)_.*\.py$")
 
+# The committed functional reports record test names and outcomes. The clock
+# comes from hrbench.PERIOD_NS and the explicit period in the Row 7 test.
+BENCH_DEFAULT_CLOCK_PERIOD_NS = 20.0
+BENCH_CLOCK_PERIOD_OVERRIDES_NS = {"cr0_write_leaves_rwds_hi_z_25mhz": 40.0}
+
 
 class CharacterizationError(RuntimeError):
     pass
@@ -548,6 +553,29 @@ def reconcile_functional_counts(report: dict, report_rel: str) -> dict:
     return header
 
 
+def functional_clock(period_ns: float) -> dict:
+    return {"clock_period_ns": period_ns, "clock_frequency_mhz": 1000.0 / period_ns}
+
+
+def functional_test_result(test: dict, index: int, report_rel: str) -> dict:
+    name = test["name"]
+    period_ns = BENCH_CLOCK_PERIOD_OVERRIDES_NS.get(name, BENCH_DEFAULT_CLOCK_PERIOD_NS)
+    return {
+        "test_index": index,
+        "name": name,
+        "status": test.get("status"),
+        "sim_time_ns": test.get("sim_time_ns"),
+        "source_path": report_rel,
+        "source_entry": f"tests[{index}]",
+        **functional_clock(period_ns),
+    }
+
+
+def functional_clock_conditions(results) -> list:
+    periods = sorted({result["clock_period_ns"] for result in results})
+    return [functional_clock(period) for period in periods]
+
+
 def extract_sdf_functional(root: Path) -> dict:
     book = load_json(root, SDF_CHECKSUMS)
     sta = load_json(root, STA_SDF_REC)
@@ -626,19 +654,11 @@ def extract_sdf_functional(root: Path) -> dict:
     passed_tests = []
     skipped_tests = []
     for idx, t in enumerate(tests):
-        name = t["name"]
         msg = t.get("error_message")
         first_line = msg.splitlines()[0] if isinstance(msg, str) and msg else None
         if first_line is not None and len(first_line) > 200:
             first_line = first_line[:197] + "..."
-        rec_item = {
-            "test_index": idx,
-            "name": name,
-            "status": t.get("status"),
-            "sim_time_ns": t.get("sim_time_ns"),
-            "source_path": report_rel,
-            "source_entry": f"tests[{idx}]",
-        }
+        rec_item = functional_test_result(t, idx, report_rel)
         bucket = functional_status_bucket(rec_item["status"])
         if bucket == "skipped":
             skipped_tests.append(rec_item)
@@ -650,7 +670,7 @@ def extract_sdf_functional(root: Path) -> dict:
             failed_tests.append(rec_item)
         else:
             passed_tests.append(rec_item)
-        by_name[name] = rec_item
+        by_name[rec_item["name"]] = rec_item
 
     dropped_summary = {
         k: {"count": v.get("count"), "reason": v.get("reason")}
@@ -678,9 +698,8 @@ def extract_sdf_functional(root: Path) -> dict:
         "condition": {
             "corner": "tt_025C_1v80",
             "sdf_corner_selector": sdf_meta.get("corner"),
-            "clock_period_ns": 20.0,
-            "clock_frequency_mhz": 50.0,
-            "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+            "clock_conditions": functional_clock_conditions(by_name.values()),
+            "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
             "ck_sampling_offset": sampling,
             "device_model_params": "PLACEHOLDER (verification/hyperram_model/model.py; unratified #2)",
         },
@@ -723,16 +742,10 @@ def extract_gl_functional(root: Path) -> dict:
         raise CharacterizationError(
             f"{net_rel} digest {actual_net} disagrees with {GL_REPORT} inputs.netlist.sha256 {net_want}"
         )
-    by_name = {}
-    for idx, t in enumerate(report["tests"]):
-        by_name[t["name"]] = {
-            "test_index": idx,
-            "name": t["name"],
-            "status": t.get("status"),
-            "sim_time_ns": t.get("sim_time_ns"),
-            "source_path": GL_REPORT,
-            "source_entry": f"tests[{idx}]",
-        }
+    by_name = {
+        t["name"]: functional_test_result(t, idx, GL_REPORT)
+        for idx, t in enumerate(report["tests"])
+    }
     return {
         "run_id": "pre_layout_gl_zero_delay",
         "scope": "controller_core_only_synthesized_zero_delay",
@@ -745,9 +758,8 @@ def extract_gl_functional(root: Path) -> dict:
             "corner": "zero_delay_functional",
             "sdf_annotated": False,
             "defines": inputs.get("defines"),
-            "clock_period_ns": 20.0,
-            "clock_frequency_mhz": 50.0,
-            "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+            "clock_conditions": functional_clock_conditions(by_name.values()),
+            "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
             "ck_sampling_offset": functional_sampling(report, GL_REPORT),
             "device_model_params": "PLACEHOLDER (verification/hyperram_model/model.py; unratified #2)",
         },
@@ -2181,6 +2193,7 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
 
         sb = baseline_doc["controller_only"]["functional_verification"]["cross_row_scoreboard"]["post_route_sdf_entry"]
         sdf_report_raw = json.loads((baseline_root / SDF_REPORT).read_text(encoding="utf-8"))
+        gl_report_raw = json.loads((baseline_root / GL_REPORT).read_text(encoding="utf-8"))
         sdf_checksums_raw = json.loads((baseline_root / SDF_CHECKSUMS).read_text(encoding="utf-8"))
         traced = sdf_report_raw["tests"][sb["test_index"]]
         assert traced["name"] == "random_traffic_scoreboard"
@@ -2191,8 +2204,9 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         assert sha256_file(baseline_root / SDF_REPORT) == sb["report_sha256"]
         sdf_blk = baseline_doc["controller_only"]["functional_verification"]["post_route_sdf"]
         assert sdf_blk["verdict"] == "fail"
-        assert sdf_blk["counts"]["failed_count"] == 39
-        assert sdf_blk["counts"]["passed_count"] == 4
+        assert sdf_blk["counts"]["failed_count"] == sdf_report_raw["failed_count"]
+        assert sdf_blk["counts"]["passed_count"] == sdf_report_raw["passed_count"]
+        assert sdf_blk["counts"]["test_count"] == len(sdf_report_raw["tests"])
         assert sdf_blk["annotation"]["partial"] is True
         assert sdf_blk["offline_freshness_check"]["status"] == "pass"
         assert sdf_blk["condition"]["ck_sampling_offset"] == {
@@ -2200,7 +2214,23 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
             "source_entry": "environment.env.HRBENCH_SAMPLE_NS",
         }
         gl_blk = baseline_doc["controller_only"]["functional_verification"]["pre_layout_gl_zero_delay"]
-        assert gl_blk["verdict"] == "pass" and gl_blk["counts"]["passed_count"] == 43
+        assert gl_blk["verdict"] == "pass" and gl_blk["counts"]["passed_count"] == len(gl_report_raw["tests"])
+        passed += 1
+
+        expected_clocks = [
+            {"clock_period_ns": 20.0, "clock_frequency_mhz": 50.0},
+            {"clock_period_ns": 40.0, "clock_frequency_mhz": 25.0},
+        ]
+        for run in (sdf_blk, gl_blk):
+            assert run["condition"]["clock_conditions"] == expected_clocks
+        row7_evidence = {e["source_path"]: e for e in baseline_rows["7"]["controller_only_evidence"]}
+        for report_path, report in ((SDF_REPORT, sdf_report_raw), (GL_REPORT, gl_report_raw)):
+            tests = {test["name"]: test for test in row7_evidence[report_path]["tests"]}
+            for suffix, clock in zip(("50mhz", "25mhz"), expected_clocks):
+                test = tests[f"cr0_write_leaves_rwds_hi_z_{suffix}"]
+                raw_test = report["tests"][test["test_index"]]
+                assert (test["name"], test["status"]) == (raw_test["name"], raw_test["status"])
+                assert {key: test[key] for key in clock} == clock, (report_path, test)
         passed += 1
 
         missing_corner_root = tmp_path / "missing-corner-related"
@@ -2506,7 +2536,7 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
             sampling = sdf["condition"]["ck_sampling_offset"]
             assert sampling["value"] == expected_offset
             assert sampling["status"] == ("unresolved" if expected_offset is None else "recorded")
-            assert sdf["counts"]["failed_count"] == 39 and sdf["annotation"]["partial"] is True
+            assert sdf["counts"]["failed_count"] == sdf_report_raw["failed_count"] and sdf["annotation"]["partial"] is True
             passed += 1
 
         routed_sta = load_json(baseline_root, STA_PR_REC)

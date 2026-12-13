@@ -45,7 +45,7 @@
         "role": "testbench",
         "path": "verification/ctrl/hrbench.py",
         "passed": true,
-        "content_hash": "sha256:013c790476bf6f1c8c8302fb0b95afb44ceaf5485be4c688ea24feca0343b76d"
+        "content_hash": "sha256:278b543eacac71015e208d55de47a65d9ab8f88bce955a6506870f32ab657a1c"
       },
       {
         "check": "present",
@@ -94,7 +94,7 @@
         "role": "testbench",
         "path": "verification/ctrl/test_row07_register_space.py",
         "passed": true,
-        "content_hash": "sha256:d0b3634858de813b2bdd73158da1bb5f954fadfbbb73b4020ceb1e581f6b4248"
+        "content_hash": "sha256:9e235f7b5484acee98c9d6d3a2d32e3d8e27ddf9de3909492d93e46a1012bcfe"
       },
       {
         "check": "present",
