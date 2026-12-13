@@ -1,9 +1,12 @@
 """Row 4: variable latency with RWDS-signalled extra latency; fixed latency
 selectable by configuration; CT, functional."""
-import cocotb
+from typing import NamedTuple
 
-from hrbench import CFG_CTRL, Bench
-from model import CR0_FIXED_LATENCY_BIT
+import cocotb
+from cocotb.triggers import ReadOnly, Timer
+from cocotb.utils import get_sim_time
+from hrbench import CFG_CTRL, CFG_LAT, CFG_STATUS, SAMPLE_NS, Bench
+from model import CR0_FIXED_LATENCY_BIT, REG_ID0
 
 DATA = [0x11223344, 0x55667788, 0x99AABBCC]
 
@@ -100,13 +103,187 @@ async def controller_latency_shorter_than_device_is_caught(dut):
 
 
 @cocotb.test()
-async def clamp_below_four(dut):
-    """cfg_lat < 4 is clamped to 4 (hr_cmd_fsm.v), so a device latency of 4
-    works with cfg_lat = 1."""
+async def clamp_outside_supported_range(dut):
     b = await Bench(dut).start()
     await b.wait_ready()
-    await b.configure(lat=1, device_lat=4)
-    await b.write(0x60, DATA)
-    assert await b.read(0x60, 3) == DATA
-    assert b.model.transactions[-1].latency_clk == 4
-    b.model.assert_clean()
+    for setting, effective in ((1, 3), (31, 16)):
+        await b.configure(lat=setting, device_lat=effective)
+        await b.write(0x60, DATA)
+        assert await b.read(0x60, 3) == DATA
+        assert b.model.transactions[-1].latency_clk == effective
+        b.model.assert_clean()
+
+
+class CkSample(NamedTuple):
+    time_ps: int
+    rising: bool
+    dq: int | None
+    mask: int | None
+    device_rwds: int
+
+
+class PinTrace:
+    """Observe device pins independently of the model's transaction decoder."""
+
+    def __init__(self, bench):
+        self.b = bench
+        self.cs = []
+        self.ck = []
+        self.dq = []
+        self.rwds = []
+        d = bench.dut
+        cocotb.start_soon(self.changes(d.hb_cs_n, self.cs))
+        cocotb.start_soon(self.sample_ck(d))
+        cocotb.start_soon(self.changes(d.hb_dq_i, self.dq))
+        cocotb.start_soon(self.changes(d.hb_rwds_i, self.rwds))
+
+    async def sample_ck(self, d):
+        while True:
+            await d.hb_ck.value_change
+            t = get_sim_time("ps")
+            if SAMPLE_NS:
+                await Timer(SAMPLE_NS, unit="ns")
+            await ReadOnly()
+            if d.hb_cs_n.value == 0:
+                self.ck.append(
+                    CkSample(
+                        t,
+                        bool(d.hb_ck.value),
+                        int(d.hb_dq_o.value) if d.hb_dq_oe.value else None,
+                        int(d.hb_rwds_o.value) if d.hb_rwds_oe.value else None,
+                        int(d.hb_rwds_i.value),
+                    )
+                )
+
+    async def changes(self, pin, events):
+        while True:
+            await pin.value_change
+            events.append((get_sim_time("ps"), int(pin.value)))
+
+    def clear(self):
+        self.ck.clear()
+        self.dq.clear()
+        self.rwds.clear()
+        self.cs.clear()
+
+    async def pulses(self, burst=False):
+        # A host write can ACK before its last falling CK, and a read ACK can
+        # precede CS# release. Include that last full physical pulse.
+        await self.b.idle(10)
+        assert [level for _, level in self.cs] == [0, 1] * (len(self.cs) // 2)
+        if burst:
+            assert len(self.cs) >= 4, "expected the burst to reissue"
+        else:
+            assert len(self.cs) == 2, self.cs
+        for (start, _), (end, _) in zip(self.cs[::2], self.cs[1::2]):
+            assert end - start <= 1_000_000, f"CS# low for {(end - start) / 1000} ns"
+            ck = [edge for edge in self.ck if start < edge.time_ps < end]
+            assert all(e.rising == (i % 2 == 0) for i, e in enumerate(ck))
+            yield start, end, ck
+        assert (await self.b.cfg_read(CFG_STATUS)) & 2 == 0, "tcsm_small"
+        self.b.model.assert_clean()
+
+    def check_read(self, start, end, ck, first, word):
+        # The first nonzero DQ and first data strobe must originate at the
+        # reference rising CK. Observe both delayed device inputs themselves.
+        p = self.b.model.p
+        dq_delay = round(1000 * (p.t_ckd_ns + p.dq_skew_ns))
+        ds_delay = round(1000 * (p.t_ckds_ns + p.rwds_skew_ns))
+        a, b = ck[first - 1 : first + 1]
+        dq = [(t, v) for t, v in self.dq if start < t < end]
+        # Discard the CA indication and its return to low on CK edge 7.
+        rwds = [(t, v) for t, v in self.rwds if ck[6].time_ps + ds_delay < t < end]
+        assert dq[:2] == [(a.time_ps + dq_delay, word >> 8), (b.time_ps + dq_delay, word & 0xFF)], (
+            first,
+            dq[:2],
+        )
+        assert rwds[:2] == [(a.time_ps + ds_delay, 1), (b.time_ps + ds_delay, 0)], (first, rwds[:2])
+
+
+async def check_memory(b, trace, base, doubled, n):
+    addr = 0x120
+    words = [0x5193701C + k * 0x01010101 for k in range(n)]
+    sels = [0b1101 if k % 2 == 0 else 0b1110 for k in range(n)]
+    b.model.mem[4 * addr : 4 * (addr + n)] = bytes.fromhex("e1e2e3e4") * n
+    expected = [
+        (w & 0xFFFF00FF) | 0xE100 if sel == 0b1101 else (w & 0xFFFFFF00) | 0xE2
+        for w, sel in zip(words, sels)
+    ]
+    # CA[23:16] is captured on falling edge 4. Count whole clocks from there.
+    first = 5 + 2 * base * (2 if doubled else 1)
+    for read in (False, True):
+        trace.clear()
+        if read:
+            assert await b.read(addr, n) == expected
+        else:
+            assert len(await b.write(addr, words, sels)) == n
+        last_beat = -1
+        widths = []
+        async for start, end, ck in trace.pulses(burst=n > 1):
+            ca = int.from_bytes(bytes(e.dq for e in ck[:6]), "big")
+            word_addr = (((ca >> 16) & 0x1FFFFFFF) << 3) | (ca & 7)
+            k = (word_addr // 2) - addr
+            assert ca >> 45 == (5 if read else 1) and word_addr % 2 == 0
+            assert last_beat < k < n and (last_beat >= 0 or k == 0), k
+            last_beat = k
+            widths.append(end - start)
+            assert ck[3].device_rwds == doubled
+            assert all(e.dq is None for e in ck[6 : first - 1]), (first, ck[6:first])
+            if read:
+                trace.check_read(start, end, ck, first, expected[k] & 0xFFFF)
+            else:
+                a, byte_b = ck[first - 1 : first + 1]
+                assert (a.dq, a.mask) == ((words[k] >> 8) & 0xFF, int((sels[k] & 2) == 0))
+                assert (byte_b.dq, byte_b.mask) == (words[k] & 0xFF, int((sels[k] & 1) == 0))
+        if not read:
+            assert [b.mem_beat(addr + k) for k in range(n)] == expected
+        if doubled and base in (8, 9, 16):
+            b.dut._log.info(
+                "%d MHz base %d %s %s, %d beats, first edge %d, %d CS# pulses, longest %.1f ns",
+                1000 // b.period_ns,
+                base,
+                "fixed" if b.model.fixed_latency else "variable",
+                "read" if read else "write",
+                n,
+                first,
+                len(widths),
+                max(widths) / 1000,
+            )
+
+
+async def latency_matrix(dut, period, maximum, budget):
+    b = await Bench(dut, period_ns=period).start()
+    await b.wait_ready()
+    trace = PinTrace(b)
+    for fixed, extra in ((False, False), (False, True), (True, False)):
+        b.model.request_extra_latency = extra
+        # Program device fixed mode via CR0. Register writes always put their
+        # one data word immediately after CA, on edges 7 and 8.
+        cr0 = int(fixed) << CR0_FIXED_LATENCY_BIT
+        trace.clear()
+        await b.write(0x400, [cr0], reg=True)
+        async for _, _, ck in trace.pulses():
+            assert [e.dq for e in ck[6:]] == [0, cr0]
+        assert b.model.fixed_latency == fixed
+        for base in range(3, maximum + 1):
+            await b.configure(lat=base, fixed=fixed, device_lat=base, tcsm=budget)
+            assert await b.cfg_read(CFG_LAT) == base
+            await check_memory(b, trace, base, fixed or extra, 1)
+            if base in (3, maximum):
+                trace.clear()
+                assert await b.read(REG_ID0 >> 1, reg=True) == [b.params.id0]
+                first = 5 + 2 * base * (2 if fixed or extra else 1)
+                async for start, end, ck in trace.pulses():
+                    trace.check_read(start, end, ck, first, b.params.id0)
+            if (fixed or extra) and (base == maximum or (period == 40 and base == 8)):
+                await check_memory(b, trace, base, True, 32)
+
+
+@cocotb.test()
+async def first_data_and_cs_budget_50mhz(dut):
+    await latency_matrix(dut, period=20, maximum=16, budget=47)
+
+
+@cocotb.test()
+async def first_data_and_cs_budget_25mhz(dut):
+    await latency_matrix(dut, period=40, maximum=9, budget=22)

@@ -99,8 +99,10 @@ def beat_from_bytes(b: bytes) -> int:
 
 
 class Bench:
-    def __init__(self, dut, params: ModelParams = BENCH_PARAMS, ca_rwds_skew_ns: float = 0.0):
+    def __init__(self, dut, params: ModelParams = BENCH_PARAMS, ca_rwds_skew_ns: float = 0.0,
+                 period_ns: int = PERIOD_NS):
         self.dut = dut
+        self.period_ns = period_ns
         self.params = params
         self.model = HyperRamModel(params, MEM_BYTES)
         self.ca_rwds_skew_ns = ca_rwds_skew_ns
@@ -123,7 +125,7 @@ class Bench:
                   d.hb_dq_i, d.hb_rwds_i):
             s.value = 0
         d.rst_n.value = 0
-        cocotb.start_soon(Clock(d.clk, PERIOD_NS, unit="ns").start())
+        cocotb.start_soon(Clock(d.clk, self.period_ns, unit="ns").start())
         self.model.reset_assert(now_ns())
         cocotb.start_soon(self._reset_mon())
         cocotb.start_soon(self._cs_mon())
@@ -133,7 +135,7 @@ class Bench:
 
     async def _release(self, cfg):
         d = self.dut
-        await Timer(3 * PERIOD_NS, unit="ns")
+        await Timer(3 * self.period_ns, unit="ns")
         await RisingEdge(d.clk)
         d.rst_n.value = 1
         self.t_rst_release = now_ns()
@@ -253,9 +255,9 @@ class Bench:
         if pu is not None:
             await self.cfg_write(CFG_PU, pu)
         await self.cfg_write(CFG_LAT, lat)
-        self.set_device_latency(max(lat, 4) if device_lat is None else device_lat)
+        self.set_device_latency(min(16, max(lat, 3)) if device_lat is None else device_lat)
         if tcsm is None:
-            tcsm = int(self.model.p.t_csm_ns // PERIOD_NS) - TCSM_MARGIN_CLK
+            tcsm = int(self.model.p.t_csm_ns // self.period_ns) - TCSM_MARGIN_CLK
         await self.cfg_write(CFG_TCSM, tcsm)
         if cs_hi is not None:
             await self.cfg_write(CFG_CS_HI, cs_hi)

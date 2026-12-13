@@ -42,7 +42,7 @@ READ_DATA = [0x11, 0x22, 0x33, 0x44, 0x55, 0x66]
 WRITE_DATA = [0xAA, 0xBB, 0xCC, 0xDD]
 WRITE_MASK = [1, 0, 1, 0]
 CA_EDGES = 6
-LATENCY_EDGES = 6
+LATENCY_EDGES = 10  # base 6 from CA1, one clock already spent on the last CA word
 READ_DQ_DELAY_NS = 6
 READ_RWDS_DELAY_NS = 11
 

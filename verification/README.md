@@ -81,7 +81,7 @@ is #2's call. Results are model-relative until #2 lands.
 | Row | Module | Claim |
 |---|---|---|
 | 3 | `test_row03_command_address` | CA is 6 bytes over 3 CK cycles; every host address bit and the register-space bit reach the device |
-| 4 | `test_row04_latency` | variable latency 4..15, clamp below 4, doubling decision at the pins, fixed latency. Read data under doubled and fixed latency is checked (was `expect_fail`, fixed in #48) |
+| 4 | `test_row04_latency` | CA1-referenced first read/write bytes and masks at base counts 3–16 (50 MHz) and 3–9 (25 MHz), both variable RWDS indications and fixed mode. Checks host completion and the full CS# pulse on each burst reissue |
 | 5 | `test_row05_bursts` | linear bursts of 1..16 beats, one transaction when it fits |
 | 6 | `test_row06_write_mask` | all 16 byte-lane patterns, inside a burst, register writes unmasked |
 | 7 | `test_row07_register_space` | ID0/CR0 read, CR0 write/readback, read-only ID0. ID1/CR1 are unreachable from the host (#48) |
@@ -94,13 +94,13 @@ is #2's call. Results are model-relative until #2 lands.
 | - | `test_random_traffic` | 120 random ops against a reference memory (seed printed, `RANDOM_SEED` / `RANDOM_OPS`). Device RWDS extra latency is randomized on reads as well as writes; the run asserts it really carried extra-latency read data (19 such reads at the default seed) |
 
 Row 9 relation, as verified: `cfg_tcsm = floor(tCSM / T) - 3` clocks keeps CS#
-low within tCSM at 50 MHz for tCSM 30..64 clocks and latency 4..10; the model
-first flags a violation at `+2` clocks over `tCSM / T`, so 3 is conservative
-by 4 clocks.
+low within tCSM at 50 MHz for tCSM 30..64 clocks and latency 4..10. The
+row 4 pin tests also enforce the 1.00 µs limit at 25 and 50 MHz with the
+programmed budgets of 22 and 47 clocks, including doubled latency.
 
 ## Gate-level run (`GL=1`)
 
-`make -C verification/ctrl GL=1` runs the same 43 tests, unchanged (same 5 ns
+`make -C verification/ctrl GL=1` runs the same controller tests (same 5 ns
 sampling emulation), on the committed synthesized netlist
 `sim/hyperram/records/hyperram_ctrl.netlist.v` with the PDK's own
 `sky130_fd_sc_hd` functional models (`primitives.v`, `sky130_fd_sc_hd.v`, from
@@ -124,8 +124,8 @@ real cell functions. Zero delay: no timing claim (SDF re-run is item 7).
 - **Record**: `flow/functional-verification-ctrl-gl.json` is the klt request
   (absolute PDK model paths, since klt expands no variables; edit them if the
   PDK lives elsewhere). Its report is
-  `sim/hyperram/records/functional-verification-ctrl-gl.report.json`, with the
-  `inputs` block (netlist sha256 `0f03005a…`, PDK model hashes) added by hand.
+  `sim/hyperram/records/functional-verification-ctrl-gl.report.json`, with the exact
+  netlist and PDK model hashes recorded in the `inputs` block.
   Neither file is in `attest/item9.json`.
 
 ## What these benches do and do not claim
@@ -154,13 +154,11 @@ real cell functions. Zero delay: no timing claim (SDF re-run is item 7).
   edge on the zero-delay RTL, where the coincidence is real). A pin the
   device does not drive is parked at 0 one timestep after the edge, the
   earliest a read-only sample allows.
-- **Latency convention (changed in this PR).** The model now counts initial
-  latency from the first CA clock, CA included (minimum 3; doubling doubles the
-  whole count), which is how the controller counts. The earlier model counted
-  from the end of CA and could not be reconciled with doubling. The row is
-  sourced (PR #94: the count is device dependent, no single number exists),
-  so this precise reading remains an assumption to confirm against the
-  interface definition when #2 lands.
+- **Initial latency.** Count from CA[23:16] on the second falling CK edge.
+  With the first rise numbered 1 and an effective latency of L clocks, the
+  first data byte uses rising edge `5 + 2L`. Variable latency uses one base
+  count when CA RWDS is low and two when it is high. Fixed mode always uses
+  two counts. Register writes transfer their first byte on edge 7.
 - **RWDS after CA.** The model drops RWDS low after CA when it signalled extra
   latency (public interface definition). The controller discards that edge by
   flushing the capture ring through `ST_LAT` (#48).
