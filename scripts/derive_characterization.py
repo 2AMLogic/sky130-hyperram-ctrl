@@ -15,6 +15,7 @@ import ast
 import csv
 import hashlib
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -25,6 +26,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "flow"))
 import delay_chain  # noqa: E402
+from hyperram import area_measurements, sta_clock_echo_matches  # noqa: E402
 
 DEFAULT_OUT = "sim/hyperram/records/characterization.json"
 
@@ -33,6 +35,8 @@ CLOCK_IF_PATH = "spec/clock-interface.md"
 PAD_IF_PATH = "spec/pad-interface.md"
 MANIFEST_PATH = "manifests/sky130-hyperram-ctrl.json"
 SIGNOFF_PATH = "manifests/sky130-hyperram-ctrl.signoff.json"
+ITEM1_EVIDENCE = "evidence/item1.json"
+ITEM1_INVENTORY = "attest/item1.json"
 
 STA_PR_REQ = "flow/sta-hyperram-postroute.json"
 STA_PR_REC = "sim/hyperram/records/sta-postroute.json"
@@ -199,6 +203,51 @@ def discover_bench_tests(root: Path) -> tuple:
     return row_to_tests, cross_row_tests
 
 
+def item1_attests_netlist(root: Path, manifest: dict, netlist_path: str, digest: str) -> bool:
+    citation = (manifest.get("evidence") or {}).get("1") or {}
+    if citation.get("file") != ITEM1_EVIDENCE or not (root / ITEM1_EVIDENCE).is_file():
+        return False
+    evidence = load_json(root, ITEM1_EVIDENCE)
+    if evidence.get("t1_item") != 1 or evidence.get("status") != "pass":
+        return False
+
+    binding = (evidence.get("provenance") or {}).get("input") or {}
+    members = {}
+    for member in binding.get("paths") or []:
+        path = member.get("path") or {}
+        rel = path.get("path")
+        if path.get("scope") != "repo" or not isinstance(rel, str) or rel in members:
+            return False
+        file = (root / rel).resolve()
+        if not file.is_relative_to(root.resolve()) or not file.is_file():
+            return False
+        members[rel] = sha256_file(file)
+        if members[rel] != member.get("content_hash"):
+            return False
+    if ITEM1_INVENTORY not in members or members.get(netlist_path) != digest:
+        return False
+
+    # klt's input-set digest is the hash of the bytewise path-sorted sha256sum lines.
+    payload = "".join(
+        f"{members[rel].removeprefix('sha256:')}  {rel}\n"
+        for rel in sorted(members, key=lambda rel: rel.encode("utf-8"))
+    )
+    combined = "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    if combined != binding.get("content_hash") or combined != citation.get("content_hash"):
+        return False
+
+    checks = (evidence.get("attestation") or {}).get("checks") or []
+    return any(
+        c.get("check") == "present" and c.get("role") == "derived"
+        and c.get("path") == netlist_path and c.get("content_hash") == digest and c.get("passed") is True
+        for c in checks
+    ) and any(
+        c.get("check") == "command" and c.get("role") == "freshness"
+        and c.get("target") == netlist_path and c.get("exit_status") == 0 and c.get("passed") is True
+        for c in checks
+    )
+
+
 def extract_sta_reading(
     root: Path,
     *,
@@ -207,6 +256,7 @@ def extract_sta_reading(
     relationship: str,
     scope: str,
     expect_def: bool,
+    manifest: dict,
 ) -> dict:
     req = load_json(root, req_rel)
     rec = load_json(root, rec_rel)
@@ -235,71 +285,86 @@ def extract_sta_reading(
             f"(requested by {req_rel})"
         )
 
+    if list(by_name) != requested_corners or len(raw_corners) != len(requested_corners):
+        raise CharacterizationError(f"{rec_rel} corner list does not match {req_rel}")
+    clock_targets = rec.get("clock_targets") or {}
+    clock_groups = clock_targets.get("clock_groups") or []
+    if (not sta_clock_echo_matches(rec, req)
+            or bool(clock_groups) != (relationship == "asynchronous_clock_groups")):
+        raise CharacterizationError(f"{rec_rel} clock settings do not match {req_rel} ({relationship})")
+    ports = [clock.get("port") for clock in clock_targets.get("clocks") or []]
+    expected_ports = ["clk", "hb_rwds_i"] if expect_def else ["clk"]
+    expected_mode = "propagated" if expect_def else "ideal"
+    if ports != expected_ports or rec.get("clock_mode") != expected_mode:
+        raise CharacterizationError(f"{rec_rel} clock settings do not support {relationship}")
+    geometry_source = "routed" if expect_def else "netlist_estimate"
+    if rec.get("geometry_source") != geometry_source or rec.get("hdl_toplevel") != req.get("hdl_toplevel"):
+        raise CharacterizationError(f"{rec_rel} geometry_source/hdl_toplevel do not match {req_rel}")
+
+    inputs = (("def", ROUTED_DEF), ("spef", ROUTED_SPEF)) if expect_def else (("verilog", SYNTH_NETLIST),)
+    for key, rel in inputs:
+        raw = req.get(key)
+        if not isinstance(raw, str) or ((root / req_rel).parent / raw).resolve() != (root / rel).resolve():
+            raise CharacterizationError(f"{req_rel} {key} does not resolve to {rel}")
+        if rec.get(f"{key}_path") != {"path": rel, "scope": "repo"}:
+            raise CharacterizationError(f"{rec_rel} {key}_path does not identify repo artifact {rel}")
+
     prov_input = (rec.get("provenance") or {}).get("input") or {}
     prov_hash = prov_input.get("content_hash")
     if not (isinstance(prov_hash, str) and prov_hash.startswith("sha256:")):
         raise CharacterizationError(f"{rec_rel} carries no provenance.input.content_hash")
 
-    def_env = rec.get("def_path")
-    spef_env = rec.get("spef_path")
-    verilog_env = rec.get("verilog_path")
-
     if expect_def:
-        def_rel = def_env.get("path") if isinstance(def_env, dict) else None
-        if not isinstance(def_rel, str):
-            raise CharacterizationError(f"{rec_rel} carries no def_path.path")
+        def_rel = ROUTED_DEF
         actual_def_hash = sha256_file(root / def_rel)
         if actual_def_hash != prov_hash:
             raise CharacterizationError(
                 f"{def_rel} digest {actual_def_hash} disagrees with {rec_rel} "
                 f"provenance.input.content_hash {prov_hash}"
             )
-        spef_rel = spef_env.get("path") if isinstance(spef_env, dict) else None
-        spef_on_disk_hash = sha256_file(root / spef_rel) if isinstance(spef_rel, str) else None
-        verilog_rel = verilog_env.get("path") if isinstance(verilog_env, dict) else None
+        verilog_env = rec.get("verilog_path")
         identity = {
             "def_path": def_rel,
             "def_sha256": prov_hash,
             "def_digest_verified_against_disk": True,
-            "spef_path": spef_rel,
+            "spef_path": ROUTED_SPEF,
             "spef_sha256_in_report": None,
-            "spef_sha256_on_disk": spef_on_disk_hash,
-            "verilog_path": verilog_rel,
-            "source_to_netlist_binding": (
-                "resolved" if isinstance(verilog_rel, str) else "unresolved"
-            ),
+            "spef_sha256_on_disk": sha256_file(root / ROUTED_SPEF),
+            "verilog_path": verilog_env.get("path") if isinstance(verilog_env, dict) else None,
+            "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": (
-                "STA response omits verilog_path (null) and identifies only input DEF by digest; "
-                "place-and-route.response.json records no output DEF or routed-Verilog digest, so "
-                "DEF-to-Verilog/RTL binding is not established from STA provenance alone."
-                if verilog_rel is None
-                else None
+                "The input digest identifies the DEF. Binding it to routed Verilog and RTL "
+                "requires additional provenance."
             ),
         }
     else:
-        verilog_rel = verilog_env.get("path") if isinstance(verilog_env, dict) else None
-        if not isinstance(verilog_rel, str):
-            raise CharacterizationError(f"{rec_rel} carries no verilog_path.path")
+        verilog_rel = SYNTH_NETLIST
         actual_net_hash = sha256_file(root / verilog_rel)
         if actual_net_hash != prov_hash:
             raise CharacterizationError(
                 f"{verilog_rel} digest {actual_net_hash} disagrees with {rec_rel} "
                 f"provenance.input.content_hash {prov_hash}"
             )
+        attested = item1_attests_netlist(root, manifest, verilog_rel, prov_hash)
         identity = {
             "verilog_path": verilog_rel,
             "verilog_sha256": prov_hash,
             "verilog_digest_verified_against_disk": True,
             "def_path": None,
             "spef_path": None,
-            "source_to_netlist_binding": "attested_via_item1",
+            "source_to_netlist_binding": "attested_via_item1" if attested else "unresolved",
+            "source_to_netlist_binding_evidence": {
+                "manifest_path": MANIFEST_PATH,
+                "manifest_entry": "evidence.1",
+                "attestation_path": ITEM1_EVIDENCE,
+                "attestation_entry": "provenance.input",
+            } if attested else None,
         }
 
-    clock_targets = rec.get("clock_targets") or {}
     clock_assumption = {
         "clock_mode": rec.get("clock_mode"),
         "clocks": clock_targets.get("clocks", []),
-        "clock_groups": clock_targets.get("clock_groups", []),
+        "clock_groups": clock_groups,
         "relationship": relationship,
         "clock_uncertainty_applied": bool((rec.get("clock_uncertainty") or {}).get("applied")),
     }
@@ -411,6 +476,20 @@ def extract_sta_reading(
     }
 
 
+def functional_sampling(report: dict, report_rel: str) -> dict:
+    env = (report.get("environment") or {}).get("env") or {}
+    raw = env.get("HRBENCH_SAMPLE_NS")
+    try:
+        offset = float(raw) if isinstance(raw, str) else None
+    except ValueError:
+        offset = None
+    if offset is None or not math.isfinite(offset) or offset < 0:
+        return {"value": None, "unit": "ns", "status": "unresolved", "source_path": report_rel,
+                "source_entry": "environment.env"}
+    return {"value": offset, "unit": "ns", "status": "recorded", "source_path": report_rel,
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"}
+
+
 def extract_sdf_functional(root: Path) -> dict:
     book = load_json(root, SDF_CHECKSUMS)
     sta = load_json(root, STA_SDF_REC)
@@ -480,6 +559,7 @@ def extract_sdf_functional(root: Path) -> dict:
     sdf_meta = env.get("sdf")
     if not (isinstance(sdf_meta, dict) and sdf_meta.get("annotated") is True):
         raise CharacterizationError(f"{report_rel} environment.sdf.annotated is not literal true")
+    sampling = functional_sampling(report, report_rel)
 
     tests = report.get("tests") or []
     by_name = {}
@@ -527,8 +607,7 @@ def extract_sdf_functional(root: Path) -> dict:
             "checker": "python3 scripts/check_sdf_evidence.py",
             "note": (
                 "Offline digest and annotation freshness passed; this binds the report to its "
-                "routed netlist, SDF and DEF but does not override the failing functional verdict "
-                "or partial annotation."
+                "routed netlist, SDF and DEF. See the recorded functional verdict and annotation status."
             ),
         },
         "verdict": report.get("status"),
@@ -543,10 +622,8 @@ def extract_sdf_functional(root: Path) -> dict:
             "sdf_corner_selector": sdf_meta.get("corner"),
             "clock_period_ns": 20.0,
             "clock_frequency_mhz": 50.0,
-            "clock_assumption": (
-                "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) "
-                "and post-route SDF back-annotated cell/interconnect delays"
-            ),
+            "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+            "ck_sampling_offset": sampling,
             "device_model_params": "PLACEHOLDER (verification/hyperram_model/model.py; unratified #2)",
         },
         "annotation": {
@@ -615,10 +692,8 @@ def extract_gl_functional(root: Path) -> dict:
             "defines": inputs.get("defines"),
             "clock_period_ns": 20.0,
             "clock_frequency_mhz": 50.0,
-            "clock_assumption": (
-                "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models "
-                "and 5 ns emulated sampling offset (not post-route timing evidence)"
-            ),
+            "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+            "ck_sampling_offset": functional_sampling(report, GL_REPORT),
             "device_model_params": "PLACEHOLDER (verification/hyperram_model/model.py; unratified #2)",
         },
         "netlist_or_layout_identity": {
@@ -635,6 +710,25 @@ def extract_area(root: Path) -> dict:
     area = load_json(root, AREA_REC)
     pnr = load_json(root, PNR_REC)
     synth = load_json(root, SYNTH_STAT_REC)
+
+    try:
+        expected = area_measurements(pnr, synth)
+    except (KeyError, TypeError) as exc:
+        raise CharacterizationError(f"{PNR_REC} or {SYNTH_STAT_REC} has incomplete area measurements: {exc}") from exc
+    for field, want in expected.items():
+        actual = area.get(field)
+        expected_types = (bool,) if isinstance(want, bool) else (int, float)
+        if type(actual) not in expected_types or actual != want:
+            raise CharacterizationError(
+                f"{AREA_REC} {field}={actual!r} disagrees with {PNR_REC}/{SYNTH_STAT_REC} "
+                f"and the row 17 calculation (expected {want!r})"
+            )
+
+    if pnr.get("status") != "ok" or pnr.get("stage_reached") != "route":
+        raise CharacterizationError(f"{PNR_REC} does not report a completed route")
+    for key, rel in (("def_path", ROUTED_DEF), ("gds_path", ROUTED_GDS), ("verilog_path", ROUTED_NETLIST)):
+        if pnr.get(key) != {"path": rel, "scope": "repo"}:
+            raise CharacterizationError(f"{PNR_REC} {key} does not identify repo artifact {rel}")
 
     pnr_input_hash = ((pnr.get("provenance") or {}).get("input") or {}).get("content_hash")
     actual_synth_net = sha256_file(root / SYNTH_NETLIST)
@@ -673,6 +767,8 @@ def extract_area(root: Path) -> dict:
             "routed_gds_sha256": gds_sha,
             "routed_verilog_path": ROUTED_NETLIST,
             "routed_verilog_sha256": routed_v_sha,
+            "routed_output_binding": "unresolved",
+            "routed_output_binding_note": "The place-and-route response names output paths and pins its input digest.",
         },
         "figures": [
             {
@@ -929,8 +1025,8 @@ def extract_pad_wrapper(root: Path) -> dict:
             "fast_in_window_corner_count": len(fast_in_win_pad),
             "coverage_gap": (
                 "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's "
-                "2.97-3.63 V window; Liberty provides only typ (3.30 V) and slow (3.00 V), so "
-                "min/max pad delay spread requires ngspice characterization."
+                "2.97-3.63 V window in the recorded inventory."
+                if not fast_in_win_pad else None
             ),
         },
         "opensta_runs": opensta_runs,
@@ -965,6 +1061,8 @@ def extract_layout_signoff(root: Path) -> dict:
         raise CharacterizationError(f"{ROUTED_GDS} digest {gds_sha} disagrees with {ERC_REC} provenance {erc_in}")
     if ext_in != gds_sha:
         raise CharacterizationError(f"{ROUTED_GDS} digest {gds_sha} disagrees with {LVS_EXTRACT_REC} provenance {ext_in}")
+    if lvs_ext.get("netlist_sha256") != spice_sha.removeprefix("sha256:"):
+        raise CharacterizationError(f"{LVS_SPICE} digest {spice_sha} disagrees with {LVS_EXTRACT_REC} netlist_sha256")
     if lvs_in != spice_sha:
         raise CharacterizationError(f"{LVS_SPICE} digest {spice_sha} disagrees with {LVS_REC} provenance {lvs_in}")
 
@@ -992,6 +1090,7 @@ def extract_layout_signoff(root: Path) -> dict:
             "extracted_spice_sha256": lvs_in,
             "reference_verilog_path": (lvs.get("reference") or {}).get("path"),
             "gds_binding_source": LVS_EXTRACT_REC,
+            "gds_binding_fields": ["provenance.input.content_hash", "netlist_sha256"],
             "gds_sha256": ext_in,
         },
         "erc": {
@@ -1001,7 +1100,6 @@ def extract_layout_signoff(root: Path) -> dict:
             "antenna_status": erc.get("status"),
             "gds_path": ROUTED_GDS,
             "gds_sha256": erc_in,
-            "note": "Supply connectivity ERC clean; antenna check omitted (--findings-only), status is not_checked.",
         },
     }
 
@@ -1126,6 +1224,7 @@ def build_spec_row_entries(
     gl_by_name = gl_fv["_by_name"]
     annotation_partial = sdf_fv["annotation"]["partial"]
     annotation_note = "partial SDF annotation; " if annotation_partial else ""
+    pad_liberty_gap = pad["liberty_corner_coverage"]["coverage_gap"]
     pad_tt_10pf = next(
         r for r in pad["opensta_runs"] if r["core_corner"] == "tt_025C_1v80" and r["load"]["value"] == 10.0
     )
@@ -1162,6 +1261,7 @@ def build_spec_row_entries(
                     "bench_module": mod_info["module"],
                     "condition_or_corner": sdf_fv["condition"]["corner"],
                     "clock_assumption": sdf_fv["condition"]["clock_assumption"],
+                    "ck_sampling_offset": sdf_fv["condition"]["ck_sampling_offset"],
                     "netlist_or_layout_identity": sdf_fv["netlist_or_layout_identity"],
                     "annotation": {
                         "annotated": sdf_fv["annotation"]["annotated"],
@@ -1187,6 +1287,7 @@ def build_spec_row_entries(
                     "bench_module": mod_info["module"],
                     "condition_or_corner": gl_fv["condition"]["corner"],
                     "clock_assumption": gl_fv["condition"]["clock_assumption"],
+                    "ck_sampling_offset": gl_fv["condition"]["ck_sampling_offset"],
                     "netlist_or_layout_identity": gl_fv["netlist_or_layout_identity"],
                     "values": {
                         "passed_count": len(gl_passed),
@@ -1246,11 +1347,13 @@ def build_spec_row_entries(
                     "cross-domain setup violation #184 and hold violation #185 under related-clocks STA",
                     "routed electrical violations (max_transition, max_capacitance, antenna) #173",
                     "unsettled clk/hb_rwds_i clock-group relationship (#2 C4)",
-                    "post-route STA source-to-netlist binding unresolved (verilog_path is null)",
-                    "SPICE pad timing across PVT and fast in-window pad Liberty absent (2AMLogic/sky130-io-ring#7)",
+                    "post-route STA source-to-netlist binding unresolved",
+                    "SPICE pad timing across PVT (2AMLogic/sky130-io-ring#7)",
                     f"clock source band unratified ({interfaces['clock_interface']['source_path']}, 2AMLogic/sky130-pll#332)",
                 ]
             )
+            if pad_liberty_gap:
+                unresolved.append(f"{pad_liberty_gap} See {PAD_INVENTORY}.")
 
         elif rid == "1a":
             ctrl_ev.append(
@@ -1296,13 +1399,12 @@ def build_spec_row_entries(
 
         elif rid == "2":
             pad_ev.append(pad_coverage_evidence(pad))
-            verdict_basis = "Decision 0002 selects 3.3 V-class I/O, but conflict C2 (3.63 V vs device 3.60 V max) is open and no fast-corner top_gpiov2 Liberty exists in 2.97-3.63 V."
-            unresolved.extend(
-                [
-                    "conflict C2: 3.3 V +/-10% (3.63 V) exceeds device 3.60 V VCCQ max (spec/pad-interface.md, #2)",
-                    "no fast-corner pad Liberty in 2.97-3.63 V window (sim/pad-sta/records/RECORD.md)",
-                ]
+            verdict_basis = "Decision 0002 selects 3.3 V-class I/O. Conflict C2 remains open."
+            unresolved.append(
+                "conflict C2: 3.3 V +/-10% (3.63 V) exceeds device 3.60 V VCCQ max (spec/pad-interface.md, #2)"
             )
+            if pad_liberty_gap:
+                unresolved.append(f"{pad_liberty_gap} See {PAD_INVENTORY}.")
 
         elif rid == "11":
             monotonicity = delay["monotonicity"]
@@ -1551,6 +1653,7 @@ def build_spec_row_entries(
                             "gds_path": ROUTED_GDS,
                             "gds_sha256": lvs["gds_sha256"],
                             "gds_binding_source": lvs["gds_binding_source"],
+                            "gds_binding_fields": lvs["gds_binding_fields"],
                             "reference_verilog_path": lvs["reference_verilog_path"],
                             "extracted_spice_path": lvs["extracted_spice_path"],
                             "extracted_spice_sha256": lvs["extracted_spice_sha256"],
@@ -1561,7 +1664,8 @@ def build_spec_row_entries(
                         "layout_erc",
                         erc["source_path"],
                         {"gds_path": erc["gds_path"], "gds_sha256": erc["gds_sha256"]},
-                        {"erc_status": erc["erc_status"], "status": erc["antenna_status"]},
+                        {"erc_status": erc["erc_status"], "erc_finding_count": erc["erc_finding_count"],
+                         "status": erc["antenna_status"]},
                     ),
                 ]
             )
@@ -1615,6 +1719,7 @@ def derive_characterization(root: Path) -> dict:
         relationship="related_synchronous",
         scope="controller_core_only_routed",
         expect_def=True,
+        manifest=manifest,
     )
     sta_async = extract_sta_reading(
         root,
@@ -1623,6 +1728,7 @@ def derive_characterization(root: Path) -> dict:
         relationship="asynchronous_clock_groups",
         scope="controller_core_only_routed",
         expect_def=True,
+        manifest=manifest,
     )
     sta_pre = extract_sta_reading(
         root,
@@ -1631,6 +1737,7 @@ def derive_characterization(root: Path) -> dict:
         relationship="single_clock_ideal",
         scope="controller_core_only_synthesized",
         expect_def=False,
+        manifest=manifest,
     )
     area = extract_area(root)
     sdf_fv = extract_sdf_functional(root)
@@ -1746,7 +1853,7 @@ def derive_characterization(root: Path) -> dict:
             {
                 "id": "passing_post_route_sdf",
                 "owner": "T1 item 7",
-                "requirement": "Resolve the recorded failures in sim/hyperram/records/functional-verification-ctrl-sdf.report.json (reproducer: make post-route-verify), verify complete SDF annotation, and run against ratified ModelParams.",
+                "requirement": "Demonstrate a passing functional run with complete SDF annotation and ratified ModelParams (reproducer: make post-route-verify).",
             },
             {
                 "id": "post_route_timing_and_electrical_closure",
@@ -1756,12 +1863,12 @@ def derive_characterization(root: Path) -> dict:
             {
                 "id": "sta_netlist_and_spef_provenance",
                 "owner": "flow / klt",
-                "requirement": "Establish unbroken provenance from RTL through synthesized netlist to routed DEF, SPEF and Verilog (sta-postroute*.json currently has verilog_path: null and no SPEF digest; place-and-route.response.json records no output DEF/routed.v digest).",
+                "requirement": "Establish unbroken provenance from RTL through synthesized netlist to routed DEF, SPEF and Verilog, including digests for the routed artifacts.",
             },
             {
                 "id": "pad_and_seam_characterization",
                 "owner": "2AMLogic/sky130-io-ring#7, 2AMLogic/sky130-pll#332",
-                "requirement": "Obtain ngspice fast/min and slow/max pad delays (absent from sky130_fd_io Liberty in 2.97-3.63 V), pad-to-pad matching e_pad, OE timing, achievable slew rate, power-up sequencing, post-layout klt pex of hr_tap_delay, and DQ-vs-RWDS STA constraint support (klayout-tools#7399).",
+                "requirement": "Obtain ngspice fast/min and slow/max pad delays across the I/O supply window, pad-to-pad matching e_pad, OE timing, achievable slew rate, power-up sequencing, post-layout klt pex of hr_tap_delay, and DQ-vs-RWDS STA constraint support (klayout-tools#7399).",
             },
             {
                 "id": "workload_power_and_budget",
@@ -1788,6 +1895,7 @@ def _stage_fixture(src_root: Path, dst_root: Path) -> None:
         PAD_IF_PATH,
         MANIFEST_PATH,
         SIGNOFF_PATH,
+        ITEM1_EVIDENCE,
         STA_PR_REQ,
         STA_PR_REC,
         STA_PR_AREQ,
@@ -1825,7 +1933,17 @@ def _stage_fixture(src_root: Path, dst_root: Path) -> None:
         DEFAULT_OUT,
     ] + [entry[0] for entry in PAD_OPENSTA_RUNS]
 
-    for rel in copy_paths:
+    if (src_root / ITEM1_EVIDENCE).is_file():
+        evidence = load_json(src_root, ITEM1_EVIDENCE)
+        binding = (evidence.get("provenance") or {}).get("input") or {}
+        for member in binding.get("paths") or []:
+            path = member.get("path") or {}
+            rel = path.get("path")
+            if path.get("scope") == "repo" and isinstance(rel, str) and not Path(rel).is_absolute():
+                if (src_root / rel).resolve().is_relative_to(src_root.resolve()):
+                    copy_paths.append(rel)
+
+    for rel in dict.fromkeys(copy_paths):
         src = src_root / rel
         dst = dst_root / rel
         if not src.exists():
@@ -1882,6 +2000,9 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
             ]
             == "unresolved"
         )
+        prelayout_identity = baseline_doc["controller_only"]["sta_prelayout"]["netlist_or_layout_identity"]
+        assert prelayout_identity["source_to_netlist_binding"] == "attested_via_item1"
+        assert prelayout_identity["source_to_netlist_binding_evidence"]["attestation_path"] == ITEM1_EVIDENCE
         assert baseline_doc["pad_wrapper_distinct"]["distinct_from_controller_only"] is True
         assert baseline_doc["pad_wrapper_distinct"]["liberty_corner_coverage"]["fast_in_window_corner_count"] == 0
         passed += 1
@@ -1924,6 +2045,10 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         assert sdf_blk["counts"]["passed_count"] == 4
         assert sdf_blk["annotation"]["partial"] is True
         assert sdf_blk["offline_freshness_check"]["status"] == "pass"
+        assert sdf_blk["condition"]["ck_sampling_offset"] == {
+            "value": 0.0, "unit": "ns", "status": "recorded", "source_path": SDF_REPORT,
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS",
+        }
         gl_blk = baseline_doc["controller_only"]["functional_verification"]["pre_layout_gl_zero_delay"]
         assert gl_blk["verdict"] == "pass" and gl_blk["counts"]["passed_count"] == 43
         passed += 1
@@ -2028,14 +2153,96 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         drc = load_json(changed_records_root, DRC_REC)
         drc.update(status="violations", violation_count=1)
         (changed_records_root / DRC_REC).write_text(json.dumps(drc), encoding="utf-8")
-        rows = {row["row_id"]: row for row in derive_characterization(changed_records_root)["spec_rows"]}
+        erc = load_json(changed_records_root, ERC_REC)
+        erc.update(erc_status="violations", erc_finding_count=1)
+        (changed_records_root / ERC_REC).write_text(json.dumps(erc), encoding="utf-8")
+        inventory_path = changed_records_root / PAD_INVENTORY
+        inventory = inventory_path.read_text(encoding="utf-8")
+        fast_pad = next(line for line in inventory.splitlines() if "\ttop_gpiov2\tff_" in line and "\t5v50\t" in line)
+        inventory_path.write_text(inventory + fast_pad.replace("5v50", "3v30") + "\n", encoding="utf-8")
+        doc = derive_characterization(changed_records_root)
+        rows = {row["row_id"]: row for row in doc["spec_rows"]}
         for evidence in rows["18"]["controller_only_evidence"][:2]:
             assert evidence["values"]["tt_025C_1v80"]["value"] == 4.0
         for evidence in rows["19"]["controller_only_evidence"]:
             assert evidence["values"]["unconstrained_endpoint_counts_by_corner"]["tt_025C_1v80"] == 100
         assert rows["20"]["controller_only_evidence"][0]["values"]["violation_count"] == 1
+        assert rows["20"]["controller_only_evidence"][2]["values"]["erc_finding_count"] == 1
+        erc_evidence = doc["controller_only"]["layout_signoff"]["erc"]
+        assert erc_evidence["erc_status"] == "violations" and "clean" not in json.dumps(erc_evidence)
+        coverage = doc["pad_wrapper_distinct"]["liberty_corner_coverage"]
+        assert coverage["fast_in_window_corner_count"] == 1 and coverage["coverage_gap"] is None
+        for row_id in ("1", "2"):
+            assert not any("fast-corner" in gap for gap in rows[row_id]["unresolved_items"])
         for row_id in ("18", "19", "20"):
             assert rows[row_id]["verdict_basis"] == baseline_rows[row_id]["verdict_basis"]
+        passed += 1
+
+        mixed_root = tmp_path / "mixed-evidence"
+        _stage_fixture(repo_root, mixed_root)
+        mixed_area = load_json(baseline_root, AREA_REC)
+        mixed_area.update(core_area_um2=80417.1, core_area_mm2=0.08042, die_area_um2=86668.4,
+                          utilization_pct=32.7156, synth_stdcell_area_um2=24264.5216)
+        area_raw = load_json(baseline_root, AREA_REC)
+        lvs_extract = load_json(baseline_root, LVS_EXTRACT_REC)
+        lvs_extract["netlist_sha256"] = "0" * 64
+        for rel, variant, diagnostic in (
+            (AREA_REC, mixed_area, "core_area_um2"),
+            (AREA_REC, {**area_raw, "core_area_mm2": 0.0}, "core_area_mm2"),
+            (AREA_REC, {**area_raw, "within_row17_budget": False}, "within_row17_budget"),
+            (STA_PR_REC, load_json(baseline_root, STA_PR_AREC), "clock settings"),
+            (LVS_EXTRACT_REC, lvs_extract, "netlist_sha256"),
+        ):
+            path = mixed_root / rel
+            path.write_text(json.dumps(variant), encoding="utf-8")
+            output = tmp_path / "mixed-evidence.json"
+            for mode in ("--write", "--check"):
+                run = subprocess.run(
+                    [sys.executable, "-I", str(script_path), "--root", str(mixed_root),
+                     "--output", str(output), mode],
+                    capture_output=True, text=True, check=False,
+                )
+                assert run.returncode == 1, run.stderr
+                assert rel in run.stderr and diagnostic in run.stderr, run.stderr
+                assert not output.exists()
+            shutil.copyfile(baseline_root / rel, path)
+            passed += 1
+
+        report = load_json(baseline_root, SDF_REPORT)
+        for setting, expected_offset in (({}, None), ({"HRBENCH_SAMPLE_NS": "5"}, 5.0)):
+            report["environment"]["env"] = setting
+            (mixed_root / SDF_REPORT).write_text(json.dumps(report), encoding="utf-8")
+            checksums = load_json(baseline_root, SDF_CHECKSUMS)
+            checksums["report"]["sha256"] = sha256_file(mixed_root / SDF_REPORT)
+            (mixed_root / SDF_CHECKSUMS).write_text(json.dumps(checksums), encoding="utf-8")
+            doc = derive_characterization(mixed_root)
+            sdf = doc["controller_only"]["functional_verification"]["post_route_sdf"]
+            sampling = sdf["condition"]["ck_sampling_offset"]
+            assert sampling["value"] == expected_offset
+            assert sampling["status"] == ("unresolved" if expected_offset is None else "recorded")
+            assert sdf["counts"]["failed_count"] == 39 and sdf["annotation"]["partial"] is True
+            passed += 1
+
+        routed_sta = load_json(baseline_root, STA_PR_REC)
+        routed_sta["verilog_path"] = {"path": "layout/records/missing.v", "scope": "repo"}
+        (mixed_root / STA_PR_REC).write_text(json.dumps(routed_sta), encoding="utf-8")
+        manifest = load_json(baseline_root, MANIFEST_PATH)
+        citation = manifest["evidence"].pop("1")
+        for item1 in (None, {**citation, "content_hash": "sha256:" + "0" * 64}):
+            if item1 is not None:
+                manifest["evidence"]["1"] = item1
+            (mixed_root / MANIFEST_PATH).write_text(json.dumps(manifest), encoding="utf-8")
+            controller = derive_characterization(mixed_root)["controller_only"]
+            for sta_key in ("sta_postroute_related", "sta_prelayout"):
+                assert controller[sta_key]["netlist_or_layout_identity"]["source_to_netlist_binding"] == "unresolved"
+            passed += 1
+
+        manifest["evidence"]["1"] = citation
+        (mixed_root / MANIFEST_PATH).write_text(json.dumps(manifest), encoding="utf-8")
+        inventory = mixed_root / ITEM1_INVENTORY
+        inventory.write_bytes(inventory.read_bytes() + b"\n")
+        prelayout = derive_characterization(mixed_root)["controller_only"]["sta_prelayout"]
+        assert prelayout["netlist_or_layout_identity"]["source_to_netlist_binding"] == "unresolved"
         passed += 1
 
         stale_out_root = tmp_path / "stale-output"

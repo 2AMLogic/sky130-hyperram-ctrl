@@ -108,7 +108,7 @@
         "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
         "verilog_path": null,
         "source_to_netlist_binding": "unresolved",
-        "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+        "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
       },
       "in_window_summary": {
         "window_v": [
@@ -913,7 +913,7 @@
         "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
         "verilog_path": null,
         "source_to_netlist_binding": "unresolved",
-        "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+        "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
       },
       "in_window_summary": {
         "window_v": [
@@ -1704,7 +1704,13 @@
         "verilog_digest_verified_against_disk": true,
         "def_path": null,
         "spef_path": null,
-        "source_to_netlist_binding": "attested_via_item1"
+        "source_to_netlist_binding": "attested_via_item1",
+        "source_to_netlist_binding_evidence": {
+          "manifest_path": "manifests/sky130-hyperram-ctrl.json",
+          "manifest_entry": "evidence.1",
+          "attestation_path": "evidence/item1.json",
+          "attestation_entry": "provenance.input"
+        }
       },
       "in_window_summary": {
         "window_v": [
@@ -2481,7 +2487,9 @@
         "routed_gds_path": "layout/records/hyperram_ctrl.gds",
         "routed_gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc",
         "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
-        "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452"
+        "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
+        "routed_output_binding": "unresolved",
+        "routed_output_binding_note": "The place-and-route response names output paths and pins its input digest."
       },
       "figures": [
         {
@@ -2575,7 +2583,7 @@
         "offline_freshness_check": {
           "status": "pass",
           "checker": "python3 scripts/check_sdf_evidence.py",
-          "note": "Offline digest and annotation freshness passed; this binds the report to its routed netlist, SDF and DEF but does not override the failing functional verdict or partial annotation."
+          "note": "Offline digest and annotation freshness passed; this binds the report to its routed netlist, SDF and DEF. See the recorded functional verdict and annotation status."
         },
         "verdict": "fail",
         "counts": {
@@ -2589,7 +2597,14 @@
           "sdf_corner_selector": "typ",
           "clock_period_ns": 20.0,
           "clock_frequency_mhz": 50.0,
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "device_model_params": "PLACEHOLDER (verification/hyperram_model/model.py; unratified #2)"
         },
         "annotation": {
@@ -3147,7 +3162,14 @@
           "defines": "FUNCTIONAL, UNIT_DELAY=#0 (zero delay)",
           "clock_period_ns": 20.0,
           "clock_frequency_mhz": 50.0,
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "device_model_params": "PLACEHOLDER (verification/hyperram_model/model.py; unratified #2)"
         },
         "netlist_or_layout_identity": {
@@ -3402,6 +3424,10 @@
         "extracted_spice_sha256": "sha256:a0a4b1c39854964effc5471be5a7d5421f74ebd8d2d80f4df77f67b780d6ac93",
         "reference_verilog_path": "layout/records/hyperram_ctrl.routed.v",
         "gds_binding_source": "layout/lvs/records/extract.response.json",
+        "gds_binding_fields": [
+          "provenance.input.content_hash",
+          "netlist_sha256"
+        ],
         "gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc"
       },
       "erc": {
@@ -3410,8 +3436,7 @@
         "erc_finding_count": 0,
         "antenna_status": "not_checked",
         "gds_path": "layout/records/hyperram_ctrl.gds",
-        "gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc",
-        "note": "Supply connectivity ERC clean; antenna check omitted (--findings-only), status is not_checked."
+        "gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc"
       }
     }
   },
@@ -3445,7 +3470,7 @@
         "tt_tt_025C_1v80_3v30"
       ],
       "fast_in_window_corner_count": 0,
-      "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window; Liberty provides only typ (3.30 V) and slow (3.00 V), so min/max pad delay spread requires ngspice characterization."
+      "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window in the recorded inventory."
     },
     "opensta_runs": [
       {
@@ -3752,7 +3777,7 @@
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
-            "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+            "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
           },
           "values": {
             "window_v": [
@@ -3867,7 +3892,7 @@
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
-            "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+            "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
           },
           "values": {
             "window_v": [
@@ -3968,7 +3993,13 @@
             "verilog_digest_verified_against_disk": true,
             "def_path": null,
             "spef_path": null,
-            "source_to_netlist_binding": "attested_via_item1"
+            "source_to_netlist_binding": "attested_via_item1",
+            "source_to_netlist_binding_evidence": {
+              "manifest_path": "manifests/sky130-hyperram-ctrl.json",
+              "manifest_entry": "evidence.1",
+              "attestation_path": "evidence/item1.json",
+              "attestation_entry": "provenance.input"
+            }
           },
           "values": {
             "window_v": [
@@ -4046,7 +4077,7 @@
               "tt_tt_025C_1v80_3v30"
             ],
             "fast_in_window_corner_count": 0,
-            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window; Liberty provides only typ (3.30 V) and slow (3.00 V), so min/max pad delay spread requires ngspice characterization."
+            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window in the recorded inventory."
           }
         }
       ],
@@ -4055,9 +4086,10 @@
         "cross-domain setup violation #184 and hold violation #185 under related-clocks STA",
         "routed electrical violations (max_transition, max_capacitance, antenna) #173",
         "unsettled clk/hb_rwds_i clock-group relationship (#2 C4)",
-        "post-route STA source-to-netlist binding unresolved (verilog_path is null)",
-        "SPICE pad timing across PVT and fast in-window pad Liberty absent (2AMLogic/sky130-io-ring#7)",
-        "clock source band unratified (spec/clock-interface.md, 2AMLogic/sky130-pll#332)"
+        "post-route STA source-to-netlist binding unresolved",
+        "SPICE pad timing across PVT (2AMLogic/sky130-io-ring#7)",
+        "clock source band unratified (spec/clock-interface.md, 2AMLogic/sky130-pll#332)",
+        "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window in the recorded inventory. See sim/pad-sta/records/inventory.tsv."
       ]
     },
     {
@@ -4129,7 +4161,7 @@
       "declared_corners": "I/O supply \u00b110 %",
       "spec_ratified": false,
       "verdict": "unresolved",
-      "verdict_basis": "Decision 0002 selects 3.3 V-class I/O, but conflict C2 (3.63 V vs device 3.60 V max) is open and no fast-corner top_gpiov2 Liberty exists in 2.97-3.63 V.",
+      "verdict_basis": "Decision 0002 selects 3.3 V-class I/O. Conflict C2 remains open.",
       "controller_only_evidence": [],
       "pad_wrapper_evidence": [
         {
@@ -4161,14 +4193,14 @@
               "tt_tt_025C_1v80_3v30"
             ],
             "fast_in_window_corner_count": 0,
-            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window; Liberty provides only typ (3.30 V) and slow (3.00 V), so min/max pad delay spread requires ngspice characterization."
+            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window in the recorded inventory."
           }
         }
       ],
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "conflict C2: 3.3 V +/-10% (3.63 V) exceeds device 3.60 V VCCQ max (spec/pad-interface.md, #2)",
-        "no fast-corner pad Liberty in 2.97-3.63 V window (sim/pad-sta/records/RECORD.md)"
+        "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window in the recorded inventory. See sim/pad-sta/records/inventory.tsv."
       ]
     },
     {
@@ -4192,7 +4224,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row03_command_address.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -4273,7 +4312,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row03_command_address.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -4356,7 +4402,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row04_latency.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -4453,7 +4506,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row04_latency.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -4572,7 +4632,7 @@
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
-            "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+            "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
           },
           "values": {
             "window_v": [
@@ -4661,7 +4721,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row05_bursts.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -4730,7 +4797,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row05_bursts.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -4805,7 +4879,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row06_write_mask.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -4874,7 +4955,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row06_write_mask.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -4949,7 +5037,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row07_register_space.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -5030,7 +5125,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row07_register_space.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -5113,7 +5215,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row08_power_up.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -5182,7 +5291,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row08_power_up.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -5258,7 +5374,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row09_max_cs_low.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -5351,7 +5474,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row09_max_cs_low.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -5443,7 +5573,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row10_rwds_extra_latency.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -5524,7 +5661,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row10_rwds_extra_latency.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -5710,7 +5854,7 @@
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
-            "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+            "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
           },
           "values": {
             "window_v": [
@@ -5943,7 +6087,7 @@
               "tt_tt_025C_1v80_3v30"
             ],
             "fast_in_window_corner_count": 0,
-            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window; Liberty provides only typ (3.30 V) and slow (3.00 V), so min/max pad delay spread requires ngspice characterization."
+            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window in the recorded inventory."
           }
         }
       ],
@@ -5975,7 +6119,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row13_no_calibration.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -6016,7 +6167,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row13_no_calibration.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -6190,7 +6348,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row15_host_interface.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -6279,7 +6444,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row15_host_interface.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -6370,7 +6542,14 @@
           "report_sha256": "sha256:6c36ada90abd14fbcf6452fc60001d9460a04e8c27a4ecb52a6a79235268e597",
           "bench_module": "verification/ctrl/test_row16_host_bursts.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with HRBENCH_SAMPLE_NS=0 (pin-edge sampling) and post-route SDF back-annotated cell/interconnect delays",
+          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "ck_sampling_offset": {
+            "value": 0.0,
+            "unit": "ns",
+            "status": "recorded",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+            "source_entry": "environment.env.HRBENCH_SAMPLE_NS"
+          },
           "netlist_or_layout_identity": {
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
@@ -6451,7 +6630,14 @@
           "report_sha256": "sha256:e9645372dd7fcfd87ffd95f7aec75cd241b170e534c8adc4fc9145ae24f692b8",
           "bench_module": "verification/ctrl/test_row16_host_bursts.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models and 5 ns emulated sampling offset (not post-route timing evidence)",
+          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "ck_sampling_offset": {
+            "value": null,
+            "unit": "ns",
+            "status": "unresolved",
+            "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+            "source_entry": "environment.env"
+          },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
             "verilog_sha256": "sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7",
@@ -6547,7 +6733,9 @@
             "routed_gds_path": "layout/records/hyperram_ctrl.gds",
             "routed_gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc",
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
-            "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452"
+            "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
+            "routed_output_binding": "unresolved",
+            "routed_output_binding_note": "The place-and-route response names output paths and pins its input digest."
           },
           "values": {
             "figures": [
@@ -6668,7 +6856,7 @@
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
-            "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+            "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
           },
           "values": {
             "tt_025C_1v80": {
@@ -6741,7 +6929,7 @@
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
-            "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+            "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
           },
           "values": {
             "tt_025C_1v80": {
@@ -6786,7 +6974,9 @@
             "routed_gds_path": "layout/records/hyperram_ctrl.gds",
             "routed_gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc",
             "routed_verilog_path": "layout/records/hyperram_ctrl.routed.v",
-            "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452"
+            "routed_verilog_sha256": "sha256:0f256c9137a76cddfed7ce23667a3ab53dcc4cdb00fa2c6f9984fd80fad09452",
+            "routed_output_binding": "unresolved",
+            "routed_output_binding_note": "The place-and-route response names output paths and pins its input digest."
           },
           "values": {
             "value": 1.8428,
@@ -6871,7 +7061,7 @@
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
-            "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+            "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
           },
           "values": {
             "window_v": [
@@ -6986,7 +7176,7 @@
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
-            "source_to_netlist_binding_note": "STA response omits verilog_path (null) and identifies only input DEF by digest; place-and-route.response.json records no output DEF or routed-Verilog digest, so DEF-to-Verilog/RTL binding is not established from STA provenance alone."
+            "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
           },
           "values": {
             "window_v": [
@@ -7075,7 +7265,7 @@
               "tt_tt_025C_1v80_3v30"
             ],
             "fast_in_window_corner_count": 0,
-            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window; Liberty provides only typ (3.30 V) and slow (3.00 V), so min/max pad delay spread requires ngspice characterization."
+            "coverage_gap": "No fast-corner sky130_fd_io__top_gpiov2 Liberty exists inside decision 0002's 2.97-3.63 V window in the recorded inventory."
           }
         }
       ],
@@ -7131,6 +7321,10 @@
             "gds_path": "layout/records/hyperram_ctrl.gds",
             "gds_sha256": "sha256:ed95e8b575ec52c9a0664a996074a70647338f4e1620f621ea62fe182a1750fc",
             "gds_binding_source": "layout/lvs/records/extract.response.json",
+            "gds_binding_fields": [
+              "provenance.input.content_hash",
+              "netlist_sha256"
+            ],
             "reference_verilog_path": "layout/records/hyperram_ctrl.routed.v",
             "extracted_spice_path": "layout/lvs/records/hyperram_ctrl.gate.spice",
             "extracted_spice_sha256": "sha256:a0a4b1c39854964effc5471be5a7d5421f74ebd8d2d80f4df77f67b780d6ac93"
@@ -7146,6 +7340,7 @@
           "source_path": "layout/records/erc.report.json",
           "source_fields": [
             "erc_status",
+            "erc_finding_count",
             "status"
           ],
           "condition_or_corner": "n/a (physical geometry)",
@@ -7156,6 +7351,7 @@
           },
           "values": {
             "erc_status": "clean",
+            "erc_finding_count": 0,
             "status": "not_checked"
           }
         }
@@ -7178,7 +7374,7 @@
     {
       "id": "passing_post_route_sdf",
       "owner": "T1 item 7",
-      "requirement": "Resolve the recorded failures in sim/hyperram/records/functional-verification-ctrl-sdf.report.json (reproducer: make post-route-verify), verify complete SDF annotation, and run against ratified ModelParams."
+      "requirement": "Demonstrate a passing functional run with complete SDF annotation and ratified ModelParams (reproducer: make post-route-verify)."
     },
     {
       "id": "post_route_timing_and_electrical_closure",
@@ -7188,12 +7384,12 @@
     {
       "id": "sta_netlist_and_spef_provenance",
       "owner": "flow / klt",
-      "requirement": "Establish unbroken provenance from RTL through synthesized netlist to routed DEF, SPEF and Verilog (sta-postroute*.json currently has verilog_path: null and no SPEF digest; place-and-route.response.json records no output DEF/routed.v digest)."
+      "requirement": "Establish unbroken provenance from RTL through synthesized netlist to routed DEF, SPEF and Verilog, including digests for the routed artifacts."
     },
     {
       "id": "pad_and_seam_characterization",
       "owner": "2AMLogic/sky130-io-ring#7, 2AMLogic/sky130-pll#332",
-      "requirement": "Obtain ngspice fast/min and slow/max pad delays (absent from sky130_fd_io Liberty in 2.97-3.63 V), pad-to-pad matching e_pad, OE timing, achievable slew rate, power-up sequencing, post-layout klt pex of hr_tap_delay, and DQ-vs-RWDS STA constraint support (klayout-tools#7399)."
+      "requirement": "Obtain ngspice fast/min and slow/max pad delays across the I/O supply window, pad-to-pad matching e_pad, OE timing, achievable slew rate, power-up sequencing, post-layout klt pex of hr_tap_delay, and DQ-vs-RWDS STA constraint support (klayout-tools#7399)."
     },
     {
       "id": "workload_power_and_budget",

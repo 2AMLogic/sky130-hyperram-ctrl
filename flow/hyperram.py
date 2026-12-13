@@ -354,6 +354,16 @@ def layout():
     publish(doc)
 
 
+def area_measurements(pnr, synth):
+    core = pnr["core_area_um2"]
+    return {
+        "core_area_um2": core, "core_area_mm2": round(core / 1e6, 5),
+        "die_area_um2": pnr["die_area_um2"], "utilization_pct": pnr["utilization_pct"],
+        "row17_max_core_um2": ROW17_MAX_UM2, "within_row17_budget": core <= ROW17_MAX_UM2,
+        "synth_stdcell_area_um2": synth["area_um2"],
+    }
+
+
 def publish(doc):
     power = doc.get("power") or {}
     if doc["status"] != "ok" or doc["stage_reached"] != "route" or not power.get("pdn") or not power.get("tapcell_master"):
@@ -365,13 +375,9 @@ def publish(doc):
         for key in ("script_path", "metrics_path", "directory", "stdout_path", "stderr_path", "metadata_path"):
             entry.pop(key, None)
     RESPONSE.write_text(json.dumps(remap(doc), indent=2) + "\n")
-    core = doc["core_area_um2"]
     AREA.write_text(json.dumps({
         "note": "reported only, not graded: target-spec row 17 is a proposal (budget <= 0.10 mm2 core, corner typ)",
-        "core_area_um2": core, "core_area_mm2": round(core / 1e6, 5), "die_area_um2": doc["die_area_um2"],
-        "utilization_pct": doc["utilization_pct"], "row17_max_core_um2": ROW17_MAX_UM2,
-        "within_row17_budget": core <= ROW17_MAX_UM2,
-        "synth_stdcell_area_um2": json.loads(STAT.read_text())["area_um2"],
+        **area_measurements(doc, json.loads(STAT.read_text())),
     }, indent=2) + "\n")
     gds = LREC / "hyperram_ctrl.gds"
     ITEM2.write_text(json.dumps({
@@ -1213,6 +1219,19 @@ def sta_postroute():
               f"response; prune them: {sorted(known - live)}", file=sys.stderr)
 
 
+def sta_clock_echo_matches(doc, req):
+    constraints = req["constraints"]
+    clocks = constraints.get("clocks")
+    if clocks is None:
+        clocks = [{"port": constraints["clock_port"], "period_ns": constraints["clock_period_ns"]}]
+    targets = doc.get("clock_targets") or {}
+    return (
+        targets.get("clocks") == clocks
+        and (targets.get("clock_groups") or []) == (constraints.get("clock_groups") or [])
+        and doc.get("clock_mode") == ("propagated" if constraints.get("propagated_clock") else "ideal")
+    )
+
+
 def sta_postroute_verify(root=None):
     """Verify the existing provenance marker in STA-postroute.md and the
     response bindings against `root`, without minting new input hashes.
@@ -1275,11 +1294,7 @@ def sta_postroute_verify(root=None):
             print(f"STALE: {rel(rec, root)} does not answer {rel(req_file, root)}'s corner list;"
                   " run `make hyperram-sta-postroute`")
             sys.exit(3)
-        ct = doc.get("clock_targets") or {}
-        if (ct.get("clocks") != req["constraints"]["clocks"]
-                or (ct.get("clock_groups") or []) != req["constraints"].get("clock_groups", [])
-                or doc.get("clock_mode") != ("propagated" if req["constraints"].get("propagated_clock")
-                                             else "ideal")):
+        if not sta_clock_echo_matches(doc, req):
             print(f"STALE: {rel(rec, root)}'s clock echoes do not match {rel(req_file, root)};"
                   " run `make hyperram-sta-postroute`")
             sys.exit(3)
