@@ -105,7 +105,10 @@
         "def_digest_verified_against_disk": true,
         "spef_path": "layout/records/hyperram_ctrl.spef",
         "spef_sha256_in_report": null,
+        "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
         "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+        "spef_digest_verified_against_run_marker": true,
+        "run_marker_path": "sim/hyperram/records/STA-postroute.md",
         "verilog_path": null,
         "source_to_netlist_binding": "unresolved",
         "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -141,6 +144,12 @@
           "value": -1.069,
           "unit": "ns",
           "corner": "ss_n40C_1v76"
+        },
+        "in_window_electrical_checks_coverage": {
+          "status": "checked",
+          "checked_corner_count": 8,
+          "in_window_corner_count": 8,
+          "unchecked_corners": []
         },
         "in_window_electrical_violations": [
           {
@@ -910,7 +919,10 @@
         "def_digest_verified_against_disk": true,
         "spef_path": "layout/records/hyperram_ctrl.spef",
         "spef_sha256_in_report": null,
+        "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
         "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+        "spef_digest_verified_against_run_marker": true,
+        "run_marker_path": "sim/hyperram/records/STA-postroute.md",
         "verilog_path": null,
         "source_to_netlist_binding": "unresolved",
         "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -946,6 +958,12 @@
           "value": 0.22593,
           "unit": "ns",
           "corner": "ff_n40C_1v95"
+        },
+        "in_window_electrical_checks_coverage": {
+          "status": "checked",
+          "checked_corner_count": 8,
+          "in_window_corner_count": 8,
+          "unchecked_corners": []
         },
         "in_window_electrical_violations": [
           {
@@ -1744,7 +1762,22 @@
           "unit": "ns",
           "corner": "ff_n40C_1v95"
         },
-        "in_window_electrical_violations": [],
+        "in_window_electrical_checks_coverage": {
+          "status": "unresolved",
+          "checked_corner_count": 0,
+          "in_window_corner_count": 8,
+          "unchecked_corners": [
+            "ff_100C_1v65",
+            "ff_100C_1v95",
+            "ff_n40C_1v65",
+            "ff_n40C_1v76",
+            "ff_n40C_1v95",
+            "ss_n40C_1v76",
+            "tt_025C_1v80",
+            "tt_100C_1v80"
+          ]
+        },
+        "in_window_electrical_violations": null,
         "unconstrained_endpoint_counts_by_corner": {
           "ff_100C_1v65": 341,
           "ff_100C_1v95": 341,
@@ -3141,7 +3174,8 @@
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[34]"
           }
-        ]
+        ],
+        "skipped_tests": []
       },
       "pre_layout_gl_zero_delay": {
         "run_id": "pre_layout_gl_zero_delay",
@@ -3774,7 +3808,10 @@
             "def_digest_verified_against_disk": true,
             "spef_path": "layout/records/hyperram_ctrl.spef",
             "spef_sha256_in_report": null,
+            "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+            "spef_digest_verified_against_run_marker": true,
+            "run_marker_path": "sim/hyperram/records/STA-postroute.md",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -3810,6 +3847,12 @@
               "value": -1.069,
               "unit": "ns",
               "corner": "ss_n40C_1v76"
+            },
+            "in_window_electrical_checks_coverage": {
+              "status": "checked",
+              "checked_corner_count": 8,
+              "in_window_corner_count": 8,
+              "unchecked_corners": []
             },
             "in_window_electrical_violations": [
               {
@@ -3889,7 +3932,10 @@
             "def_digest_verified_against_disk": true,
             "spef_path": "layout/records/hyperram_ctrl.spef",
             "spef_sha256_in_report": null,
+            "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+            "spef_digest_verified_against_run_marker": true,
+            "run_marker_path": "sim/hyperram/records/STA-postroute.md",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -3925,6 +3971,12 @@
               "value": 0.22593,
               "unit": "ns",
               "corner": "ff_n40C_1v95"
+            },
+            "in_window_electrical_checks_coverage": {
+              "status": "checked",
+              "checked_corner_count": 8,
+              "in_window_corner_count": 8,
+              "unchecked_corners": []
             },
             "in_window_electrical_violations": [
               {
@@ -4033,7 +4085,22 @@
               "unit": "ns",
               "corner": "ff_n40C_1v95"
             },
-            "in_window_electrical_violations": [],
+            "in_window_electrical_checks_coverage": {
+              "status": "unresolved",
+              "checked_corner_count": 0,
+              "in_window_corner_count": 8,
+              "unchecked_corners": [
+                "ff_100C_1v65",
+                "ff_100C_1v95",
+                "ff_n40C_1v65",
+                "ff_n40C_1v76",
+                "ff_n40C_1v95",
+                "ss_n40C_1v76",
+                "tt_025C_1v80",
+                "tt_100C_1v80"
+              ]
+            },
+            "in_window_electrical_violations": null,
             "unconstrained_endpoint_counts_by_corner": {
               "ff_100C_1v65": 341,
               "ff_100C_1v95": 341,
@@ -4250,6 +4317,7 @@
           "values": {
             "passed_count": 0,
             "failed_count": 4,
+            "skipped_count": 0,
             "test_count": 4,
             "units": "tests"
           },
@@ -4334,6 +4402,7 @@
           "values": {
             "passed_count": 4,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 4,
             "units": "tests"
           },
@@ -4428,6 +4497,7 @@
           "values": {
             "passed_count": 2,
             "failed_count": 4,
+            "skipped_count": 0,
             "test_count": 6,
             "units": "tests"
           },
@@ -4528,6 +4598,7 @@
           "values": {
             "passed_count": 6,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 6,
             "units": "tests"
           },
@@ -4629,7 +4700,10 @@
             "def_digest_verified_against_disk": true,
             "spef_path": "layout/records/hyperram_ctrl.spef",
             "spef_sha256_in_report": null,
+            "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+            "spef_digest_verified_against_run_marker": true,
+            "run_marker_path": "sim/hyperram/records/STA-postroute.md",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -4665,6 +4739,12 @@
               "value": -1.069,
               "unit": "ns",
               "corner": "ss_n40C_1v76"
+            },
+            "in_window_electrical_checks_coverage": {
+              "status": "checked",
+              "checked_corner_count": 8,
+              "in_window_corner_count": 8,
+              "unchecked_corners": []
             },
             "in_window_electrical_violations": [
               {
@@ -4747,6 +4827,7 @@
           "values": {
             "passed_count": 0,
             "failed_count": 3,
+            "skipped_count": 0,
             "test_count": 3,
             "units": "tests"
           },
@@ -4819,6 +4900,7 @@
           "values": {
             "passed_count": 3,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 3,
             "units": "tests"
           },
@@ -4905,6 +4987,7 @@
           "values": {
             "passed_count": 0,
             "failed_count": 3,
+            "skipped_count": 0,
             "test_count": 3,
             "units": "tests"
           },
@@ -4977,6 +5060,7 @@
           "values": {
             "passed_count": 3,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 3,
             "units": "tests"
           },
@@ -5063,6 +5147,7 @@
           "values": {
             "passed_count": 0,
             "failed_count": 4,
+            "skipped_count": 0,
             "test_count": 4,
             "units": "tests"
           },
@@ -5147,6 +5232,7 @@
           "values": {
             "passed_count": 4,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 4,
             "units": "tests"
           },
@@ -5241,6 +5327,7 @@
           "values": {
             "passed_count": 0,
             "failed_count": 3,
+            "skipped_count": 0,
             "test_count": 3,
             "units": "tests"
           },
@@ -5313,6 +5400,7 @@
           "values": {
             "passed_count": 3,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 3,
             "units": "tests"
           },
@@ -5400,6 +5488,7 @@
           "values": {
             "passed_count": 0,
             "failed_count": 5,
+            "skipped_count": 0,
             "test_count": 5,
             "units": "tests"
           },
@@ -5496,6 +5585,7 @@
           "values": {
             "passed_count": 5,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 5,
             "units": "tests"
           },
@@ -5599,6 +5689,7 @@
           "values": {
             "passed_count": 0,
             "failed_count": 4,
+            "skipped_count": 0,
             "test_count": 4,
             "units": "tests"
           },
@@ -5683,6 +5774,7 @@
           "values": {
             "passed_count": 4,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 4,
             "units": "tests"
           },
@@ -5851,7 +5943,10 @@
             "def_digest_verified_against_disk": true,
             "spef_path": "layout/records/hyperram_ctrl.spef",
             "spef_sha256_in_report": null,
+            "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+            "spef_digest_verified_against_run_marker": true,
+            "run_marker_path": "sim/hyperram/records/STA-postroute.md",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -5887,6 +5982,12 @@
               "value": -1.069,
               "unit": "ns",
               "corner": "ss_n40C_1v76"
+            },
+            "in_window_electrical_checks_coverage": {
+              "status": "checked",
+              "checked_corner_count": 8,
+              "in_window_corner_count": 8,
+              "unchecked_corners": []
             },
             "in_window_electrical_violations": [
               {
@@ -6145,6 +6246,7 @@
           "values": {
             "passed_count": 1,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 1,
             "units": "tests"
           },
@@ -6189,6 +6291,7 @@
           "values": {
             "passed_count": 1,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 1,
             "units": "tests"
           },
@@ -6374,6 +6477,7 @@
           "values": {
             "passed_count": 1,
             "failed_count": 4,
+            "skipped_count": 0,
             "test_count": 5,
             "units": "tests"
           },
@@ -6466,6 +6570,7 @@
           "values": {
             "passed_count": 5,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 5,
             "units": "tests"
           },
@@ -6568,6 +6673,7 @@
           "values": {
             "passed_count": 0,
             "failed_count": 4,
+            "skipped_count": 0,
             "test_count": 4,
             "units": "tests"
           },
@@ -6652,6 +6758,7 @@
           "values": {
             "passed_count": 4,
             "failed_count": 0,
+            "skipped_count": 0,
             "test_count": 4,
             "units": "tests"
           },
@@ -6853,7 +6960,10 @@
             "def_digest_verified_against_disk": true,
             "spef_path": "layout/records/hyperram_ctrl.spef",
             "spef_sha256_in_report": null,
+            "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+            "spef_digest_verified_against_run_marker": true,
+            "run_marker_path": "sim/hyperram/records/STA-postroute.md",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -6926,7 +7036,10 @@
             "def_digest_verified_against_disk": true,
             "spef_path": "layout/records/hyperram_ctrl.spef",
             "spef_sha256_in_report": null,
+            "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+            "spef_digest_verified_against_run_marker": true,
+            "run_marker_path": "sim/hyperram/records/STA-postroute.md",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -7058,7 +7171,10 @@
             "def_digest_verified_against_disk": true,
             "spef_path": "layout/records/hyperram_ctrl.spef",
             "spef_sha256_in_report": null,
+            "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+            "spef_digest_verified_against_run_marker": true,
+            "run_marker_path": "sim/hyperram/records/STA-postroute.md",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -7094,6 +7210,12 @@
               "value": -1.069,
               "unit": "ns",
               "corner": "ss_n40C_1v76"
+            },
+            "in_window_electrical_checks_coverage": {
+              "status": "checked",
+              "checked_corner_count": 8,
+              "in_window_corner_count": 8,
+              "unchecked_corners": []
             },
             "in_window_electrical_violations": [
               {
@@ -7173,7 +7295,10 @@
             "def_digest_verified_against_disk": true,
             "spef_path": "layout/records/hyperram_ctrl.spef",
             "spef_sha256_in_report": null,
+            "spef_sha256_in_run_marker": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
             "spef_sha256_on_disk": "sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117",
+            "spef_digest_verified_against_run_marker": true,
+            "run_marker_path": "sim/hyperram/records/STA-postroute.md",
             "verilog_path": null,
             "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": "The input digest identifies the DEF. Binding it to routed Verilog and RTL requires additional provenance."
@@ -7209,6 +7334,12 @@
               "value": 0.22593,
               "unit": "ns",
               "corner": "ff_n40C_1v95"
+            },
+            "in_window_electrical_checks_coverage": {
+              "status": "checked",
+              "checked_corner_count": 8,
+              "in_window_corner_count": 8,
+              "unchecked_corners": []
             },
             "in_window_electrical_violations": [
               {

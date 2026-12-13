@@ -26,7 +26,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "flow"))
 import delay_chain  # noqa: E402
-from hyperram import area_measurements, sta_clock_echo_matches  # noqa: E402
+from hyperram import area_measurements, parse_sta_postroute_marker, sta_clock_echo_matches  # noqa: E402
 
 DEFAULT_OUT = "sim/hyperram/records/characterization.json"
 
@@ -322,6 +322,16 @@ def extract_sta_reading(
                 f"{def_rel} digest {actual_def_hash} disagrees with {rec_rel} "
                 f"provenance.input.content_hash {prov_hash}"
             )
+        marker = parse_sta_postroute_marker((root / STA_PR_NOTE).read_text(encoding="utf-8"))
+        if marker is None:
+            raise CharacterizationError(f"{STA_PR_NOTE} carries no well-formed input marker")
+        marker_def, marker_spef = marker[1][0], marker[1][1]
+        actual_spef_hash = sha256_file(root / ROUTED_SPEF)
+        if marker_def != actual_def_hash or marker_spef != actual_spef_hash:
+            raise CharacterizationError(
+                f"{STA_PR_NOTE} run marker pins DEF {marker_def} / SPEF {marker_spef}, "
+                f"but disk holds DEF {actual_def_hash} / SPEF {actual_spef_hash}"
+            )
         verilog_env = rec.get("verilog_path")
         identity = {
             "def_path": def_rel,
@@ -329,7 +339,10 @@ def extract_sta_reading(
             "def_digest_verified_against_disk": True,
             "spef_path": ROUTED_SPEF,
             "spef_sha256_in_report": None,
-            "spef_sha256_on_disk": sha256_file(root / ROUTED_SPEF),
+            "spef_sha256_in_run_marker": marker_spef,
+            "spef_sha256_on_disk": actual_spef_hash,
+            "spef_digest_verified_against_run_marker": True,
+            "run_marker_path": STA_PR_NOTE,
             "verilog_path": verilog_env.get("path") if isinstance(verilog_env, dict) else None,
             "source_to_netlist_binding": "unresolved",
             "source_to_netlist_binding_note": (
@@ -427,6 +440,10 @@ def extract_sta_reading(
     worst_in_win_hold = min(in_win_rows, key=lambda c: c["worst_hold_slack"]["value"])
     min_in_win_fmax = min(in_win_rows, key=lambda c: c["fmax"]["value"])
     max_in_win_power = max(in_win_rows, key=lambda c: c["estimated_power"]["value"])
+    elec_keys = ("max_transition_violation_count", "max_capacitance_violation_count")
+    elec_checked = [
+        c for c in in_win_rows if all(isinstance(c["electrical_checks"][k], int) for k in elec_keys)
+    ]
     elec_in_win_viols = [
         {
             "corner": c["corner"],
@@ -469,7 +486,17 @@ def extract_sta_reading(
                 "unit": "ns",
                 "corner": worst_in_win_hold["corner"],
             },
-            "in_window_electrical_violations": elec_in_win_viols,
+            "in_window_electrical_checks_coverage": {
+                "status": "checked" if len(elec_checked) == len(in_win_rows) else "unresolved",
+                "checked_corner_count": len(elec_checked),
+                "in_window_corner_count": len(in_win_rows),
+                "unchecked_corners": [c["corner"] for c in in_win_rows if c not in elec_checked],
+            },
+            # None means the response carries no electrical results for some in-window corner,
+            # which is not the same as a checked run with zero violations.
+            "in_window_electrical_violations": (
+                elec_in_win_viols if len(elec_checked) == len(in_win_rows) else None
+            ),
             "unconstrained_endpoint_counts_by_corner": unconstrained_endpoints,
         },
         "corners": corners_out,
@@ -565,6 +592,7 @@ def extract_sdf_functional(root: Path) -> dict:
     by_name = {}
     failed_tests = []
     passed_tests = []
+    skipped_tests = []
     for idx, t in enumerate(tests):
         name = t["name"]
         msg = t.get("error_message")
@@ -579,7 +607,9 @@ def extract_sdf_functional(root: Path) -> dict:
             "source_path": report_rel,
             "source_entry": f"tests[{idx}]",
         }
-        if t.get("status") != "passed":
+        if t.get("status") == "skipped":
+            skipped_tests.append(rec_item)
+        elif t.get("status") != "passed":
             rec_item["error_type"] = t.get("error_type")
             rec_item["error_message_summary"] = first_line
             rec_item["checksum_companion_path"] = SDF_CHECKSUMS
@@ -646,6 +676,7 @@ def extract_sdf_functional(root: Path) -> dict:
         "reproducer": "make post-route-verify",
         "failed_tests": failed_tests,
         "passed_tests": passed_tests,
+        "skipped_tests": skipped_tests,
         "_by_name": by_name,
     }
 
@@ -858,6 +889,28 @@ def extract_delay_chain(root: Path) -> dict:
         raise CharacterizationError(
             f"{DELAY_REPORT} must contain {delay_chain.N_CORNERS} distinct corners"
         )
+    supply = corners_decl.get("supply_v") or {}
+    declared = {
+        (proc, temp, vdd, vrwds)
+        for proc in corners_decl.get("process") or []
+        for temp in corners_decl.get("temperature_c") or []
+        for vdd, vrwds in zip(supply.get("vdd") or [], supply.get("vrwds") or [])
+    }
+    observed = [
+        (
+            c.get("process"),
+            c.get("temperature_c"),
+            (c.get("supply_v") or {}).get("vdd"),
+            (c.get("supply_v") or {}).get("vrwds"),
+        )
+        for c in corners
+    ]
+    if len(set(observed)) != len(observed) or set(observed) != declared:
+        raise CharacterizationError(
+            f"{DELAY_REPORT} corner conditions disagree with {DELAY_CORNERS}: "
+            f"unexpected {sorted(set(observed) - declared, key=str)}, "
+            f"missing {sorted(declared - set(observed), key=str)}"
+        )
     derived = delay_chain.derive(rep)
     nonmonotonic_corners = [
         c["corner_id"] for c in derived["rows"]
@@ -957,6 +1010,13 @@ def extract_pad_wrapper(root: Path) -> dict:
     opensta_runs = []
     for log_rel, core_corner, pad_lib, load_pf, in_win in PAD_OPENSTA_RUNS:
         arcs = parse_opensta_pad_log(root, log_rel)
+        named_libs = set(
+            re.findall(r"sky130_fd_io__top_gpiov2_([A-Za-z0-9_]+)\.lib", (root / log_rel).read_text(encoding="utf-8"))
+        )
+        if named_libs != {pad_lib}:
+            raise CharacterizationError(
+                f"{log_rel} names pad Liberty {sorted(named_libs)}, expected {pad_lib!r}"
+            )
         opensta_runs.append(
             {
                 "source_path": log_rel,
@@ -1246,8 +1306,11 @@ def build_spec_row_entries(
             t_names = mod_info["tests"]
             sdf_entries = [sdf_by_name[n] for n in t_names]
             gl_entries = [gl_by_name[n] for n in t_names]
-            sdf_failed = [e for e in sdf_entries if e["status"] != "passed"]
+            sdf_skipped = [e for e in sdf_entries if e["status"] == "skipped"]
+            sdf_failed = [e for e in sdf_entries if e["status"] not in ("passed", "skipped")]
             sdf_passed = [e for e in sdf_entries if e["status"] == "passed"]
+            gl_skipped = [e for e in gl_entries if e["status"] == "skipped"]
+            gl_failed = [e for e in gl_entries if e["status"] not in ("passed", "skipped")]
             gl_passed = [e for e in gl_entries if e["status"] == "passed"]
 
             ctrl_ev.append(
@@ -1271,6 +1334,7 @@ def build_spec_row_entries(
                     "values": {
                         "passed_count": len(sdf_passed),
                         "failed_count": len(sdf_failed),
+                        "skipped_count": len(sdf_skipped),
                         "test_count": len(sdf_entries),
                         "units": "tests",
                     },
@@ -1291,7 +1355,8 @@ def build_spec_row_entries(
                     "netlist_or_layout_identity": gl_fv["netlist_or_layout_identity"],
                     "values": {
                         "passed_count": len(gl_passed),
-                        "failed_count": len(gl_entries) - len(gl_passed),
+                        "failed_count": len(gl_failed),
+                        "skipped_count": len(gl_skipped),
                         "test_count": len(gl_entries),
                         "units": "tests",
                     },
@@ -1299,12 +1364,16 @@ def build_spec_row_entries(
                 }
             )
 
+            skip_note = (
+                f"; skipped: {len(sdf_skipped)} post-route SDF, {len(gl_skipped)} zero-delay GL"
+                if sdf_skipped or gl_skipped else ""
+            )
             if sdf_failed:
                 verdict = "fail"
                 verdict_basis = (
                     f"Post-route SDF functional check fails {len(sdf_failed)}/{len(sdf_entries)} tests "
                     f"at {sdf_fv['condition']['corner']} ({annotation_note}separate pre-layout "
-                    f"zero-delay GL passes {len(gl_passed)}/{len(gl_entries)} with placeholder model params)."
+                    f"zero-delay GL passes {len(gl_passed)}/{len(gl_entries)} with placeholder model params{skip_note})."
                 )
                 unresolved.append(
                     f"post-route SDF functional failures ({len(sdf_failed)}/{len(sdf_entries)} failed in {SDF_REPORT})"
@@ -1313,7 +1382,17 @@ def build_spec_row_entries(
                 verdict = "unresolved"
                 verdict_basis = (
                     f"Post-route SDF passes {len(sdf_passed)}/{len(sdf_entries)} at {sdf_fv['condition']['corner']} "
-                    f"({annotation_note}placeholder model parameters; unratified #2)."
+                    f"({annotation_note}placeholder model parameters; unratified #2{skip_note})."
+                )
+            if sdf_skipped or gl_skipped:
+                unresolved.append(
+                    f"skipped tests carry no evidence ({len(sdf_skipped)} post-route SDF, "
+                    f"{len(gl_skipped)} zero-delay GL of {len(sdf_entries)})"
+                )
+            if not sdf_passed and not sdf_failed:
+                verdict_basis = (
+                    f"No post-route SDF test executed ({len(sdf_skipped)}/{len(sdf_entries)} skipped); "
+                    f"no functional evidence for this row."
                 )
             if annotation_partial:
                 unresolved.append("SDF annotation is partial; see the functional report's environment.sdf")
@@ -1900,6 +1979,7 @@ def _stage_fixture(src_root: Path, dst_root: Path) -> None:
         STA_PR_REC,
         STA_PR_AREQ,
         STA_PR_AREC,
+        STA_PR_NOTE,
         STA_PRE_REQ,
         STA_PRE_REC,
         AREA_REC,
@@ -2141,6 +2221,80 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
             assert values["nonmonotonic_corner_ids"] == [corner["corner_id"]]
             assert report["passed"] == values["total_corners"] == 45
             passed += 1
+
+        def expect_error(root: Path, *needles: str) -> None:
+            try:
+                derive_characterization(root)
+            except CharacterizationError as exc:
+                assert all(n in str(exc) for n in needles), f"unexpected error: {exc}"
+            else:
+                raise AssertionError(f"mixed evidence silently passed: {needles}")
+
+        spef_root = tmp_path / "stale-spef"
+        _stage_fixture(repo_root, spef_root)
+        spef_path = spef_root / ROUTED_SPEF
+        spef_path.write_bytes(spef_path.read_bytes() + b"\n* drifted\n")
+        expect_error(spef_root, STA_PR_NOTE, "SPEF")
+        passed += 1
+
+        pad_root = tmp_path / "swapped-pad-log"
+        _stage_fixture(repo_root, pad_root)
+        swapped_log = PAD_OPENSTA_RUNS[1][0]
+        (pad_root / swapped_log).write_bytes((pad_root / PAD_OPENSTA_RUNS[3][0]).read_bytes())
+        expect_error(pad_root, swapped_log, "pad Liberty")
+        passed += 1
+
+        corner_root = tmp_path / "wrong-delay-corner"
+        _stage_fixture(repo_root, corner_root)
+        report = load_json(baseline_root, DELAY_REPORT)
+        report["corners"][0]["temperature_c"] = 0
+        (corner_root / DELAY_REPORT).write_text(json.dumps(report), encoding="utf-8")
+        expect_error(corner_root, DELAY_REPORT, DELAY_CORNERS)
+        passed += 1
+
+        skipped_root = tmp_path / "skipped-functional"
+        _stage_fixture(repo_root, skipped_root)
+        for rel in (SDF_REPORT, GL_REPORT):
+            report = load_json(baseline_root, rel)
+            for t in report["tests"]:
+                t["status"] = "skipped"
+            report.update(status="skipped", passed_count=0, failed_count=0, skipped_count=len(report["tests"]))
+            (skipped_root / rel).write_text(json.dumps(report), encoding="utf-8")
+        book = load_json(baseline_root, SDF_CHECKSUMS)
+        book["report"]["sha256"] = sha256_file(skipped_root / SDF_REPORT)
+        (skipped_root / SDF_CHECKSUMS).write_text(json.dumps(book), encoding="utf-8")
+        skipped_doc = derive_characterization(skipped_root)
+        assert skipped_doc["controller_only"]["functional_verification"]["post_route_sdf"]["failed_tests"] == []
+        functional_rows = [
+            row for row in skipped_doc["spec_rows"]
+            if any(e["kind"] == "functional_post_route_sdf" for e in row["controller_only_evidence"])
+        ]
+        assert functional_rows
+        for row in functional_rows:
+            sdf_ev = next(e for e in row["controller_only_evidence"] if e["kind"] == "functional_post_route_sdf")
+            gl_ev = next(e for e in row["controller_only_evidence"] if e["kind"] == "functional_pre_layout_gl_zero_delay")
+            for ev in (sdf_ev, gl_ev):
+                assert ev["values"]["failed_count"] == 0 and ev["values"]["passed_count"] == 0
+                assert ev["values"]["skipped_count"] == ev["values"]["test_count"]
+            assert row["verdict"] == "unresolved" and "skipped" in row["verdict_basis"]
+        passed += 1
+
+        electrical_root = tmp_path / "electrical-coverage"
+        _stage_fixture(repo_root, electrical_root)
+        committed_summary = baseline_doc["controller_only"]["sta_prelayout"]["in_window_summary"]
+        assert committed_summary["in_window_electrical_violations"] is None
+        assert committed_summary["in_window_electrical_checks_coverage"]["status"] == "unresolved"
+        pre = load_json(baseline_root, STA_PRE_REC)
+        for corner in pre["corners"]:
+            corner["electrical_checks"] = {
+                "max_transition": {"violation_count": 0},
+                "max_capacitance": {"violation_count": 0},
+            }
+        (electrical_root / STA_PRE_REC).write_text(json.dumps(pre), encoding="utf-8")
+        checked_summary = derive_characterization(electrical_root)["controller_only"]["sta_prelayout"]["in_window_summary"]
+        assert checked_summary["in_window_electrical_violations"] == []
+        assert checked_summary["in_window_electrical_checks_coverage"]["status"] == "checked"
+        passed += 1
 
         changed_records_root = tmp_path / "changed-measurements"
         _stage_fixture(repo_root, changed_records_root)
