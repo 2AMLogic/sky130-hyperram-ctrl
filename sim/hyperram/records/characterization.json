@@ -2618,9 +2618,17 @@
         "condition": {
           "corner": "tt_025C_1v80",
           "sdf_corner_selector": "typ",
-          "clock_period_ns": 20.0,
-          "clock_frequency_mhz": 50.0,
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_conditions": [
+            {
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "clock_period_ns": 40.0,
+              "clock_frequency_mhz": 25.0
+            }
+          ],
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -2669,6 +2677,8 @@
             "sim_time_ns": 805560.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[0]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "transfer timed out: issued 5/24, acked 0",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2681,6 +2691,8 @@
             "sim_time_ns": 5860.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[1]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "device-model violations:",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2693,6 +2705,8 @@
             "sim_time_ns": 7220.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[2]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "bit 4: CA word address 0x30",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2705,6 +2719,8 @@
             "sim_time_ns": 5880.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[3]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "device-model violations:",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2717,6 +2733,8 @@
             "sim_time_ns": 5380.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[4]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "device-model violations:",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2729,6 +2747,8 @@
             "sim_time_ns": 5426.630000000005,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[5]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "DQ must be driven by the host on write data",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2741,6 +2761,8 @@
             "sim_time_ns": 6980.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[7]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2753,6 +2775,8 @@
             "sim_time_ns": 7440.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[8]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2765,6 +2789,8 @@
             "sim_time_ns": 5426.630000000005,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[10]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "DQ must be driven by the host on write data",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2777,6 +2803,8 @@
             "sim_time_ns": 5920.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[11]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "read n=1",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2789,6 +2817,8 @@
             "sim_time_ns": 5860.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[12]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2801,6 +2831,8 @@
             "sim_time_ns": 5980.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[13]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2813,6 +2845,8 @@
             "sim_time_ns": 5760.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[14]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "sel 0x0: 0x1122c3d4 != 0x11223344",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2825,6 +2859,8 @@
             "sim_time_ns": 6560.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[15]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2837,6 +2873,8 @@
             "sim_time_ns": 5380.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[16]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "device-model violations:",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2849,6 +2887,8 @@
             "sim_time_ns": 5520.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[17]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2861,6 +2901,8 @@
             "sim_time_ns": 5740.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[18]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2873,6 +2915,8 @@
             "sim_time_ns": 5740.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[19]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2885,6 +2929,8 @@
             "sim_time_ns": 5920.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[20]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "device-model violations:",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2897,6 +2943,8 @@
             "sim_time_ns": 5820.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[21]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "period=20ns ca_rwds=0 val=0x8f17 sel=0xf: CR0 readback mismatch",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2909,6 +2957,8 @@
             "sim_time_ns": 5920.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[23]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2921,6 +2971,8 @@
             "sim_time_ns": 840.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[24]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "{40: 181.0, 120: 181.0}",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2933,6 +2985,8 @@
             "sim_time_ns": 420.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[25]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2945,6 +2999,8 @@
             "sim_time_ns": 7620.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[26]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2957,6 +3013,8 @@
             "sim_time_ns": 5486.630000000005,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[27]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "DQ must be driven by the host on write data",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2969,6 +3027,8 @@
             "sim_time_ns": 7280.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[28]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2981,6 +3041,8 @@
             "sim_time_ns": 7620.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[29]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -2993,6 +3055,8 @@
             "sim_time_ns": 6222.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[30]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3005,6 +3069,8 @@
             "sim_time_ns": 5426.630000000005,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[31]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "DQ must be driven by the host on write data",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3017,6 +3083,8 @@
             "sim_time_ns": 5606.630000000005,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[32]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "DQ must be driven by the host on write data",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3029,6 +3097,8 @@
             "sim_time_ns": 5446.630000000005,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[33]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "DQ must be driven by the host on write data",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3041,6 +3111,8 @@
             "sim_time_ns": 5546.630000000005,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[34]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "DQ must be driven by the host on write data",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3053,6 +3125,8 @@
             "sim_time_ns": 6700.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[37]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3065,6 +3139,8 @@
             "sim_time_ns": 6800.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[38]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "[0, 0, 0, 0]",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3077,6 +3153,8 @@
             "sim_time_ns": 6480.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[39]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "device-model violations:",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3089,6 +3167,8 @@
             "sim_time_ns": 8100.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[40]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3101,6 +3181,8 @@
             "sim_time_ns": 13140.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[41]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "rep 0 n 33",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3113,6 +3195,8 @@
             "sim_time_ns": 19400.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[42]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": "burst at 0 n 40",
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3125,6 +3209,8 @@
             "sim_time_ns": 14880.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[43]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3137,6 +3223,8 @@
             "sim_time_ns": 6140.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
             "source_entry": "tests[44]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0,
             "error_type": "AssertionError",
             "error_message_summary": null,
             "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3150,7 +3238,9 @@
             "status": "passed",
             "sim_time_ns": 5940.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-            "source_entry": "tests[6]"
+            "source_entry": "tests[6]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0
           },
           {
             "test_index": 9,
@@ -3158,7 +3248,9 @@
             "status": "passed",
             "sim_time_ns": 5860.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-            "source_entry": "tests[9]"
+            "source_entry": "tests[9]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0
           },
           {
             "test_index": 22,
@@ -3166,7 +3258,9 @@
             "status": "passed",
             "sim_time_ns": 47040.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-            "source_entry": "tests[22]"
+            "source_entry": "tests[22]",
+            "clock_period_ns": 40.0,
+            "clock_frequency_mhz": 25.0
           },
           {
             "test_index": 35,
@@ -3174,7 +3268,9 @@
             "status": "passed",
             "sim_time_ns": 5376.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-            "source_entry": "tests[35]"
+            "source_entry": "tests[35]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0
           },
           {
             "test_index": 36,
@@ -3182,7 +3278,9 @@
             "status": "passed",
             "sim_time_ns": 7600.0,
             "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-            "source_entry": "tests[36]"
+            "source_entry": "tests[36]",
+            "clock_period_ns": 20.0,
+            "clock_frequency_mhz": 50.0
           }
         ],
         "skipped_tests": []
@@ -3204,9 +3302,17 @@
           "corner": "zero_delay_functional",
           "sdf_annotated": false,
           "defines": "FUNCTIONAL, UNIT_DELAY=#0 (zero delay)",
-          "clock_period_ns": 20.0,
-          "clock_frequency_mhz": 50.0,
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_conditions": [
+            {
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "clock_period_ns": 40.0,
+              "clock_frequency_mhz": 25.0
+            }
+          ],
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -3239,6 +3345,8 @@
           "sim_time_ns": 805560.0,
           "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
           "source_entry": "tests[0]",
+          "clock_period_ns": 20.0,
+          "clock_frequency_mhz": 50.0,
           "error_type": "AssertionError",
           "error_message_summary": "transfer timed out: issued 5/24, acked 0",
           "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -3250,7 +3358,9 @@
           "status": "passed",
           "sim_time_ns": 109220.0,
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-          "source_entry": "tests[0]"
+          "source_entry": "tests[0]",
+          "clock_period_ns": 20.0,
+          "clock_frequency_mhz": 50.0
         }
       }
     },
@@ -4291,7 +4401,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row03_command_address.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -4329,6 +4439,8 @@
               "sim_time_ns": 5860.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[1]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "device-model violations:",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4341,6 +4453,8 @@
               "sim_time_ns": 7220.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[2]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "bit 4: CA word address 0x30",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4353,6 +4467,8 @@
               "sim_time_ns": 5880.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[3]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "device-model violations:",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4365,6 +4481,8 @@
               "sim_time_ns": 5380.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[4]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "device-model violations:",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4380,7 +4498,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row03_command_address.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -4413,7 +4531,9 @@
               "status": "passed",
               "sim_time_ns": 5860.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[1]"
+              "source_entry": "tests[1]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 2,
@@ -4421,7 +4541,9 @@
               "status": "passed",
               "sim_time_ns": 17720.000000000015,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[2]"
+              "source_entry": "tests[2]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 3,
@@ -4429,7 +4551,9 @@
               "status": "passed",
               "sim_time_ns": 5880.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[3]"
+              "source_entry": "tests[3]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 4,
@@ -4437,7 +4561,9 @@
               "status": "passed",
               "sim_time_ns": 5380.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[4]"
+              "source_entry": "tests[4]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }
@@ -4471,7 +4597,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row04_latency.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -4509,6 +4635,8 @@
               "sim_time_ns": 5426.630000000005,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[5]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "DQ must be driven by the host on write data",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4520,7 +4648,9 @@
               "status": "passed",
               "sim_time_ns": 5940.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-              "source_entry": "tests[6]"
+              "source_entry": "tests[6]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 7,
@@ -4529,6 +4659,8 @@
               "sim_time_ns": 6980.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[7]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4541,6 +4673,8 @@
               "sim_time_ns": 7440.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[8]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4552,7 +4686,9 @@
               "status": "passed",
               "sim_time_ns": 5860.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-              "source_entry": "tests[9]"
+              "source_entry": "tests[9]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 10,
@@ -4561,6 +4697,8 @@
               "sim_time_ns": 5426.630000000005,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[10]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "DQ must be driven by the host on write data",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4576,7 +4714,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row04_latency.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -4609,7 +4747,9 @@
               "status": "passed",
               "sim_time_ns": 10040.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[5]"
+              "source_entry": "tests[5]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 6,
@@ -4617,7 +4757,9 @@
               "status": "passed",
               "sim_time_ns": 5940.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[6]"
+              "source_entry": "tests[6]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 7,
@@ -4625,7 +4767,9 @@
               "status": "passed",
               "sim_time_ns": 7220.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[7]"
+              "source_entry": "tests[7]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 8,
@@ -4633,7 +4777,9 @@
               "status": "passed",
               "sim_time_ns": 7260.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[8]"
+              "source_entry": "tests[8]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 9,
@@ -4641,7 +4787,9 @@
               "status": "passed",
               "sim_time_ns": 5540.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[9]"
+              "source_entry": "tests[9]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 10,
@@ -4649,7 +4797,9 @@
               "status": "passed",
               "sim_time_ns": 6000.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[10]"
+              "source_entry": "tests[10]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         },
@@ -4796,7 +4946,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row05_bursts.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -4834,6 +4984,8 @@
               "sim_time_ns": 5920.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[11]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "read n=1",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4846,6 +4998,8 @@
               "sim_time_ns": 5860.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[12]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4858,6 +5012,8 @@
               "sim_time_ns": 5980.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[13]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -4873,7 +5029,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row05_bursts.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -4906,7 +5062,9 @@
               "status": "passed",
               "sim_time_ns": 14460.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[11]"
+              "source_entry": "tests[11]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 12,
@@ -4914,7 +5072,9 @@
               "status": "passed",
               "sim_time_ns": 8820.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[12]"
+              "source_entry": "tests[12]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 13,
@@ -4922,7 +5082,9 @@
               "status": "passed",
               "sim_time_ns": 6320.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[13]"
+              "source_entry": "tests[13]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }
@@ -4956,7 +5118,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row06_write_mask.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -4994,6 +5156,8 @@
               "sim_time_ns": 5760.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[14]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "sel 0x0: 0x1122c3d4 != 0x11223344",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5006,6 +5170,8 @@
               "sim_time_ns": 6560.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[15]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5018,6 +5184,8 @@
               "sim_time_ns": 5380.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[16]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "device-model violations:",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5033,7 +5201,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row06_write_mask.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -5066,7 +5234,9 @@
               "status": "passed",
               "sim_time_ns": 22080.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[14]"
+              "source_entry": "tests[14]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 15,
@@ -5074,7 +5244,9 @@
               "status": "passed",
               "sim_time_ns": 6000.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[15]"
+              "source_entry": "tests[15]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 16,
@@ -5082,7 +5254,9 @@
               "status": "passed",
               "sim_time_ns": 5380.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[16]"
+              "source_entry": "tests[16]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }
@@ -5116,7 +5290,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row07_register_space.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -5154,6 +5328,8 @@
               "sim_time_ns": 5520.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[17]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5166,6 +5342,8 @@
               "sim_time_ns": 5740.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[18]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5178,6 +5356,8 @@
               "sim_time_ns": 5740.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[19]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5190,6 +5370,8 @@
               "sim_time_ns": 5920.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[20]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "device-model violations:",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5202,6 +5384,8 @@
               "sim_time_ns": 5820.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[21]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "period=20ns ca_rwds=0 val=0x8f17 sel=0xf: CR0 readback mismatch",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5213,7 +5397,9 @@
               "status": "passed",
               "sim_time_ns": 47040.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-              "source_entry": "tests[22]"
+              "source_entry": "tests[22]",
+              "clock_period_ns": 40.0,
+              "clock_frequency_mhz": 25.0
             }
           ]
         },
@@ -5225,7 +5411,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row07_register_space.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -5258,7 +5444,9 @@
               "status": "passed",
               "sim_time_ns": 5880.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[17]"
+              "source_entry": "tests[17]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 18,
@@ -5266,7 +5454,9 @@
               "status": "passed",
               "sim_time_ns": 5960.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[18]"
+              "source_entry": "tests[18]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 19,
@@ -5274,7 +5464,9 @@
               "status": "passed",
               "sim_time_ns": 5739.999999999971,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[19]"
+              "source_entry": "tests[19]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 20,
@@ -5282,7 +5474,9 @@
               "status": "passed",
               "sim_time_ns": 5920.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[20]"
+              "source_entry": "tests[20]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 21,
@@ -5290,7 +5484,9 @@
               "status": "passed",
               "sim_time_ns": 23520.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[21]"
+              "source_entry": "tests[21]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 22,
@@ -5298,7 +5494,9 @@
               "status": "passed",
               "sim_time_ns": 46880.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[22]"
+              "source_entry": "tests[22]",
+              "clock_period_ns": 40.0,
+              "clock_frequency_mhz": 25.0
             }
           ]
         }
@@ -5332,7 +5530,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row08_power_up.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -5370,6 +5568,8 @@
               "sim_time_ns": 5920.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[23]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5382,6 +5582,8 @@
               "sim_time_ns": 840.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[24]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "{40: 181.0, 120: 181.0}",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5394,6 +5596,8 @@
               "sim_time_ns": 420.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[25]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5409,7 +5613,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row08_power_up.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -5442,7 +5646,9 @@
               "status": "passed",
               "sim_time_ns": 5920.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[23]"
+              "source_entry": "tests[23]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 24,
@@ -5450,7 +5656,9 @@
               "status": "passed",
               "sim_time_ns": 3800.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[24]"
+              "source_entry": "tests[24]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 25,
@@ -5458,7 +5666,9 @@
               "status": "passed",
               "sim_time_ns": 700.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[25]"
+              "source_entry": "tests[25]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }
@@ -5493,7 +5703,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row09_max_cs_low.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -5531,6 +5741,8 @@
               "sim_time_ns": 7620.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[26]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5543,6 +5755,8 @@
               "sim_time_ns": 5486.630000000005,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[27]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "DQ must be driven by the host on write data",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5555,6 +5769,8 @@
               "sim_time_ns": 7280.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[28]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5567,6 +5783,8 @@
               "sim_time_ns": 7620.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[29]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5579,6 +5797,8 @@
               "sim_time_ns": 6222.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[30]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5594,7 +5814,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row09_max_cs_low.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -5627,7 +5847,9 @@
               "status": "passed",
               "sim_time_ns": 10320.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[26]"
+              "source_entry": "tests[26]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 27,
@@ -5635,7 +5857,9 @@
               "status": "passed",
               "sim_time_ns": 115500.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[27]"
+              "source_entry": "tests[27]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 28,
@@ -5643,7 +5867,9 @@
               "status": "passed",
               "sim_time_ns": 53280.00000000006,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[28]"
+              "source_entry": "tests[28]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 29,
@@ -5651,7 +5877,9 @@
               "status": "passed",
               "sim_time_ns": 9040.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[29]"
+              "source_entry": "tests[29]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 30,
@@ -5659,7 +5887,9 @@
               "status": "passed",
               "sim_time_ns": 6182.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[30]"
+              "source_entry": "tests[30]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }
@@ -5694,7 +5924,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row10_rwds_extra_latency.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -5732,6 +5962,8 @@
               "sim_time_ns": 5426.630000000005,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[31]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "DQ must be driven by the host on write data",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5744,6 +5976,8 @@
               "sim_time_ns": 5606.630000000005,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[32]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "DQ must be driven by the host on write data",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5756,6 +5990,8 @@
               "sim_time_ns": 5446.630000000005,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[33]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "DQ must be driven by the host on write data",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5768,6 +6004,8 @@
               "sim_time_ns": 5546.630000000005,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[34]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "DQ must be driven by the host on write data",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -5783,7 +6021,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row10_rwds_extra_latency.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -5816,7 +6054,9 @@
               "status": "passed",
               "sim_time_ns": 9500.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[31]"
+              "source_entry": "tests[31]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 32,
@@ -5824,7 +6064,9 @@
               "status": "passed",
               "sim_time_ns": 16800.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[32]"
+              "source_entry": "tests[32]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 33,
@@ -5832,7 +6074,9 @@
               "status": "passed",
               "sim_time_ns": 6060.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[33]"
+              "source_entry": "tests[33]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 34,
@@ -5840,7 +6084,9 @@
               "status": "passed",
               "sim_time_ns": 5620.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[34]"
+              "source_entry": "tests[34]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }
@@ -6246,7 +6492,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row13_no_calibration.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -6283,7 +6529,9 @@
               "status": "passed",
               "sim_time_ns": 5376.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-              "source_entry": "tests[35]"
+              "source_entry": "tests[35]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         },
@@ -6295,7 +6543,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row13_no_calibration.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -6328,7 +6576,9 @@
               "status": "passed",
               "sim_time_ns": 5376.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[35]"
+              "source_entry": "tests[35]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }
@@ -6477,7 +6727,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row15_host_interface.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -6514,7 +6764,9 @@
               "status": "passed",
               "sim_time_ns": 7600.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
-              "source_entry": "tests[36]"
+              "source_entry": "tests[36]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 37,
@@ -6523,6 +6775,8 @@
               "sim_time_ns": 6700.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[37]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -6535,6 +6789,8 @@
               "sim_time_ns": 6800.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[38]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "[0, 0, 0, 0]",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -6547,6 +6803,8 @@
               "sim_time_ns": 6480.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[39]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "device-model violations:",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -6559,6 +6817,8 @@
               "sim_time_ns": 8100.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[40]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -6574,7 +6834,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row15_host_interface.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -6607,7 +6867,9 @@
               "status": "passed",
               "sim_time_ns": 6940.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[36]"
+              "source_entry": "tests[36]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 37,
@@ -6615,7 +6877,9 @@
               "status": "passed",
               "sim_time_ns": 8400.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[37]"
+              "source_entry": "tests[37]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 38,
@@ -6623,7 +6887,9 @@
               "status": "passed",
               "sim_time_ns": 6140.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[38]"
+              "source_entry": "tests[38]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 39,
@@ -6631,7 +6897,9 @@
               "status": "passed",
               "sim_time_ns": 6480.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[39]"
+              "source_entry": "tests[39]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 40,
@@ -6639,7 +6907,9 @@
               "status": "passed",
               "sim_time_ns": 8540.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[40]"
+              "source_entry": "tests[40]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }
@@ -6673,7 +6943,7 @@
           "report_sha256": "sha256:74d5618ac7877df76fc7a403024858996cb1a1ec21f7c354d921befc305d5880",
           "bench_module": "verification/ctrl/test_row16_host_bursts.py",
           "condition_or_corner": "tt_025C_1v80",
-          "clock_assumption": "50 MHz core clock in cocotb bench with post-route SDF delays",
+          "clock_assumption": "Cocotb core clock configured per test with post-route SDF delays",
           "ck_sampling_offset": {
             "value": 0.0,
             "unit": "ns",
@@ -6711,6 +6981,8 @@
               "sim_time_ns": 13140.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[41]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "rep 0 n 33",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -6723,6 +6995,8 @@
               "sim_time_ns": 19400.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[42]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": "burst at 0 n 40",
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -6735,6 +7009,8 @@
               "sim_time_ns": 14880.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[43]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -6747,6 +7023,8 @@
               "sim_time_ns": 6140.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
               "source_entry": "tests[44]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0,
               "error_type": "AssertionError",
               "error_message_summary": null,
               "checksum_companion_path": "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json",
@@ -6762,7 +7040,7 @@
           "report_sha256": "sha256:c7d21b364c54923a3783637642701fd3e28c46171ad570dc2d0bf8568f27ecab",
           "bench_module": "verification/ctrl/test_row16_host_bursts.py",
           "condition_or_corner": "zero_delay_functional",
-          "clock_assumption": "50 MHz core clock in cocotb bench with zero-delay FUNCTIONAL cell models",
+          "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
           "ck_sampling_offset": {
             "value": null,
             "unit": "ns",
@@ -6795,7 +7073,9 @@
               "status": "passed",
               "sim_time_ns": 29600.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[41]"
+              "source_entry": "tests[41]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 42,
@@ -6803,7 +7083,9 @@
               "status": "passed",
               "sim_time_ns": 19800.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[42]"
+              "source_entry": "tests[42]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 43,
@@ -6811,7 +7093,9 @@
               "status": "passed",
               "sim_time_ns": 16040.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[43]"
+              "source_entry": "tests[43]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             },
             {
               "test_index": 44,
@@ -6819,7 +7103,9 @@
               "status": "passed",
               "sim_time_ns": 6140.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[44]"
+              "source_entry": "tests[44]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }

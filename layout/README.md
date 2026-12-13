@@ -44,6 +44,9 @@ timing across the set; that is item 5.
 
 ## Records (`layout/records/`)
 
+The summary below describes the committed #256 CR0 write fix route. Earlier
+runs are recorded here for comparison.
+
 > Regenerated for #170 on a batch-fleet heavy instance (2026-11-21,
 > `scripts/fleet-regen-layout.sh`, pinned klt 0.9.2 + OpenROAD 26Q4-1310 +
 > ciel-provisioned sky130A at open_pdks `f6eeac7dad085`): same RTL and the same
@@ -51,11 +54,10 @@ timing across the set; that is item 5.
 > 0.8.0 pin did, so the re-synthesized netlist is a different mapping of the
 > same design (2290 cells, 24 228.2 µm²) at
 > `sha256:0f03005ab04a2fc45365680d543d13e1742a8e4288228c28eb279b0b94e463d7`,
-> which `sim/hyperram/records/hyperram_ctrl.netlist.v` now is (`hyperram.py
-> check` re-synthesizes byte-for-byte at 0.9.2; the regen job ran the check and
-> re-minted `evidence/item1.json` before place-and-route, and the gate-level
-> bench suite re-ran 43/43 against the new netlist). They supersede the #101
-> records (netlist
+> in `sim/hyperram/records/hyperram_ctrl.netlist.v`. The regeneration verified
+> byte-for-byte synthesis at 0.9.2, re-minted `evidence/item1.json` before
+> place-and-route, and passed the gate-level bench suite 43/43. Those records
+> superseded the #101 records (netlist
 > `sha256:5ea579ba0640d6d73dc84e04e410a889b0588b313785f2697c4f4cfbc38a9f64`,
 > core 80 417.1 µm², worst setup slack -18.75 ns at `ss_n40C_1v28`, route DRC 0,
 > antenna 1, tapcells 1060), which are not edited in place — the superseded
@@ -107,10 +109,9 @@ group (`rs-20261122T033123Z-7b4f3dda-s00`) and the #170 regen
 (`rs-20261121T010947Z-25ca98ae-s00`). In every case the archived response is
 there and the engine stdout is not: **the historical per-pin rows are
 unavailable and are not back-filled**; the committed counts stand as the
-recorded evidence (append-only). The pair committed on `main` today is
-619/22 at `ss_n40C_1v60` (the #170 regen); 609/21 (the #101 baseline) is
-historical, and the repair's 0/0 pairs are on a still-open PR, not merged. A
-row-level reconciliation of any of these against the responses therefore
+recorded evidence (append-only). The #170 regeneration recorded 619/22 at
+`ss_n40C_1v60`. The #101 baseline recorded 609/21, and the repair run
+recorded 0/0. A row-level reconciliation of any of these against the responses
 cannot be re-derived from any committed artifact. The upstream gap is
 2AMLogic/klayout-tools#7588 (closed as completed): it asks for a per-corner
 verbatim text report file whose path is exposed in the response, not for
@@ -124,23 +125,16 @@ From the committed response (`tt_025C_1v80` unless a corner is named):
 
 - `power.pdn: true`, `power.tapcell_master: sky130_fd_sc_hd__tapvpwrvgnd_1`
   (1060 tapcells at a 14 µm distance; the #52 records had 1070).
-- Core area 80 287 µm² (0.0803 mm²) against row 17's ≤ 0.10 mm² budget (the
-  #101 records: 80 417.1 µm²). Row 17 is a proposal, so this is a number, not a
-  pass.
-- Route DRC (the router's own) 0; antenna violations 1 (the #52 records had 0).
-  This is not `klt drc` (#16), which is clean on the routed GDS, and not LVS
-  (#17), which matches; it is the router's own checker, reported as found.
-- Setup slack +9.54 ns at tt, hold +0.21 ns. Across the 16 corners the worst
-  setup slack is **-21.21 ns at `ss_n40C_1v28`** (the #101 records: -18.75 ns),
-  and negative at `ss_n40C_1v35` and `ss_n40C_1v40` at -40 °C (`ss_n40C_1v44`
-  moved positive, +1.24 ns; `ss_n40C_1v60` is +8.45 ns). The negative corners
-  sit below the 1.8 V -10 % supply (1.62 V) of decision 0004, which the
-  decision's corner list does not reconcile. Left as found.
-- `max_transition_violation_count` 619 and `max_capacitance_violation_count`
-  22 against the library limits (the #101 records: 612 and 22). Not
-  investigated here.
-- The SPEF session names 2379 of 2397 design nets (`annotation_complete:
-  false`), so its slack (+9.54 ns) is not a full real-parasitics measurement.
+- Core area 80 156.9 µm² (0.0802 mm²). Row 17 proposes a ≤ 0.10 mm² budget.
+- The router reports zero route DRC violations and zero antenna violations.
+- Estimated setup slack at tt is +9.54 ns and hold slack is +0.33 ns.
+  Across the 16 corners, the worst setup slack is **-18.65 ns at
+  `ss_n40C_1v28`**. Setup slack is also negative at `ss_n40C_1v35` and
+  `ss_n40C_1v40`. All three corners are below decision 0004's 1.62 V lower limit.
+- The maximum counts against library limits are 674 transition violations
+  and 26 capacitance violations, both at `ss_n40C_1v60`.
+- The SPEF session reports +9.54 ns slack with partial annotation. The SPEF
+  names 2376 of 2394 design nets.
 - Pins are placed by the tool on arbitrary edges; no pad-facing pin plan exists
   (the pads belong to the I/O ring sibling).
 - Not looked at: whether the CK-output and RWDS-capture delay-chain instances
