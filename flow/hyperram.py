@@ -375,9 +375,10 @@ def publish(doc):
         for key in ("script_path", "metrics_path", "directory", "stdout_path", "stderr_path", "metadata_path"):
             entry.pop(key, None)
     RESPONSE.write_text(json.dumps(remap(doc), indent=2) + "\n")
+    area = area_measurements(doc, json.loads(STAT.read_text()))
     AREA.write_text(json.dumps({
         "note": "reported only, not graded: target-spec row 17 is a proposal (budget <= 0.10 mm2 core, corner typ)",
-        **area_measurements(doc, json.loads(STAT.read_text())),
+        **area,
     }, indent=2) + "\n")
     gds = LREC / "hyperram_ctrl.gds"
     ITEM2.write_text(json.dumps({
@@ -388,6 +389,7 @@ def publish(doc):
         "provenance": {**remap(doc["provenance"]),
                        "input": {"path": {"path": rel(gds), "scope": "repo"}, "content_hash": sha256(gds)}},
     }, indent=2) + "\n")
+    core = area["core_area_um2"]
     print(f"layout ok: core {core} um2 ({core / 1e6:.4f} mm2) -> {rel(LREC)}/")
 
 

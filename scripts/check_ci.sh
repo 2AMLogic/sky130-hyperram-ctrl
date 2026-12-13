@@ -229,6 +229,9 @@ echo "== 7/8 pre-layout STA note is fresh =="
 python3 -I flow/hyperram_selftest.py sta-check
 python3 -I flow/hyperram.py sta-check
 
+echo "== 7b/8 layout publish() ends on its status line (no place-and-route) =="
+python3 -I flow/hyperram_selftest.py layout-publish
+
 echo "== 8/8 klt signoff record is fresh =="
 fresh="$(mktemp)"
 trap 'rm -f "$fresh"' EXIT
