@@ -134,3 +134,12 @@ ck-trace-gl0:
 	sed -e 's#@PDK_ROOT@#$(CK_PDK_ROOT)#' -e 's#"../#"../../#' flow/functional-verification-ck-trace-gl0.json > flow/.klt/ck-trace-gl0.request.json
 	scripts/klt.sh functional-verification flow/.klt/ck-trace-gl0.request.json --format json --outdir flow/.klt/ck-trace-gl0 > /dev/null
 	@echo "transcript: flow/.klt/ck-trace-gl0/test_icarus.log"
+
+.PHONY: characterization characterization-check
+
+characterization:
+	python3 -I scripts/derive_characterization.py --write
+
+characterization-check:
+	python3 -I scripts/derive_characterization.py --self-test
+	python3 -I scripts/derive_characterization.py --check
