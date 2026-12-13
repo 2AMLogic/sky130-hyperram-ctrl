@@ -2,8 +2,8 @@
 
 `make hyperram-sta-postroute` -> [`sta-postroute.json`](sta-postroute.json) (clocks left **related**) and [`sta-postroute-async.json`](sta-postroute-async.json) (the same request with `clk` and `hb_rwds_i` in asynchronous `clock_groups`), the unmodified `klt sta` responses. Requests: [`flow/sta-hyperram-postroute.json`](../../../flow/sta-hyperram-postroute.json) and [`flow/sta-hyperram-postroute-async.json`](../../../flow/sta-hyperram-postroute-async.json) -- `def` + `spef` mode on `layout/records/hyperram_ctrl.def` and `layout/records/hyperram_ctrl.spef`, `constraints.propagated_clock: true`, and `constraints.clocks` declaring `clk` (primary; target-spec row 1) **and** `hb_rwds_i` at the same 20.0 ns, so the strobe propagates through the `hr_tap_delay` chain to the `u_cap/` capture flops; all 16 shipped `sky130_fd_sc_hd` corners in one round trip per reading.
 
-- DEF: `layout/records/hyperram_ctrl.def`, sha256:cf7eb6c5021763aec3d753425386284d5fe0bfdc5c83df9c19edf1540df8be4d.
-- SPEF: `layout/records/hyperram_ctrl.spef`, sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117.
+- DEF: `layout/records/hyperram_ctrl.def`, sha256:146c9cc2eb2ca147db8a9598b2ec7e330f83c3605cc7e90428313fa3ca80c8d8.
+- SPEF: `layout/records/hyperram_ctrl.spef`, sha256:4b3956e13959fa2dbebfc32eaefcc349b001530fe15a0828b667903b04d935a9.
 - Engine: openroad 26Q3-1510-g6cb3f2b704; klt 0.9.2; PDK open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7.
 - `hyperram_ctrl`, status `ok`, `geometry_source: routed`, `clock_mode: propagated`, and `timing_status: constrained` at every corner of both readings.
 
@@ -11,8 +11,8 @@
 
 Read out of the responses, not asserted here:
 
-- **Propagated clock** (`clock_mode: "propagated"`) on both declared clocks: hold/removal includes the clock-tree insertion delay and skew the DEF carries, and, for the strobe, the `hr_tap_delay` chain it propagates through. The latency evidence block reports a worst network latency of 2.460365 ns and a `clock_sinks` field of 5 -- which equals the length of its own `clock_sinks_sample` (u_fsm/_2164_/CLK, u_cap/_812_/CLK, u_out/_22_/CLK, u_out/_28_/CLK, _409_/CLK), so it is the sample size, **not** the design's sink count (the routed DEF has hundreds of flops), reported as klayout-tools#7417.
-- **Routed geometry, real parasitics to the extent the SPEF annotated** (`def_path` and `spef_path` name the committed `layout/records/hyperram_ctrl.def` / `layout/records/hyperram_ctrl.spef`). The SPEF session names 2379 of 2397 design nets (`annotation_complete: false`) -- the gaps are named below.
+- **Propagated clock** (`clock_mode: "propagated"`) on both declared clocks: hold/removal includes the clock-tree insertion delay and skew the DEF carries, and, for the strobe, the `hr_tap_delay` chain it propagates through. The latency evidence block reports a worst network latency of 2.35577 ns and a `clock_sinks` field of 5 -- which equals the length of its own `clock_sinks_sample` (u_cap/_933_/CLK, u_cap/_826_/CLK, u_out/_24_/CLK, u_out/_21_/CLK, _436_/CLK), so it is the sample size, **not** the design's sink count (the routed DEF has hundreds of flops), reported as klayout-tools#7417.
+- **Routed geometry, real parasitics to the extent the SPEF annotated** (`def_path` and `spef_path` name the committed `layout/records/hyperram_ctrl.def` / `layout/records/hyperram_ctrl.spef`). The SPEF session names 2376 of 2394 design nets (`annotation_complete: false`) -- the gaps are named below.
 - **Two clocks, relationship unsettled.** `clk` is primary; `hb_rwds_i` is declared as a second clock at the same period so the capture domain is timed rather than unclocked. Whether the strobe domain is synchronous, asynchronous, or something phase-specific to the read burst is decision **C4 in #2**, not this record's: the two responses are the **related** reading (cross-domain paths timed as synchronous -- conservative) and the **asynchronous** reading (they are not timed at all). **Every number below is provisional on whichever of those two assumptions it sits beside, pending #2.**
 - **No I/O delays.** The draft spec states no setup/hold figure for any port relative to `clk` (its boundary figures -- tIS/tIH, tCSS, tCKD -- are HyperBus-pin-to-HyperBus-pin numbers, not core-clock numbers), so none is guessed: every input and output is left unconstrained and counted below. A scalar default is not an option either: the pinned klt applies I/O delays relative to the primary clock only, would land one on `hb_rwds_i` itself, and cannot express a DQ input delay relative to the strobe clock at all (klayout-tools#7399).
 - **No false paths.** `constraints.false_path_from` is deliberately absent; hiding the capture path is what this record exists not to do.
@@ -25,27 +25,27 @@ Decision 0004 puts the core supply at 1.8 V +/- 10 %, i.e. 1.62-1.98 V. Unlike `
 
 | corner | supply (V) | worst setup (ns) | worst hold (ns) | setup viol. endpoints | setup TNS (ns) | hold viol. endpoints | hold TNS (ns) | fmax (MHz) | status |
 |---|---|---|---|---|---|---|---|---|---|
-| `ff_100C_1v65` | 1.65 | 0.00662 | -0.55785 | 0 | 0 | 1 | -0.55785 | 500.721 | constrained |
-| `ff_100C_1v95` | 1.95 | 2.25563 | -0.44937 | 0 | 0 | 1 | -0.44937 | 628.463 | constrained |
-| `ff_n40C_1v65` | 1.65 | -0.67122 | -0.60923 | 29 | -9.1299 | 1 | -0.60923 | 465.464 | constrained |
-| `ff_n40C_1v76` | 1.76 | 0.88485 | -0.53343 | 0 | 0 | 1 | -0.53343 | 530.476 | constrained |
-| `ff_n40C_1v95` | 1.95 | 2.60207 | -0.4472 | 0 | 0 | 1 | -0.4472 | 633.764 | constrained |
-| `ss_n40C_1v76` | 1.76 | -6.76799 | -1.069 | 36 | -209.515 | 1 | -1.069 | 256.187 | constrained |
-| `tt_025C_1v80` | 1.80 | -1.5614 | -0.67362 | 36 | -35.1205 | 1 | -0.67362 | 414.173 | constrained |
-| `tt_100C_1v80` | 1.80 | -1.86471 | -0.6644 | 36 | -46.1217 | 1 | -0.6644 | 419.836 | constrained |
+| `ff_100C_1v65` | 1.65 | 0.13618 | -0.55683 | 0 | 0 | 1 | -0.55683 | 586.99 | constrained |
+| `ff_100C_1v95` | 1.95 | 2.36939 | -0.44861 | 0 | 0 | 1 | -0.44861 | 755.178 | constrained |
+| `ff_n40C_1v65` | 1.65 | -0.54873 | -0.60817 | 32 | -9.43937 | 1 | -0.60817 | 533.914 | constrained |
+| `ff_n40C_1v76` | 1.76 | 0.99808 | -0.53248 | 0 | 0 | 1 | -0.53248 | 617.328 | constrained |
+| `ff_n40C_1v95` | 1.95 | 2.7023 | -0.44635 | 0 | 0 | 1 | -0.44635 | 749.625 | constrained |
+| `ss_n40C_1v76` | 1.76 | -6.41108 | -1.06793 | 36 | -206.876 | 1 | -1.06793 | 288.982 | constrained |
+| `tt_025C_1v80` | 1.80 | -1.34216 | -0.67265 | 32 | -33.5947 | 1 | -0.67265 | 477.812 | constrained |
+| `tt_100C_1v80` | 1.80 | -1.64412 | -0.66344 | 36 | -43.5182 | 1 | -0.66344 | 487.04 | constrained |
 
 **Asynchronous-clock-groups reading** (cross-domain paths not timed):
 
 | corner | supply (V) | worst setup (ns) | worst hold (ns) | setup viol. endpoints | setup TNS (ns) | hold viol. endpoints | hold TNS (ns) | fmax (MHz) | status |
 |---|---|---|---|---|---|---|---|---|---|
-| `ff_100C_1v65` | 1.65 | 9.10244 | 0.29993 | 0 | 0 | 0 | 0 | 500.721 | constrained |
-| `ff_100C_1v95` | 1.95 | 9.35313 | 0.2392 | 0 | 0 | 0 | 0 | 628.463 | constrained |
-| `ff_n40C_1v65` | 1.65 | 8.69705 | 0.30291 | 0 | 0 | 0 | 0 | 465.464 | constrained |
-| `ff_n40C_1v76` | 1.76 | 8.91177 | 0.26722 | 0 | 0 | 0 | 0 | 530.476 | constrained |
-| `ff_n40C_1v95` | 1.95 | 9.15394 | 0.22593 | 0 | 0 | 0 | 0 | 633.764 | constrained |
-| `ss_n40C_1v76` | 1.76 | 8.51824 | 0.55869 | 0 | 0 | 0 | 0 | 256.187 | constrained |
-| `tt_025C_1v80` | 1.80 | 9.0379 | 0.3594 | 0 | 0 | 0 | 0 | 414.173 | constrained |
-| `tt_100C_1v80` | 1.80 | 9.06982 | 0.36708 | 0 | 0 | 0 | 0 | 419.836 | constrained |
+| `ff_100C_1v65` | 1.65 | 9.0921 | 0.29945 | 0 | 0 | 0 | 0 | 586.99 | constrained |
+| `ff_100C_1v95` | 1.95 | 9.34305 | 0.23612 | 0 | 0 | 0 | 0 | 755.178 | constrained |
+| `ff_n40C_1v65` | 1.65 | 8.66551 | 0.3031 | 0 | 0 | 0 | 0 | 533.914 | constrained |
+| `ff_n40C_1v76` | 1.76 | 8.89102 | 0.26735 | 0 | 0 | 0 | 0 | 617.328 | constrained |
+| `ff_n40C_1v95` | 1.95 | 9.13775 | 0.22598 | 0 | 0 | 0 | 0 | 749.625 | constrained |
+| `ss_n40C_1v76` | 1.76 | 8.47012 | 0.55903 | 0 | 0 | 0 | 0 | 288.982 | constrained |
+| `tt_025C_1v80` | 1.80 | 9.0267 | 0.35904 | 0 | 0 | 0 | 0 | 477.812 | constrained |
+| `tt_100C_1v80` | 1.80 | 9.06888 | 0.36639 | 0 | 0 | 0 | 0 | 487.04 | constrained |
 
 ### Per-clock worst paths (in-window corners)
 
@@ -53,68 +53,67 @@ The response reports one worst row per path group without naming the group; the 
 
 | corner | clock | side | worst path | slack (ns) |
 |---|---|---|---|---|
-| `ff_100C_1v65` | `clk` | setup (related) | `u_cap/_844_/Q` -> `_519_/D` | 0.00662 |
-| `ff_100C_1v65` | `hb_rwds_i` | setup (related) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.10244 |
-| `ff_100C_1v65` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2214_/D` | -0.55785 |
-| `ff_100C_1v65` | `hb_rwds_i` | hold (related) | `u_cap/_950_/Q` -> `u_cap/_949_/D` | 0.3874 |
-| `ff_100C_1v65` | `clk` | setup (async) | `u_out/_44_/Q` -> `u_out/_24_/D` | 9.68969 |
-| `ff_100C_1v65` | `hb_rwds_i` | setup (async) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.10244 |
-| `ff_100C_1v65` | `hb_rwds_i` | hold (async) | `u_cap/_939_/Q` -> `u_cap/_943_/D` | 0.29993 |
-| `ff_100C_1v95` | `clk` | setup (related) | `u_cap/_844_/Q` -> `_519_/D` | 2.25563 |
-| `ff_100C_1v95` | `hb_rwds_i` | setup (related) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.35313 |
-| `ff_100C_1v95` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2214_/D` | -0.44937 |
-| `ff_100C_1v95` | `hb_rwds_i` | hold (related) | `u_cap/_950_/Q` -> `u_cap/_949_/D` | 0.314 |
-| `ff_100C_1v95` | `clk` | setup (async) | `u_out/_44_/Q` -> `u_out/_24_/D` | 9.75428 |
-| `ff_100C_1v95` | `hb_rwds_i` | setup (async) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.35313 |
-| `ff_100C_1v95` | `hb_rwds_i` | hold (async) | `u_cap/_939_/Q` -> `u_cap/_943_/D` | 0.2392 |
-| `ff_n40C_1v65` | `clk` | setup (related) | `u_cap/_844_/Q` -> `_519_/D` | -0.67122 |
-| `ff_n40C_1v65` | `hb_rwds_i` | setup (related) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 8.69705 |
-| `ff_n40C_1v65` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2214_/D` | -0.60923 |
-| `ff_n40C_1v65` | `hb_rwds_i` | hold (related) | `u_cap/_950_/Q` -> `u_cap/_949_/D` | 0.39171 |
-| `ff_n40C_1v65` | `clk` | setup (async) | `u_out/_44_/Q` -> `u_out/_24_/D` | 9.67956 |
-| `ff_n40C_1v65` | `hb_rwds_i` | setup (async) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 8.69705 |
-| `ff_n40C_1v65` | `hb_rwds_i` | hold (async) | `u_cap/_939_/Q` -> `u_cap/_943_/D` | 0.30291 |
-| `ff_n40C_1v76` | `clk` | setup (related) | `u_cap/_844_/Q` -> `_519_/D` | 0.88485 |
-| `ff_n40C_1v76` | `hb_rwds_i` | setup (related) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 8.91177 |
-| `ff_n40C_1v76` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2214_/D` | -0.53343 |
-| `ff_n40C_1v76` | `hb_rwds_i` | hold (related) | `u_cap/_950_/Q` -> `u_cap/_949_/D` | 0.35027 |
-| `ff_n40C_1v76` | `clk` | setup (async) | `u_out/_44_/Q` -> `u_out/_24_/D` | 9.72322 |
-| `ff_n40C_1v76` | `hb_rwds_i` | setup (async) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 8.91177 |
-| `ff_n40C_1v76` | `hb_rwds_i` | hold (async) | `u_cap/_939_/Q` -> `u_cap/_943_/D` | 0.26723 |
-| `ff_n40C_1v95` | `clk` | setup (related) | `u_cap/_844_/Q` -> `_519_/D` | 2.60207 |
-| `ff_n40C_1v95` | `hb_rwds_i` | setup (related) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.15394 |
-| `ff_n40C_1v95` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2214_/D` | -0.4472 |
-| `ff_n40C_1v95` | `hb_rwds_i` | hold (related) | `u_cap/_950_/Q` -> `u_cap/_949_/D` | 0.30135 |
-| `ff_n40C_1v95` | `clk` | setup (async) | `u_out/_44_/Q` -> `u_out/_24_/D` | 9.76938 |
-| `ff_n40C_1v95` | `hb_rwds_i` | setup (async) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.15394 |
-| `ff_n40C_1v95` | `hb_rwds_i` | hold (async) | `u_cap/_939_/Q` -> `u_cap/_943_/D` | 0.22593 |
-| `ss_n40C_1v76` | `clk` | setup (related) | `u_cap/_828_/Q` -> `_519_/D` | -6.76799 |
-| `ss_n40C_1v76` | `hb_rwds_i` | setup (related) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 8.51824 |
-| `ss_n40C_1v76` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2214_/D` | -1.069 |
-| `ss_n40C_1v76` | `hb_rwds_i` | hold (related) | `u_cap/_950_/Q` -> `u_cap/_949_/D` | 0.71397 |
-| `ss_n40C_1v76` | `clk` | setup (async) | `u_out/_44_/Q` -> `u_out/_24_/D` | 9.41319 |
-| `ss_n40C_1v76` | `hb_rwds_i` | setup (async) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 8.51824 |
-| `ss_n40C_1v76` | `hb_rwds_i` | hold (async) | `u_cap/_939_/Q` -> `u_cap/_943_/D` | 0.55869 |
-| `tt_025C_1v80` | `clk` | setup (related) | `u_cap/_828_/Q` -> `_519_/D` | -1.5614 |
-| `tt_025C_1v80` | `hb_rwds_i` | setup (related) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.03789 |
-| `tt_025C_1v80` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2214_/D` | -0.67362 |
-| `tt_025C_1v80` | `hb_rwds_i` | hold (related) | `u_cap/_950_/Q` -> `u_cap/_949_/D` | 0.46552 |
-| `tt_025C_1v80` | `clk` | setup (async) | `u_out/_44_/Q` -> `u_out/_24_/D` | 9.63471 |
-| `tt_025C_1v80` | `hb_rwds_i` | setup (async) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.03789 |
-| `tt_025C_1v80` | `hb_rwds_i` | hold (async) | `u_cap/_939_/Q` -> `u_cap/_943_/D` | 0.3594 |
-| `tt_100C_1v80` | `clk` | setup (related) | `u_cap/_844_/Q` -> `_519_/D` | -1.86471 |
-| `tt_100C_1v80` | `hb_rwds_i` | setup (related) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.06982 |
-| `tt_100C_1v80` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2214_/D` | -0.6644 |
-| `tt_100C_1v80` | `hb_rwds_i` | hold (related) | `u_cap/_950_/Q` -> `u_cap/_949_/D` | 0.47579 |
-| `tt_100C_1v80` | `clk` | setup (async) | `u_out/_44_/Q` -> `u_out/_24_/D` | 9.62659 |
-| `tt_100C_1v80` | `hb_rwds_i` | setup (async) | `u_cap/_956_/Q` -> `u_cap/_817_/D` | 9.06982 |
-| `tt_100C_1v80` | `hb_rwds_i` | hold (async) | `u_cap/_939_/Q` -> `u_cap/_943_/D` | 0.36708 |
+| `ff_100C_1v65` | `clk` | setup (related) | `u_cap/_854_/Q` -> `_513_/D` | 0.13618 |
+| `ff_100C_1v65` | `hb_rwds_i` | setup (related) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.0921 |
+| `ff_100C_1v65` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2208_/D` | -0.55683 |
+| `ff_100C_1v65` | `hb_rwds_i` | hold (related) | `u_cap/_944_/Q` -> `u_cap/_920_/DE` | 0.33654 |
+| `ff_100C_1v65` | `clk` | setup (async) | `u_out/_40_/Q` -> `u_out/_20_/D` | 9.69633 |
+| `ff_100C_1v65` | `hb_rwds_i` | setup (async) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.0921 |
+| `ff_100C_1v65` | `hb_rwds_i` | hold (async) | `u_cap/_937_/Q` -> `u_cap/_941_/D` | 0.29945 |
+| `ff_100C_1v95` | `clk` | setup (related) | `u_cap/_854_/Q` -> `_513_/D` | 2.36939 |
+| `ff_100C_1v95` | `hb_rwds_i` | setup (related) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.34305 |
+| `ff_100C_1v95` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2208_/D` | -0.44861 |
+| `ff_100C_1v95` | `hb_rwds_i` | hold (related) | `u_cap/_944_/Q` -> `u_cap/_920_/DE` | 0.23612 |
+| `ff_100C_1v95` | `clk` | setup (async) | `u_out/_40_/Q` -> `u_out/_20_/D` | 9.75967 |
+| `ff_100C_1v95` | `hb_rwds_i` | setup (async) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.34305 |
+| `ff_100C_1v95` | `hb_rwds_i` | hold (async) | `u_cap/_944_/Q` -> `u_cap/_920_/DE` | 0.23612 |
+| `ff_n40C_1v65` | `clk` | setup (related) | `u_cap/_854_/Q` -> `_513_/D` | -0.54873 |
+| `ff_n40C_1v65` | `hb_rwds_i` | setup (related) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 8.66551 |
+| `ff_n40C_1v65` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2208_/D` | -0.60817 |
+| `ff_n40C_1v65` | `hb_rwds_i` | hold (related) | `u_cap/_945_/Q` -> `u_cap/_881_/DE` | 0.38971 |
+| `ff_n40C_1v65` | `clk` | setup (async) | `u_out/_40_/Q` -> `u_out/_20_/D` | 9.68585 |
+| `ff_n40C_1v65` | `hb_rwds_i` | setup (async) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 8.66551 |
+| `ff_n40C_1v65` | `hb_rwds_i` | hold (async) | `u_cap/_937_/Q` -> `u_cap/_941_/D` | 0.3031 |
+| `ff_n40C_1v76` | `clk` | setup (related) | `u_cap/_854_/Q` -> `_513_/D` | 0.99808 |
+| `ff_n40C_1v76` | `hb_rwds_i` | setup (related) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 8.89102 |
+| `ff_n40C_1v76` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2208_/D` | -0.53247 |
+| `ff_n40C_1v76` | `hb_rwds_i` | hold (related) | `u_cap/_946_/Q` -> `u_cap/_920_/DE` | 0.32276 |
+| `ff_n40C_1v76` | `clk` | setup (async) | `u_out/_40_/Q` -> `u_out/_20_/D` | 9.72927 |
+| `ff_n40C_1v76` | `hb_rwds_i` | setup (async) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 8.89102 |
+| `ff_n40C_1v76` | `hb_rwds_i` | hold (async) | `u_cap/_937_/Q` -> `u_cap/_941_/D` | 0.26735 |
+| `ff_n40C_1v95` | `clk` | setup (related) | `u_cap/_854_/Q` -> `_513_/D` | 2.7023 |
+| `ff_n40C_1v95` | `hb_rwds_i` | setup (related) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.13775 |
+| `ff_n40C_1v95` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2208_/D` | -0.44635 |
+| `ff_n40C_1v95` | `hb_rwds_i` | hold (related) | `u_cap/_944_/Q` -> `u_cap/_920_/DE` | 0.24985 |
+| `ff_n40C_1v95` | `clk` | setup (async) | `u_out/_40_/Q` -> `u_out/_20_/D` | 9.77462 |
+| `ff_n40C_1v95` | `hb_rwds_i` | setup (async) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.13775 |
+| `ff_n40C_1v95` | `hb_rwds_i` | hold (async) | `u_cap/_937_/Q` -> `u_cap/_941_/D` | 0.22598 |
+| `ss_n40C_1v76` | `clk` | setup (related) | `u_cap/_854_/Q` -> `_513_/D` | -6.41108 |
+| `ss_n40C_1v76` | `hb_rwds_i` | setup (related) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 8.47012 |
+| `ss_n40C_1v76` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2208_/D` | -1.06793 |
+| `ss_n40C_1v76` | `hb_rwds_i` | hold (related) | `u_cap/_945_/Q` -> `u_cap/_881_/DE` | 0.63411 |
+| `ss_n40C_1v76` | `clk` | setup (async) | `u_out/_40_/Q` -> `u_out/_20_/D` | 9.42243 |
+| `ss_n40C_1v76` | `hb_rwds_i` | setup (async) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 8.47012 |
+| `ss_n40C_1v76` | `hb_rwds_i` | hold (async) | `u_cap/_937_/Q` -> `u_cap/_941_/D` | 0.55903 |
+| `tt_025C_1v80` | `clk` | setup (related) | `u_cap/_854_/Q` -> `_513_/D` | -1.34216 |
+| `tt_025C_1v80` | `hb_rwds_i` | setup (related) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.0267 |
+| `tt_025C_1v80` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2208_/D` | -0.67265 |
+| `tt_025C_1v80` | `hb_rwds_i` | hold (related) | `u_cap/_944_/Q` -> `u_cap/_920_/DE` | 0.38482 |
+| `tt_025C_1v80` | `clk` | setup (async) | `u_out/_40_/Q` -> `u_out/_20_/D` | 9.6418 |
+| `tt_025C_1v80` | `hb_rwds_i` | setup (async) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.0267 |
+| `tt_025C_1v80` | `hb_rwds_i` | hold (async) | `u_cap/_937_/Q` -> `u_cap/_941_/D` | 0.35904 |
+| `tt_100C_1v80` | `clk` | setup (related) | `u_cap/_854_/Q` -> `_513_/D` | -1.64412 |
+| `tt_100C_1v80` | `hb_rwds_i` | setup (related) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.06888 |
+| `tt_100C_1v80` | `clk` | hold (related) | `hb_rwds_i` -> `u_fsm/_2208_/D` | -0.66344 |
+| `tt_100C_1v80` | `hb_rwds_i` | hold (related) | `u_cap/_944_/Q` -> `u_cap/_920_/DE` | 0.38534 |
+| `tt_100C_1v80` | `clk` | setup (async) | `u_out/_40_/Q` -> `u_out/_20_/D` | 9.63396 |
+| `tt_100C_1v80` | `hb_rwds_i` | setup (async) | `u_cap/_952_/Q` -> `u_cap/_925_/D` | 9.06888 |
+| `tt_100C_1v80` | `hb_rwds_i` | hold (async) | `u_cap/_937_/Q` -> `u_cap/_941_/D` | 0.36639 |
 
 ## Findings (negative in-window slack)
 
-- **hold -1.069 ns worst** (at `ss_n40C_1v76`), `hb_rwds_i` -> `u_fsm/_2214_/D` -- related reading at `ff_100C_1v65` (-0.55785), `ff_100C_1v95` (-0.44937), `ff_n40C_1v65` (-0.60923), `ff_n40C_1v76` (-0.53343), `ff_n40C_1v95` (-0.4472), `ss_n40C_1v76` (-1.069), `tt_025C_1v80` (-0.67362), `tt_100C_1v80` (-0.6644). Design-iteration issue: #185.
-- **setup -6.76799 ns worst** (at `ss_n40C_1v76`), `u_cap/_828_/Q` -> `_519_/D` -- related reading at `ss_n40C_1v76` (-6.76799), `tt_025C_1v80` (-1.5614). Design-iteration issue: #184.
-- **setup -1.86471 ns worst** (at `tt_100C_1v80`), `u_cap/_844_/Q` -> `_519_/D` -- related reading at `ff_n40C_1v65` (-0.67122), `tt_100C_1v80` (-1.86471). Design-iteration issue: #184.
+- **hold -1.06793 ns worst** (at `ss_n40C_1v76`), `hb_rwds_i` -> `u_fsm/_2208_/D` -- related reading at `ff_100C_1v65` (-0.55683), `ff_100C_1v95` (-0.44861), `ff_n40C_1v65` (-0.60817), `ff_n40C_1v76` (-0.53247), `ff_n40C_1v95` (-0.44635), `ss_n40C_1v76` (-1.06793), `tt_025C_1v80` (-0.67265), `tt_100C_1v80` (-0.66344). Design-iteration issue: no design-iteration issue filed yet.
+- **setup -6.41108 ns worst** (at `ss_n40C_1v76`), `u_cap/_854_/Q` -> `_513_/D` -- related reading at `ff_n40C_1v65` (-0.54873), `ss_n40C_1v76` (-6.41108), `tt_025C_1v80` (-1.34216), `tt_100C_1v80` (-1.64412). Design-iteration issue: no design-iteration issue filed yet.
 
 **Width.** The bullets above name only the *worst row per path group*; the response's per-corner counts (the `viol. endpoints` / `TNS` columns of the tables above) show the setup side is much wider than the named paths. Under the related reading the nominal corners carry tens of violating setup endpoints, not two. **Which endpoints they are is not measured here**: `worst_paths_by_group` is worst-per-group only and the pinned klt emits no violating-endpoint list (klayout-tools#7418). That they are all cross-domain paths into one capture bus is a **hypothesis** (the count is of the order of a 32-bit register bus), not a result of this record.
 
@@ -126,27 +125,27 @@ The PDK ships liberty at supplies decision 0004's window excludes. These 8 corne
 
 | corner | supply (V) | worst setup (ns) | worst hold (ns) | setup viol. endpoints | setup TNS (ns) | hold viol. endpoints | hold TNS (ns) | fmax (MHz) | status |
 |---|---|---|---|---|---|---|---|---|---|
-| `ff_n40C_1v56` | 1.56 | -2.48384 | -0.69422 | 36 | -71.8109 | 1 | -0.69422 | 409.841 | constrained |
-| `ss_100C_1v40` | 1.40 | -25.7613 | -1.70745 | 36 | -869.649 | 1 | -1.70745 | 162.284 | constrained |
-| `ss_100C_1v60` | 1.60 | -13.9717 | -1.21829 | 36 | -462.503 | 1 | -1.21829 | 227.062 | constrained |
-| `ss_n40C_1v28` | 1.28 | -73.0595 | -4.27708 | 271 | -4828.86 | 1 | -4.27708 | 65.513 | constrained |
-| `ss_n40C_1v35` | 1.35 | -46.6379 | -3.05922 | 168 | -2137.15 | 1 | -3.05922 | 99.0636 | constrained |
-| `ss_n40C_1v40` | 1.40 | -35.3624 | -2.50072 | 93 | -1284.87 | 1 | -2.50072 | 118.723 | constrained |
-| `ss_n40C_1v44` | 1.44 | -28.7733 | -2.1782 | 36 | -963.438 | 1 | -2.1782 | 124.029 | constrained |
-| `ss_n40C_1v60` | 1.60 | -13.8019 | -1.42909 | 36 | -450.578 | 1 | -1.42909 | 200.308 | constrained |
+| `ff_n40C_1v56` | 1.56 | -2.35051 | -0.69341 | 36 | -69.8521 | 1 | -0.69341 | 464.105 | constrained |
+| `ss_100C_1v40` | 1.40 | -25.1502 | -1.70612 | 36 | -863.233 | 1 | -1.70612 | 170.646 | constrained |
+| `ss_100C_1v60` | 1.60 | -13.5462 | -1.21652 | 36 | -457.656 | 1 | -1.21652 | 244.473 | constrained |
+| `ss_n40C_1v28` | 1.28 | -71.642 | -4.27381 | 272 | -5041.96 | 1 | -4.27381 | 73.9403 | constrained |
+| `ss_n40C_1v35` | 1.35 | -45.5213 | -3.05626 | 190 | -2092.8 | 1 | -3.05626 | 100.707 | constrained |
+| `ss_n40C_1v40` | 1.40 | -34.4113 | -2.49663 | 59 | -1203.56 | 1 | -2.49663 | 121.112 | constrained |
+| `ss_n40C_1v44` | 1.44 | -27.9283 | -2.17361 | 36 | -958.746 | 1 | -2.17361 | 140.186 | constrained |
+| `ss_n40C_1v60` | 1.60 | -13.2934 | -1.427 | 36 | -446.931 | 1 | -1.427 | 211.512 | constrained |
 
 **Asynchronous-clock-groups reading:**
 
 | corner | supply (V) | worst setup (ns) | worst hold (ns) | setup viol. endpoints | setup TNS (ns) | hold viol. endpoints | hold TNS (ns) | fmax (MHz) | status |
 |---|---|---|---|---|---|---|---|---|---|
-| `ff_n40C_1v56` | 1.56 | 8.44999 | 0.34168 | 0 | 0 | 0 | 0 | 409.841 | constrained |
-| `ss_100C_1v40` | 1.40 | 4.63834 | 1.05469 | 0 | 0 | 0 | 0 | 162.284 | constrained |
-| `ss_100C_1v60` | 1.60 | 8.44111 | 0.73147 | 0 | 0 | 0 | 0 | 227.062 | constrained |
-| `ss_n40C_1v28` | 1.28 | -23.1896 | 2.13478 | 267 | -2634.08 | 0 | 0 | 65.513 | constrained |
-| `ss_n40C_1v35` | 1.35 | -9.18471 | 1.56669 | 132 | -560.731 | 0 | 0 | 99.0636 | constrained |
-| `ss_n40C_1v40` | 1.40 | -3.35421 | 1.29678 | 57 | -95.39 | 0 | 0 | 118.723 | constrained |
-| `ss_n40C_1v44` | 1.44 | 0.01228 | 1.13497 | 0 | 0 | 0 | 0 | 124.029 | constrained |
-| `ss_n40C_1v60` | 1.60 | 7.71156 | 0.75191 | 0 | 0 | 0 | 0 | 200.308 | constrained |
+| `ff_n40C_1v56` | 1.56 | 8.40534 | 0.34194 | 0 | 0 | 0 | 0 | 464.105 | constrained |
+| `ss_100C_1v40` | 1.40 | 4.4763 | 1.05527 | 0 | 0 | 0 | 0 | 170.646 | constrained |
+| `ss_100C_1v60` | 1.60 | 8.41951 | 0.73153 | 0 | 0 | 0 | 0 | 244.473 | constrained |
+| `ss_n40C_1v28` | 1.28 | -19.9096 | 2.14307 | 268 | -2669.57 | 0 | 0 | 73.9403 | constrained |
+| `ss_n40C_1v35` | 1.35 | -6.79054 | 1.57219 | 154 | -521.519 | 0 | 0 | 100.707 | constrained |
+| `ss_n40C_1v40` | 1.40 | -1.6921 | 1.30086 | 23 | -18.6818 | 0 | 0 | 121.112 | constrained |
+| `ss_n40C_1v44` | 1.44 | 1.28458 | 1.13736 | 0 | 0 | 0 | 0 | 140.186 | constrained |
+| `ss_n40C_1v60` | 1.60 | 7.94254 | 0.75316 | 0 | 0 | 0 | 0 | 211.512 | constrained |
 
 ## What was not timed
 
@@ -158,7 +157,7 @@ The PDK ships liberty at supplies decision 0004's window excludes. These 8 corne
 
 ### SPEF annotation gaps
 
-The SPEF names 2379 of 2397 design nets; `annotation_complete` is `false`. The response's `design_nets_missing_sample` names all 18 uncorrelated nets: `VDD`, `u_fsm/_0955_`, `u_fsm/_0956_`, `u_fsm/_0957_`, `u_fsm/_0958_`, `u_fsm/_0959_`, `u_fsm/_0960_`, `u_fsm/_0961_`, `u_fsm/_0962_`, `u_fsm/_0963_`, `u_fsm/_0964_`, `u_fsm/_0965_`, `u_fsm/_0966_`, `u_fsm/_0967_`, `u_fsm/_0968_`, `u_fsm/_0969_`, `u_fsm/_0970_`, `u_fsm/_0971_`. Inspected against the committed DEF and routed netlist, the class is: `VDD` (a power net, which a signal SPEF does not extract) and 17 nets that are each the output of a `sky130_fd_sc_hd__conb_1` constant tie cell driving **no other pin** (e.g. `u_fsm/_0955_` is `u_fsm/_2216_`'s `HI` and nothing else) -- unrouted, unextracted, on no timed path. That they still force `annotation_complete: false` is klayout-tools#7367. Separately, `read_spef` discarded 1043 records with STA-1650/1648 warnings: every backslash-escaped bus-bracket net name (`clknet_*dly[N]`, `u_cap/mem[N][M]`, ...) is rejected by the reader while klt's own correlation un-escapes it, so those nets' parasitics -- including the CK delay-chain clock nets -- are not in the timing: klayout-tools#7401. The slack numbers above are real-parasitics only to that extent; DEF/SPEF hashes in this note's header pin the inputs.
+The SPEF names 2376 of 2394 design nets; `annotation_complete` is `false`. The response's `design_nets_missing_sample` names all 18 uncorrelated nets: `VDD`, `u_fsm/_0952_`, `u_fsm/_0953_`, `u_fsm/_0954_`, `u_fsm/_0955_`, `u_fsm/_0956_`, `u_fsm/_0957_`, `u_fsm/_0958_`, `u_fsm/_0959_`, `u_fsm/_0960_`, `u_fsm/_0961_`, `u_fsm/_0962_`, `u_fsm/_0963_`, `u_fsm/_0964_`, `u_fsm/_0965_`, `u_fsm/_0966_`, `u_fsm/_0967_`, `u_fsm/_0968_`. Inspected against the committed DEF and routed netlist, the class is: `VDD` (a power net, which a signal SPEF does not extract) and 17 nets that are each the output of a `sky130_fd_sc_hd__conb_1` constant tie cell driving **no other pin** (e.g. `u_fsm/_0955_` is `u_fsm/_2216_`'s `HI` and nothing else) -- unrouted, unextracted, on no timed path. That they still force `annotation_complete: false` is klayout-tools#7367. Separately, `read_spef` discarded 1043 records with STA-1650/1648 warnings: every backslash-escaped bus-bracket net name (`clknet_*dly[N]`, `u_cap/mem[N][M]`, ...) is rejected by the reader while klt's own correlation un-escapes it, so those nets' parasitics -- including the CK delay-chain clock nets -- are not in the timing: klayout-tools#7401. The slack numbers above are real-parasitics only to that extent; DEF/SPEF hashes in this note's header pin the inputs.
 
 ## What this does not prove
 
@@ -166,4 +165,4 @@ This is the **post-route, all-core, strobe-clocked** timing half of what T1 item
 
 Also not here: a settled strobe-domain modelling choice (#2, C4); the SDF-annotated bench run (#171); max-transition/max-capacitance repair (#173, open -- the DEF/SPEF may regenerate under it, and the freshness gate will catch that); any claim about 100 MHz.
 
-<!-- sta-postroute-inputs def=sha256:cf7eb6c5021763aec3d753425386284d5fe0bfdc5c83df9c19edf1540df8be4d spef=sha256:f8d72e9d22153d8c6cdc0294f13db74bfde863888e9c39f90878bfc491c84117 request=sha256:bd55bccbb25afc29d7b260fec3ccdd598c1d7cb7d91b209323e1db061250763a request-async=sha256:eb626c14984b28ecc5543cfeaaa787926fb1e2aa6012dbb1b3dbab69c16325ae -->
+<!-- sta-postroute-inputs def=sha256:146c9cc2eb2ca147db8a9598b2ec7e330f83c3605cc7e90428313fa3ca80c8d8 spef=sha256:4b3956e13959fa2dbebfc32eaefcc349b001530fe15a0828b667903b04d935a9 request=sha256:bd55bccbb25afc29d7b260fec3ccdd598c1d7cb7d91b209323e1db061250763a request-async=sha256:eb626c14984b28ecc5543cfeaaa787926fb1e2aa6012dbb1b3dbab69c16325ae -->

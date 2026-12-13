@@ -2111,6 +2111,7 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
 
         sb = baseline_doc["controller_only"]["functional_verification"]["cross_row_scoreboard"]["post_route_sdf_entry"]
         sdf_report_raw = json.loads((baseline_root / SDF_REPORT).read_text(encoding="utf-8"))
+        gl_report_raw = json.loads((baseline_root / GL_REPORT).read_text(encoding="utf-8"))
         sdf_checksums_raw = json.loads((baseline_root / SDF_CHECKSUMS).read_text(encoding="utf-8"))
         traced = sdf_report_raw["tests"][sb["test_index"]]
         assert traced["name"] == "random_traffic_scoreboard"
@@ -2121,8 +2122,9 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         assert sha256_file(baseline_root / SDF_REPORT) == sb["report_sha256"]
         sdf_blk = baseline_doc["controller_only"]["functional_verification"]["post_route_sdf"]
         assert sdf_blk["verdict"] == "fail"
-        assert sdf_blk["counts"]["failed_count"] == 39
-        assert sdf_blk["counts"]["passed_count"] == 4
+        assert sdf_blk["counts"]["failed_count"] == sdf_report_raw["failed_count"]
+        assert sdf_blk["counts"]["passed_count"] == sdf_report_raw["passed_count"]
+        assert sdf_blk["counts"]["test_count"] == len(sdf_report_raw["tests"])
         assert sdf_blk["annotation"]["partial"] is True
         assert sdf_blk["offline_freshness_check"]["status"] == "pass"
         assert sdf_blk["condition"]["ck_sampling_offset"] == {
@@ -2130,7 +2132,7 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
             "source_entry": "environment.env.HRBENCH_SAMPLE_NS",
         }
         gl_blk = baseline_doc["controller_only"]["functional_verification"]["pre_layout_gl_zero_delay"]
-        assert gl_blk["verdict"] == "pass" and gl_blk["counts"]["passed_count"] == 43
+        assert gl_blk["verdict"] == "pass" and gl_blk["counts"]["passed_count"] == len(gl_report_raw["tests"])
         passed += 1
 
         missing_corner_root = tmp_path / "missing-corner-related"
@@ -2374,7 +2376,7 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
             sampling = sdf["condition"]["ck_sampling_offset"]
             assert sampling["value"] == expected_offset
             assert sampling["status"] == ("unresolved" if expected_offset is None else "recorded")
-            assert sdf["counts"]["failed_count"] == 39 and sdf["annotation"]["partial"] is True
+            assert sdf["counts"]["failed_count"] == sdf_report_raw["failed_count"] and sdf["annotation"]["partial"] is True
             passed += 1
 
         routed_sta = load_json(baseline_root, STA_PR_REC)
