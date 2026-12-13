@@ -30,7 +30,10 @@ Interface assumptions (public definition, restated so a reviewer can check):
   * Initial latency starts when CA[23:16] is captured on the second falling
     CK edge. The final CA word consumes one of those clocks. Register writes
     transfer data immediately after CA. Register reads and memory accesses
-    use the configured base count, doubled when RWDS is high during CA.
+    use a base count of 3–16 clocks, doubled when RWDS is high during CA.
+    See the “Initial latency count” row in ``spec/device-model-params.md``
+    (§3.2 p. 12 and §5.2, Table 5.3 pp. 18–19). For the first-data edge,
+    #257 follows Rev. *H figures 9.4–9.5 and 9.7–9.8 pending ratification in #2.
   * Read data is edge-aligned with RWDS (RWDS high on the first byte of each
     word). Write data is centre-aligned; RWDS high on a write byte masks it
     (memory space only).

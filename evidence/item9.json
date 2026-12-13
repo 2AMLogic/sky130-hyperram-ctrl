@@ -143,7 +143,7 @@
         "role": "testbench",
         "path": "verification/hyperram_model/model.py",
         "passed": true,
-        "content_hash": "sha256:348e152f094905d0484a5a3db8960b910deec75a7720b457aeb7230081c4afa4"
+        "content_hash": "sha256:fadae820071e19118212f33fb7eb08c3a23c7fb407b1247161242ee4ce42c2fa"
       },
       {
         "check": "present",
