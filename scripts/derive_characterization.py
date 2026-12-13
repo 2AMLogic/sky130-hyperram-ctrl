@@ -1219,18 +1219,53 @@ def parse_compared_commit(spec_text: str, spec_rel: str, prose: str) -> str:
     return m.group(1)
 
 
+GAP_FILING_SECTION_RE = r"^##\s+Gap filings?\s*$(.*?)(?=^##\s|\Z)"
+CONFLICT_HEADING_RE = r"^###\s+(C\d+)\b"
+
+
+def spec_gap_filings(spec_text: str, spec_rel: str, sibling_repo: str) -> list:
+    section = re.search(GAP_FILING_SECTION_RE, spec_text, re.MULTILINE | re.DOTALL)
+    if not section:
+        raise CharacterizationError(f"cannot locate the gap filing section (## Gap filing) of {spec_rel}")
+    return sorted(set(re.findall(rf"{re.escape(sibling_repo)}#\d+", section.group(1))))
+
+
+def reconcile_spec_list(listed: list, declared: list, spec_rel: str, field: str, source: str) -> None:
+    if sorted(listed) != sorted(declared):
+        raise CharacterizationError(
+            f"{field} {sorted(listed)} disagree with {source} of {spec_rel}, which declares {sorted(declared)}"
+        )
+
+
 def extract_interface_comparisons(root: Path) -> dict:
     clk_txt = (root / CLOCK_IF_PATH).read_text(encoding="utf-8")
     pad_txt = (root / PAD_IF_PATH).read_text(encoding="utf-8")
     clk_commit = parse_compared_commit(clk_txt, CLOCK_IF_PATH, r"2AMLogic/sky130-pll` commit\s+`([0-9a-f]{40})`")
     pad_commit = parse_compared_commit(pad_txt, PAD_IF_PATH, r"2AMLogic/sky130-io-ring` at commit\s+`([0-9a-f]{40})`")
+    clock_gaps = ["2AMLogic/sky130-pll#332", "2AMLogic/sky130-pll#232"]
+    pad_gaps = ["2AMLogic/sky130-io-ring#7"]
+    pad_conflicts = ["C1 (slew rate vs GE.3)", "C2 (3.3 V +10% = 3.63 V vs device 3.60 V max)"]
+    for gaps, spec_text, spec_rel, sibling_repo in (
+        (clock_gaps, clk_txt, CLOCK_IF_PATH, "2AMLogic/sky130-pll"),
+        (pad_gaps, pad_txt, PAD_IF_PATH, "2AMLogic/sky130-io-ring"),
+    ):
+        reconcile_spec_list(
+            gaps, spec_gap_filings(spec_text, spec_rel, sibling_repo), spec_rel, "open_gaps", "the gap filing section"
+        )
+    reconcile_spec_list(
+        [conflict.split(" ", 1)[0] for conflict in pad_conflicts],
+        re.findall(CONFLICT_HEADING_RE, pad_txt, re.MULTILINE),
+        PAD_IF_PATH,
+        "open_conflicts",
+        "the conflict headings",
+    )
     return {
         "clock_interface": {
             "source_path": CLOCK_IF_PATH,
             "source_sha256": sha256_file(root / CLOCK_IF_PATH),
             "sibling_repo": "2AMLogic/sky130-pll",
             "compared_commit": clk_commit,
-            "open_gaps": ["2AMLogic/sky130-pll#332", "2AMLogic/sky130-pll#232"],
+            "open_gaps": clock_gaps,
             "status": "draft_with_open_gaps",
         },
         "pad_interface": {
@@ -1238,8 +1273,8 @@ def extract_interface_comparisons(root: Path) -> dict:
             "source_sha256": sha256_file(root / PAD_IF_PATH),
             "sibling_repo": "2AMLogic/sky130-io-ring",
             "compared_commit": pad_commit,
-            "open_gaps": ["2AMLogic/sky130-io-ring#7"],
-            "open_conflicts": ["C1 (slew rate vs GE.3)", "C2 (3.3 V +10% = 3.63 V vs device 3.60 V max)"],
+            "open_gaps": pad_gaps,
+            "open_conflicts": pad_conflicts,
             "status": "draft_with_open_gaps_and_conflicts",
         },
     }
@@ -2361,6 +2396,20 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
             spec_path.write_text(text.replace(prose, prose.replace("` ", "`, ", 1)), encoding="utf-8")
             expect_error(reworded_root, rel, "compared commit")
             passed += 1
+
+        unbound_root = tmp_path / "unbound-interface-lists"
+        for rel, old, new, diagnostic in (
+            (CLOCK_IF_PATH, "`2AMLogic/sky130-pll#232`", "`2AMLogic/sky130-pll#999`", "open_gaps"),
+            (PAD_IF_PATH, "## Gap filing\n", "## Gap filing\n\n`2AMLogic/sky130-io-ring#12` — a new filing.\n", "open_gaps"),
+            (PAD_IF_PATH, "### C2 — ", "### K2 — ", "open_conflicts"),
+        ):
+            _stage_fixture(repo_root, unbound_root)
+            spec_path = unbound_root / rel
+            text = spec_path.read_text(encoding="utf-8")
+            assert text.count(old) == 1, old
+            spec_path.write_text(text.replace(old, new), encoding="utf-8")
+            expect_error(unbound_root, rel, diagnostic)
+        passed += 1
 
         electrical_root = tmp_path / "electrical-coverage"
         _stage_fixture(repo_root, electrical_root)
