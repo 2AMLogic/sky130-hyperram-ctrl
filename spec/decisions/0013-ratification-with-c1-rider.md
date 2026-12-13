@@ -32,7 +32,7 @@ issue #2):
 
 1. **The target spec is ratified**: [../target-spec.md](../target-spec.md)
    rows 1–20, the interface files its [index](../README.md) names, and decision
-   records 0001–0012 and 0014–0017. This record governs the merge.
+   records 0001–0012 and 0014–0018. This record governs the merge.
 2. **C2, C3 and C4 are settled** by 0010, 0011 and 0012, each from the evidence
    already in the draft, as the ruling directs.
 3. **C1 is the single named rider.** Its scope is set out below.
@@ -56,8 +56,8 @@ corner. The write-up is
 
 - **What it conditions.** Any claim that consumes a device AC timing. In
   [../target-spec.md](../target-spec.md) that covers rows **1, 11, 12, 14
-  and 19**, and the **pin-level proof of row 10**. These proofs depend on C1.
-  Row 10's functional check of latency selection can run while C1 is open.
+  and 19**, and the **pin-level proofs of rows 6 and 10**. The functional
+  checks of write masking and latency selection can run while C1 is open.
 - **How it closes.** The 50 MHz target requires the slew evidence below,
   passing write setup and hold at 50 MHz, and a passing CS#-referenced
   RWDS indication check (H3) at **both 25 and 50 MHz**. If write timing

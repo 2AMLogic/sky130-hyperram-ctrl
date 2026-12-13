@@ -2,7 +2,7 @@
 
 Status: ratified on merge under the reviewer keys with the
 [target spec](../target-spec.md). Defines the transaction budget for
-rows 4, 9 and 10 on [0011's Industrial Plus basis](0011-tcsm-thermal-basis.md).
+rows 4, 5, 9 and 10 on [0011's Industrial Plus basis](0011-tcsm-thermal-basis.md).
 
 ## Decision
 
@@ -53,6 +53,26 @@ Budget each permitted pause in the same CS#-low interval, including pauses
 before the first host beat completes. Splitting a burst starts a fresh CA
 and latency interval and still requires a whole beat to fit.
 
+### Write length in the CS#-low budget
+
+The device provides no backpressure during memory-write data. As part of
+board qualification, cite the selected device's guaranteed write-length
+limit in 16-bit device words for the configured mode, address range, rate
+and operating conditions. Use the applicable bound at each starting address
+when the limit varies by boundary. Count both device words of each 32-bit
+host beat, including byte-masked data.
+[HyperBus Rev. \*H, §3.3, printed p. 14](../device-model-params.md#source-and-provenance)
+
+Each physical memory-write burst, including each reissue, must satisfy
+both the device word limit and the full CS#-low budget. The word limit can
+bind before the timer. An integration may enforce the cap through a
+controller limit, a timing configuration proven to enforce the cap across
+all allowed latency cases, or a host that guarantees bounded requests
+without controller coalescing across their boundaries. Exclude a
+configuration from v1 memory writes if the device's bound is undocumented,
+if a complete host beat cannot fit, or if the integration cannot guarantee
+both limits for every allowed request.
+
 ## Pin reference for the first byte
 
 Number both edges of CK at the device, starting with the first rising edge
@@ -97,6 +117,17 @@ permitted spacing. Check the first-data edge, payload order, one host
 completion per beat, status and every device-pin CS# pulse, including the
 last pulse. Apply the same pulse and completion checks to write bursts
 and their reissues.
+
+For writes, verify the shortest allowed effective latency and the longest
+CS#-low pulse allowed by the configuration. Exercise a host transfer longer
+than the device word cap in a case where the cap binds before the timer.
+For each split, decode CA and count data words at the device for every
+CS# pulse. Check the resumed address, ordered payload and masks, and
+exactly one ordered ACK for each accepted host beat across all splits.
+Apply the same checks if the qualified host is responsible for splitting
+the transfer. A configuration that cannot demonstrate this split when
+required is excluded as above.
+
 Qualify a configuration for use only after both directions pass. At 25 MHz,
 include the adjacent count 8 when testing the count-9 target.
 Grade the zero-latency CR0 transfer separately under
@@ -120,6 +151,16 @@ during CA and edge 17 with doubled latency. A matching readback can pass
 with this shared two-clock error. Earlier nominal one-beat measurements
 with this model are retained below. All four write pulses include early
 data, so their durations alone cannot qualify the configurations.
+
+In a zero-delay Icarus probe at 50 MHz, base count 6 and `cfg_tcsm = 47`,
+40 consecutive host writes split into 38, 38 and 4 device words. The CS#-low
+pulses were 920, 920 and 240 ns. With an illustrative cap of 32 device words,
+the first two bursts exceed the cap. Splitting the host transfer into
+16, 16 and 8 beats with a CS# release between requests produced 32, 32 and
+16 device words in 800, 800 and 480 ns. Both runs returned 40 ACKs and
+preserved addresses and masked payload. The probe uses the model's
+early-data timing. Qualification requires the pin reference above and the
+selected device's documented limit.
 
 | Rate and base count, doubled latency | Write CS# low | Read CS# low |
 |---|---:|---:|

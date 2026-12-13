@@ -127,13 +127,15 @@ Ask io-ring#7 for the **minimum achieved rise and fall slew** at the selected
 drive setting and real load for DQ, write RWDS, CK and CS#, with the limiting
 corners and waveforms. Check the applicable floor on each pin. A below-floor
 CS# waveform requires a characterized CS#-to-RWDS bound for row 10.
+For row 6, use a clock-to-RWDS release bound for the actual final falling
+CA clock waveform and RWDS load.
 [C1 acceptance criteria](decisions/0014-ratification-review-clarifications.md)
 
 **Status: open.** C1 is the single named rider of the ratified spec (decision
 [0013](decisions/0013-ratification-with-c1-rider.md)). Target-spec rows 1, 11, 12,
-14 and 19 and the pin-level proof of row 10 depend on C1. The row 10 functional
-check runs independently. #98 has
-since closed with the finding that the pad liberty gives delay arcs but no
+14 and 19 and the pin-level proofs of rows 6 and 10 depend on C1. The
+functional checks of write masking and latency selection run independently.
+#98 closed with the finding that the pad liberty gives delay arcs but no
 fast-corner figure at this voltage class, so liberty alone cannot close C1;
 the loaded-pad measurements determine which acceptance case applies.
 

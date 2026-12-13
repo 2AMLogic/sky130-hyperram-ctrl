@@ -246,9 +246,10 @@ mismatch is the other lever, filed on the sibling.
 ## 3. C1 acceptance
 
 Rows **1, 11, 12, 14 and 19** depend on device AC timings and are conditional
-on C1. **Row 10's pin proof (H3) is also conditional on C1** because tDSV is
-measured from CS# falling at the device. The functional check of latency
-selection can run while C1 is open.
+on C1. **The pin proofs of rows 6 and 10 are also conditional on C1**. Row 6
+uses the clock-to-RWDS release bound for the loaded handoff and row 10 (H3)
+uses tDSV from CS# falling at the device. The functional checks of write
+masking and latency selection can run while C1 is open.
 
 **Required pad evidence.** For each driven DQ, write RWDS, single-ended CK
 and CS#, characterize both output transitions at the selected drive setting
@@ -282,9 +283,11 @@ limits at different corners and cannot establish the achieved minima.
    in the DQ checks. For below-floor CS#, obtain
    a device CS#-to-RWDS bound that covers the measured falling waveform.
    Run H3 at both rates using the later of 12 ns and that bound, with the
-   corresponding CS# timing reference. Record the characterization and timing
-   results for the operator decision. Missing slew or receiver evidence keeps
-   C1 open.
+   corresponding CS# timing reference. For row 6, obtain a clock-to-RWDS
+   release bound that covers the actual final falling CA clock waveform
+   and RWDS load when the source's AC conditions do not apply. Record the
+   characterization and timing results for the operator decision. Missing
+   slew or receiver evidence keeps C1 open.
 3. **Timing miss.** Evaluate the 25 MHz fallback or request a pad change
    from io-ring and record the choice in a new decision record. The same
    slew evidence is required at either rate.
@@ -296,6 +299,9 @@ for every DQ lane and the write mask at the device across all 75 pad corners.
 If write timing passes only at 25 MHz, record C1 as satisfied for the
 fallback. The rider stays open for the 50 MHz target until write setup
 and hold also pass at 50 MHz. Each row still requires its own proof.
+Apply the same slew case to the
+[row 6 loaded-pin handoff](../target-spec.md#row-6-memory-write-rwds)
+at each rate being qualified.
 [Write-phase budget](../clock-phase-requirement.md)
 
 ## 4. Board supply and reset requirements

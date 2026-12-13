@@ -35,10 +35,10 @@ corners. Until the pad is characterized (`2AMLogic/sky130-io-ring#7`),
 every claim that consumes a device AC timing
 rests on an assumption this spec has not met. Target-spec rows 1, 11, 12, 14 and
 19 require C1 evidence at the claimed rate. A 25 MHz fallback pass leaves
-C1 open for the 50 MHz target. Row 10's pin-level
-proof is also conditional on C1. Its functional latency-selection check can
-run independently. See [pad-interface.md](pad-interface.md) and decision
-[0013](decisions/0013-ratification-with-c1-rider.md).
+C1 open for the 50 MHz target. The pin-level proofs of rows 6 and 10 are
+also conditional on C1. The functional checks of write masking and latency
+selection can run independently. See [pad-interface.md](pad-interface.md)
+and decision [0013](decisions/0013-ratification-with-c1-rider.md).
 
 The power-up sequencing consequence in [pad-interface.md](pad-interface.md) is
 not a rider; it is settled as a board requirement by decision

@@ -20,8 +20,8 @@ parameters chosen for functional coverage, not the sourced values in
 met: each row is met by its proof at its corners. Rows 1, 11, 12, 14 and 19 are
 conditional on rider C1 at the claimed rate. A 25 MHz fallback pass leaves
 C1 open for the 50 MHz target (decision 0013). Row 1 depends on C1 because
-its pin SPICE consumes the device AC timings. The
-pin-level proof of row 10 also depends on C1. Decision
+its pin SPICE consumes the device AC timings. The pin-level proofs of rows
+6 and 10 also depend on C1. Decision
 [0014](decisions/0014-ratification-review-clarifications.md) defines that
 proof and the grading rules for strobe-domain timing.
 
@@ -58,8 +58,8 @@ written analysis.
 | 2 | I/O voltage class | 3.3 V-class I/O (decision 0002, amended by [0010](decisions/0010-io-supply-window-bounded-by-device-vccq.md)) | — | 1.8 V-class devices | REV of pad cells vs [pad-interface.md](pad-interface.md) | I/O supply 2.97–3.60 V (decision 0010) |
 | 3 | Command/address | 48-bit CA over 3 CK cycles (6 bytes, DDR) | same | same | CT checks the six byte values. Row 19 grades their timing at the device | n/a (functional) |
 | 4 | Latency | reads and memory-space writes use configurable base counts 3–16 at 50 MHz, with variable or fixed doubled latency (row 10). Counts 3 and 16 remain open implementation gaps ([0017](decisions/0017-latency-within-cs-low-budget.md)) | fixed doubled latency at 25 MHz. Both modes target base counts 3–9. The doubled count-9 read currently exceeds the row 9 budget | same mode choices and rate limits | CT across the configuration range. Check first read launch and write sample from CA1 (0017), and the full row 9 pulse at each rate | functional + STA at 25/50 MHz |
-| 5 | Bursts | linear, any length up to the CS-low limit | single word | wrapped bursts | CT | functional |
-| 6 | Write mask | after device release, controller drives a low RWDS preamble before initial latency ends, then the mask for each memory-write byte | whole-word memory writes with the same preamble | same | CT and [memory-write pin check](#row-6-memory-write-rwds) | functional |
+| 5 | Bursts | linear, within the CS#-low limit and, for memory writes, the selected device's qualified word limit on each physical burst including each reissue | single word | wrapped bursts | CT and [device write-length qualification](decisions/0017-latency-within-cs-low-budget.md#write-length-in-the-cs-low-budget) | functional + clock-period corners for the burst budget |
+| 6 | Write mask | after device release, controller drives a low RWDS preamble before initial latency ends, then the mask for each memory-write byte | whole-word memory writes with the same preamble | same | CT for mask behavior and [loaded-pin RWDS handoff and mask timing](#row-6-memory-write-rwds) under C1 | functional and all 75 pad corners at each claimed rate |
 | 7 | Register space | read ID0 and read/write CR0 via the CA address-space bit. Write CR0 with one full 16-bit word at zero initial latency, with the controller's RWDS output disabled. Odd words ID1 and CR1 are unreachable. See [0015](decisions/0015-v1-register-access-consequences.md) for identification, refresh and low-power consequences of decision 0007 | read only | same | CT and [CR0 write pin check](#row-7-cr0-write) | functional |
 | 8 | Reset / power-up | board holds RESET# low and CS# high before core power and releases core reset only with both device rails valid. The controller releases RESET# on the next clock. Keep CS# high for at least `max(configured interval, tVCS)` from the later of valid rails and RESET# high (tVCS = 150 µs, register default ≥ tVCS) | fixed interval | same | CT of earliest CS# fall at reset defaults and programmed intervals ([0016](decisions/0016-power-up-and-host-handshake.md)) | functional |
 | 9 | Max CS-low time | controller ends a transaction before CS# exceeds the model's **`tCSM`** and reissues any remaining burst beats. The down-counter is sized from `tCSM`. The budget must fit a whole one-beat read and write at maximum doubled latency, including the device's bounded inter-word pause on reads ([0017](decisions/0017-latency-within-cs-low-budget.md)). The model default is **1.00 µs** (50 CK periods at 50 MHz, 25 at 25 MHz) on the *Industrial Plus* basis. [0011](decisions/0011-tcsm-thermal-basis.md) records the +125 °C coverage gap and reset-default failure | same | same | Review the [selected device's read behavior](decisions/0018-read-error-indication.md). CT measures the full CS#-low pulse and flags violations on single beats at the latency boundary, bursts and reissues, with worst-case permitted read pauses and reset-default coverage | functional + clock period corners; covered to +105 °C on the 0011 basis |
@@ -98,21 +98,40 @@ device guarantee. [Device qualification](decisions/0018-read-error-indication.md
 ### Row 6 memory-write RWDS
 
 During CA the device drives the latency indication and the controller keeps
-`hb_rwds_oe` low. After the final CA byte allow for the device's RWDS
-release (tDSZ). Check that the two drivers never overlap. The controller
-then enables its output and drives RWDS to a valid low **before** the end
-of initial latency. Check this low interval at the device even when the
-first byte will be masked. Table 9.5 gives tDMV a minimum of 0 ns and
-figure 9.7 note 4 permits the preamble during the final latency clock.
+`hb_rwds_oe` low. After the device releases RWDS, the controller drives a
+valid low at the device **before** the end of initial latency, including
+when the first byte is masked. Figure 9.7 allows the preamble during the
+final latency clock and Table 9.5 gives tDMV a minimum of 0 ns.
 [HyperBus Rev. \*H, §3.3, figs. 9.7–9.8](device-model-params.md#source-and-provenance)
 
+Grade the loaded-pin handoff under [C1](decisions/0014-ratification-review-clarifications.md#3-c1-acceptance)
+at each claimed rate across all 75 pad corners and the device conditions
+applicable to the board configuration. Use a common time reference at the
+device and bound both intervals:
+
+1. From the **final falling CA CK edge** (edge 6 at the device), add the
+   applicable maximum tDSZ to find the latest device release. The controller's
+   earliest turn-on at its pad, including minimum pad-enable delay, must be
+   at or after that release. Include CK propagation and the loaded CK crossing
+   at the device when relating the two times.
+2. Include maximum pad-enable delay, RWDS propagation and settling at the
+   actual board load to find the latest time the actively driven RWDS reaches
+   device VIL(max). It must reach valid low before the earliest end of initial
+   latency (falling CK edge `4 + 2L` at the device) and meet the applicable
+   tDMV setup interval.
+   Check both intervals with the applicable voltage, temperature, load,
+   loaded CK slew, threshold uncertainty and clock variation. The 6 ns
+   maximum tDSZ in the 100 MHz column is subject to the source's AC test
+   conditions. Use an applicable device bound for the actual waveform and
+   load.
+
 Exercise single and doubled latency (variable RWDS low/high and fixed).
-For each, mask and unmask the first byte A. Observe device release,
-controller output enable and the driven low pin before latency expires.
-A released line reading low cannot establish the preamble. Then check
-RWDS high for a masked byte and low for an enabled byte, with setup and
-hold around the sampling edges in [0017](decisions/0017-latency-within-cs-low-budget.md#pin-reference-for-the-first-byte).
-Initialize the destination and verify which bytes changed.
+For each, mask and unmask byte A. In CT, check the drive sequence, the
+low preamble with controller ownership, and RWDS high for masked bytes
+and low for enabled bytes. Initialize the destination and check which
+bytes changed. The functional mask test runs independently of C1.
+At the loaded pins also check mask setup and hold around the sampling
+edges in [0017](decisions/0017-latency-within-cs-low-budget.md#pin-reference-for-the-first-byte).
 
 At 50 MHz, base 6 and `wb_sel = 4'b1101`, the current RTL first enables
 RWDS high with byte A on edge 13 (single) or 25 (doubled). It omits the
