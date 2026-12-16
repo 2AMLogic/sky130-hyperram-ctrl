@@ -101,14 +101,14 @@
         "role": "testbench",
         "path": "verification/ctrl/test_row08_power_up.py",
         "passed": true,
-        "content_hash": "sha256:e0bfec7d610cd9faabf1edc0848dfec15aedd8f5a33401c547d940c61e357460"
+        "content_hash": "sha256:191b2e208682821df4b25110696a787248307c8a7484f7957b24cbb0e99b9061"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "verification/ctrl/test_row09_max_cs_low.py",
         "passed": true,
-        "content_hash": "sha256:54443af1e5016f7e010835df9bfe5ea03dc2b8cf0f60f5093ba7fa94c475bc9b"
+        "content_hash": "sha256:be79f4a00e7206a01a2c06bd082136a5eab3ebc9981886989bccab85072391e8"
       },
       {
         "check": "present",

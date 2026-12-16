@@ -18,14 +18,20 @@
 //   4 CS_HI   [3:0] minimum CS#-high clocks (clamped to >= 4)
 //   5 TAPS    [2:0] read-capture tap, [6:4] CK-shift tap (static in operation)
 //   6 STATUS  [0] ready, [1] tcsm_small (sticky, cleared by restart), [2] busy
-// Reset values are parameters with NO datasheet value behind them; they are
-// placeholders to be programmed from spec/device-model-params.md once ratified.
+// Reset defaults cover both 50 MHz (20 ns) and 25 MHz (40 ns) using the
+// stricter bound for each counter (spec/device-model-params.md, decisions
+// 0011 and 0016):
+//   * PU_DEFAULT = 7500 clocks: 150 us at 50 MHz, 300 us at 25 MHz (>= 150 us
+//     at both rates; hr_cmd_fsm also enforces PU_MIN = 7500 as a floor).
+//   * TCSM_DEFAULT = 22 clocks: floor(1.00 us / 40 ns) - 3 = 22 at 25 MHz
+//     (47 at 50 MHz); 22 keeps every complete CS#-low pulse <= 1.00 us at
+//     both rates on the Industrial Plus (-40..+105 C) basis.
 `default_nettype none
 
 module hyperram_ctrl #(
     parameter [3:0]  LAT_DEFAULT    = 4'd6,
-    parameter [15:0] TCSM_DEFAULT   = 16'd64,
-    parameter [15:0] PU_DEFAULT     = 16'd256,
+    parameter [15:0] TCSM_DEFAULT   = 16'd22,
+    parameter [15:0] PU_DEFAULT     = 16'd7500,
     parameter [3:0]  CS_HI_DEFAULT  = 4'd4,
     parameter [2:0]  RD_TAP_DEFAULT = 3'd3,
     parameter [2:0]  CK_TAP_DEFAULT = 3'd3
@@ -157,7 +163,9 @@ module hyperram_ctrl #(
     wire        cs_n_d, ck_en, dq_oe_d, rwds_oe_d, r0, r1;
     wire [7:0]  b0, b1;
 
-    hr_cmd_fsm u_fsm (
+    hr_cmd_fsm #(
+        .PU_MIN(PU_DEFAULT)
+    ) u_fsm (
         .clk(clk), .rst_n(rst_n),
         .cfg_fixed_lat(cfg_fixed_lat), .cfg_lat(cfg_lat), .cfg_tcsm(cfg_tcsm),
         .cfg_pu(cfg_pu), .cfg_cs_hi(cfg_cs_hi), .cfg_restart(cfg_restart),
