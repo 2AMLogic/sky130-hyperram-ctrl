@@ -1,0 +1,17 @@
+point,arc,edge,load_pf,liberty_slew_ns,liberty_load_index_pf,spice_ns,liberty_ns,diff_ns,limit_ns,result
+xcheck_tt,out_pad,rise,5,0.2600,6.1172,2.7970,4.0779,-1.2808,0.6117,FAIL
+xcheck_tt,out_pad,fall,5,0.2600,6.1172,2.9306,4.2422,-1.3115,0.6363,FAIL
+xcheck_tt,out_pad,rise,10,0.2600,11.1172,3.1837,4.5623,-1.3787,0.6843,FAIL
+xcheck_tt,out_pad,fall,10,0.2600,11.1172,3.4874,4.8596,-1.3721,0.7289,FAIL
+xcheck_tt,out_pad,rise,20,0.2600,21.1172,3.8201,5.3981,-1.5780,0.8097,FAIL
+xcheck_tt,out_pad,fall,20,0.2600,21.1172,4.5307,5.7395,-1.2087,0.8609,FAIL
+xcheck_tt,pad_in,rise,n/a,1.0000,0.0520,1.0897,1.4240,-0.3342,0.3000,FAIL
+xcheck_tt,pad_in,fall,n/a,1.0000,0.0520,1.2311,1.6277,-0.3966,0.3000,FAIL
+xcheck_ss,out_pad,rise,5,0.2600,6.1630,4.4591,6.2499,-1.7909,0.9375,FAIL
+xcheck_ss,out_pad,fall,5,0.2600,6.1630,4.4953,6.3929,-1.8976,0.9589,FAIL
+xcheck_ss,out_pad,rise,10,0.2600,11.1630,5.0551,7.0077,-1.9527,1.0512,FAIL
+xcheck_ss,out_pad,fall,10,0.2600,11.1630,5.2597,7.2349,-1.9752,1.0852,FAIL
+xcheck_ss,out_pad,rise,20,0.2600,21.1630,5.9587,8.1784,-2.2197,1.2268,FAIL
+xcheck_ss,out_pad,fall,20,0.2600,21.1630,6.7064,8.5082,-1.8018,1.2762,FAIL
+xcheck_ss,pad_in,rise,n/a,1.0000,0.0520,1.5671,2.1525,-0.5854,0.3229,FAIL
+xcheck_ss,pad_in,fall,n/a,1.0000,0.0520,1.7889,2.4557,-0.6669,0.3684,FAIL

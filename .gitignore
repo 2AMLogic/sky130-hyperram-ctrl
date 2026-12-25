@@ -119,6 +119,9 @@ results.xml
 # klt scratch (flow/.klt/; the rendered ck-trace requests and their output)
 flow/.klt/
 
+# klt sim batch scratch from sim/pad-delay (records/ holds the committed outputs)
+sim/pad-delay/requests/.klt/
+
 # klt place-and-route scratch (layout/records/ holds the committed outputs)
 layout/.klt/
 
