@@ -1,4 +1,7 @@
-# Behavioural device-model timing parameters (DRAFT)
+# Behavioural device-model timing parameters
+
+Status: **ratified with the target spec** (decision
+[0013](decisions/0013-ratification-with-c1-rider.md)).
 
 The model is written in `verification/` from the public interface
 definition. No vendor model is imported and no part is named or targeted.
@@ -100,14 +103,14 @@ see [pad-interface.md](pad-interface.md).)
 | CS# setup to CK (tCSS) | CS# low to first CK rising edge | checks CA start | min **3.00 ns** at 100 MHz (3.00 at 133, 3.00 at 166, 2.00 at 200); no max. Carried to 50 and 25 MHz | Tables 9.4 **p. 36** and 9.5 **p. 39** (identical) |
 | CS# hold after CK (tCSH) | last CK falling edge to CS# high | end of burst | min **0 ns** at every column; no max. Table 9.4 note 1 qualifies it: the device works with 0, but the master "must generally remain driven Low (active) … longer, so that data remains valid long enough to account for tCKD, tCKDS, and the master interface phase shifting of RWDS", needing "one or more additional clock periods". **So 0 is not a usable controller target** — the controller's own read-capture delay sets it | Tables 9.4 **p. 36**, 9.5 **p. 39**; note 1 on p. 36 |
 | CS# high between transactions (tCSHI) | min CS# high time | rejects short gaps | min **10.00 ns** at 100 MHz (7.50 at 133, 6.00 at 166, 5.00 at 200); no max. Table 8.3 states the same 10 ns min as a generic power-on-reset-related figure. Carried to 50 and 25 MHz | Tables 9.4 **p. 36**, 9.5 **p. 39**; Table 8.3 **p. 30** |
-| CS# low max (tCSM) | max time CS# may stay low | flags violation; drives controller row 9 | max **4.00 µs** for *Industrial* temperature and **1.00 µs** for *Industrial Plus*, identical in all four frequency columns. §8.3.1 defines Industrial as −40…+85 °C and Industrial Plus as −40…+105 °C. **This spec's corner set is −40…+125 °C, which §8.3.1 calls *Extended*, and tCSM is not tabulated for Extended.** Note the direction: the two published figures fall **4× for a +20 °C step**, and Table 3.2 note 1 ties the row count to a *"distributed refresh interval for HyperRAM memory"* — a retention limit, which shortens as temperature rises. So this bound **tightens** with temperature, and **1.00 µs is therefore not the conservative choice at +125 °C**; the same trend past +105 °C implies a bound below it, by an amount the source does not publish. The model takes **1.00 µs as a default on an explicitly *Industrial Plus* basis**, and the +125 °C point of this spec's corner set is **not covered for this row** — an open gap (**C3**), owed a decision record before ratification, not a settled choice. At 50 MHz 1.00 µs is 50 clock periods; at 25 MHz, 25 | Tables 9.4 **p. 36**, 9.5 **p. 39**; temperature ranges §8.3.1 **p. 28**; refresh-interval note Table 3.2 note 1 **p. 10** |
+| CS# low max (tCSM) | max time CS# may stay low | flags violation; drives controller row 9 | max **4.00 µs** for *Industrial* temperature and **1.00 µs** for *Industrial Plus*, identical in all four frequency columns. §8.3.1 defines Industrial as −40…+85 °C and Industrial Plus as −40…+105 °C. **This spec's corner set is −40…+125 °C, which §8.3.1 calls *Extended*, and tCSM is not tabulated for Extended.** Note the direction: the two published figures fall **4× for a +20 °C step**, and Table 3.2 note 1 ties the row count to a *"distributed refresh interval for HyperRAM memory"* — a retention limit, which shortens as temperature rises. So this bound **tightens** with temperature, and **1.00 µs is therefore not the conservative choice at +125 °C**; the same trend past +105 °C implies a bound below it, by an amount the source does not publish. The model takes **1.00 µs as a default on an explicitly *Industrial Plus* basis**, and the +125 °C point of this spec's corner set is **not covered for this row** — settled by decision [0011](decisions/0011-tcsm-thermal-basis.md): row 9 carries that thermal basis. At 50 MHz 1.00 µs is 50 clock periods; at 25 MHz, 25 | Tables 9.4 **p. 36**, 9.5 **p. 39**; temperature ranges §8.3.1 **p. 28**; refresh-interval note Table 3.2 note 1 **p. 10** |
 | Read-write recovery (tRWR) | CS# high to next access | recovery check | min **40.00 ns** at 100 MHz (37.50 at 133, 36.00 at 166, 35.00 at 200); no max. Carried to 50 and 25 MHz. §3.2 adds the rule: the master "must start driving CS# Low only at a time when the CA1 transfer will complete after tRWR is satisfied" — i.e. tRWR is measured to the *end of CA1*, not to CS# falling | Tables 9.4 **p. 36**, 9.5 **p. 39**; §3.2 **p. 12** |
-| CS# low to RWDS valid (tDSV) | RWDS valid after CS# | extra-latency sample | max **12.00 ns** at 100 MHz (12.00 at 133, 12.00 at 166, 5.00 at 200); no min. Carried to 50 and 25 MHz | Tables 9.4 **p. 36**, 9.5 **p. 39** |
-| RWDS-to-data skew (tDSS, tDSH) | read data valid/invalid vs the RWDS edge | model drives RWDS edge-aligned with data within this skew | both tDSS and tDSH are **−0.80 … +0.80 ns** at 100 MHz (±0.60 at 133, ±0.45 at 166; at 200 MHz only a `+0.40` max is given, with no min). Read table only — on writes RWDS is a mask, not a strobe. Figure 9.6 note 4: this is "the potential skew between the clock to data delay tCKD, and clock to data strobe delay tCKDS"; aside from it the tCKD/tCKDI/tCKDS values "track together (vary by the same ratio) because RWDS and Data are outputs from the same device under the same voltage and temperature conditions" — **the justification for a tracking, not independent, model of the two paths** | Table 9.4 **p. 36**; tracking rule from Figure 9.6 note 4, **p. 35** |
+| CS# low to RWDS valid (tDSV) | RWDS valid after CS# falls at the device | extra-latency sample | max **12.00 ns** at 100 MHz (12.00 at 133, 12.00 at 166, 5.00 at 200); no min. The 100 MHz AC test uses 20 pF on RWDS. Carry to 50 and 25 MHz only with evidence covering the actual output load and CS# slew ([0014, H3](decisions/0014-ratification-review-clarifications.md#1-how-the-strobe-domain-timing-is-graded)) | Tables 9.4 **p. 36**, 9.5 **p. 39** |
+| RWDS-to-data skew (tDSS, tDSH) | read data valid/invalid vs the RWDS edge | model drives RWDS edge-aligned with data within this skew | both tDSS and tDSH are **−0.80 … +0.80 ns** at 100 MHz (±0.60 at 133, ±0.45 at 166; at 200 MHz only a `+0.40` max is given, with no min). This skew applies to read data. RWDS is a mask during memory-space write data. Figure 9.6 note 4: this is "the potential skew between the clock to data delay tCKD, and clock to data strobe delay tCKDS"; aside from it the tCKD/tCKDI/tCKDS values "track together (vary by the same ratio) because RWDS and Data are outputs from the same device under the same voltage and temperature conditions" — **the justification for a tracking, not independent, model of the two paths** | Table 9.4 **p. 36**; tracking rule from Figure 9.6 note 4, **p. 35** |
 | CK-to-data/RWDS output delay (tCKD, tCKDS) | read output delay from CK | places data at the pins | tCKD **1.00–5.50 ns** and tCKDS **1.00–5.50 ns** in the 100 MHz column (1.00–5.50 at 133, 1.00–5.50 at 166, 1.20–5.00 at 200). No 50 or 25 MHz column | Table 9.4 **p. 36** |
-| DQ setup/hold to CK (tIS, tIH) | write setup/hold | write capture checks | min **1.00 ns** each in the 100 MHz column (0.80 at 133, 0.60 at 166, 0.40 at 200); no max. No 50 or 25 MHz column, so 1.00 ns is carried to 50 and 25 MHz **as an assumption** (see [clock-phase-requirement.md](clock-phase-requirement.md)) | Tables 9.4 **p. 36** and 9.5 **p. 39** (identical) |
-| Initial latency count | clocks from CA1 capture to the start of data transfer; doubled when RWDS is high during CA | latency model | **No single number exists, by the document's design.** §3.2: "The initial latency count required for a particular clock frequency is device dependent. Refer to the device data sheet…". What the interface *does* define is the encodable set: CR0[7:4] selects **3, 4, or 5 … 16 clocks** (`1110` = 3, `1111` = 4, `0000`–`1011` = 5–16; `1100`/`1101` reserved), with "the number of initial latency options implemented and the POR or reset default initial value … device dependent". CR0[3] *Fixed Latency Enable* selects variable (0) or fixed (1, the default). RWDS low during CA inserts one latency count, RWDS high inserts an additional one. **The model takes the latency count as a configurable parameter over 3–16, not a constant** — which is what target-spec rows 4 and 7 already assume. Table 5.3 is labelled "**Example** Configuration Register Bit Assignments" and §5.2 says register location and structure are device dependent, so the *encoding* is illustrative; the 3–16 range and the RWDS doubling rule are the normative parts | §3.2 **p. 12**; §5.2 and Table 5.3 **pp. 18–19** |
-| Reset / power-up time | time before the first access | power-up checks | HyperRAM **tVCS** max **150 µs** (VCC and VCCQ ≥ minimum to first access); HyperRAM **tRPH** min **400 ns** (RESET# low to CS# low); **tRP** min **200 ns** (RESET# pulse width); HyperRAM **tRH** min **200 ns** (RESET# high to CS# low); **tCSHI** min **10 ns** before the first access. Note 4: bus transactions "are not allowed during the power-up reset time (tVCS)", and the device "requires CS# high for tCSHI before going low for the first access". tVCS is a *maximum* — the controller must wait at least that long, so 150 µs is the figure the configurable power-up interval of target-spec row 8 must be able to cover | Table 8.3 "Power On Reset Parameters" **p. 30** |
+| DQ setup/hold to CK (tIS, tIH) | CA and write-data setup/hold | all six CA edges on reads and writes, and write-data capture | min **1.00 ns** each in the 100 MHz column (0.80 at 133, 0.60 at 166, 0.40 at 200); no max. No 50 or 25 MHz column, so 1.00 ns is carried to 50 and 25 MHz **as an assumption** (see [clock-phase-requirement.md](clock-phase-requirement.md)) | Tables 9.4 **p. 36** and 9.5 **p. 39** (identical) |
+| Initial latency count | clocks from CA1 capture to the start of data transfer for reads and memory-space writes in v1; doubled in fixed mode or when RWDS is high during CA | latency model | **The count is device-dependent.** The interface describes counts of **3–16 clocks** and leaves their availability and the reset setting to the device. Table 5.3 gives an example encoding (`1110` = 3, `1111` = 4, `0000`–`1011` = 5–16; `1100`/`1101` reserved), with CR0[3] selecting variable (0) or fixed (1). The model parameter uses the interface range. [0005](decisions/0005-protocol-coverage.md) sets the controller's configuration target and [0017](decisions/0017-latency-within-cs-low-budget.md) defines the first-data edges and checks the full transaction against the budget at each rate. [CR0 writes in v1](target-spec.md#row-7-cr0-write) use zero initial latency | §3.2 **p. 12**; §3.4 **p. 16**; §5.2 and Table 5.3 **pp. 18–19** |
+| Reset / power-up time | time before the first access | power-up checks | HyperRAM **tVCS** max **150 µs** (VCC and VCCQ ≥ minimum to first access); HyperRAM **tRPH** min **400 ns** (RESET# low to CS# low); **tRP** min **200 ns** (RESET# pulse width); HyperRAM **tRH** min **200 ns** (RESET# high to CS# low); **tCSHI** min **10 ns** before the first access. Note 4: bus transactions "are not allowed during the power-up reset time (tVCS)", and the device "requires CS# high for tCSHI before going low for the first access". tVCS is a *maximum* — the controller must wait at least that long, so 150 µs is the figure the configurable power-up interval of target-spec row 8 must cover. The v1 first-access rule measures from the later of valid rails and RESET# high, as specified in [0016](decisions/0016-power-up-and-host-handshake.md) | Table 8.3 "Power On Reset Parameters" **p. 30** |
 
 ### Additional rows transcribed in the same pass
 
@@ -119,10 +122,10 @@ the same copy, so recorded here rather than left to be re-fetched.
 | tACC | HyperRAM read / write initial access time | max **40.00 ns** (37.50 at 133, 36.00 at 166, 35.00 at 200) | Tables 9.4 **p. 36**, 9.5 **p. 39** |
 | tDQLZ | clock to DQ low-Z | min **0 ns**, no max | Table 9.4 **p. 36** |
 | tCKDI | CK transition to DQ invalid | **0–4.30 ns** (0–4.50 at 133, 0–4.60 at 166, 0.40–4.20 at 200) | Table 9.4 **p. 36** |
-| tDV | data valid window | min **3.30 ns** (2.37 at 133, 1.70 at 166, 1.45 at 200). Defined as the lesser of `tCKHP min − tCKD max + tCKDI max` and `tCKHP min − tCKD min + tCKDI min` — **this is the eye the read-capture margin of target-spec row 12 is a fraction of** | Table 9.4 **p. 36** |
+| tDV | data valid window | min **3.30 ns** (2.37 at 133, 1.70 at 166, 1.45 at 200). Defined as the lesser of `tCKHP min − tCKD max + tCKDI max` and `tCKHP min − tCKD min + tCKDI min` — **a cross-check on the eye, not the denominator of target-spec row 12, whose 20 % is a fraction of the half-period (decisions 0003, 0014)** | Table 9.4 **p. 36** |
 | tOZ | CS# inactive to DQ high-Z | max **6.00 ns** (6.00 at 133/166, 5.00 at 200) | Table 9.4 **p. 36** |
 | tDSZ | CS# inactive (or clock) to RWDS high-Z | max **6.00 ns** (6.00 at 133/166, 5.00 at 200) | Tables 9.4 **p. 36**, 9.5 **p. 39** |
-| tDMV | data mask valid, RWDS setup to end of initial latency | min **0 ns**, no max | Table 9.5 **p. 39** |
+| tDMV | data mask valid, RWDS setup to end of initial latency for memory-space writes in v1 | min **0 ns**, no max | Table 9.5 **p. 39** |
 
 ### Device-side DC and supply figures that constrain the pads
 
@@ -136,27 +139,27 @@ their citation rather than restated from memory elsewhere.
 | 1.8 V supply range (VCC and VCCQ) | 1.70 V to 2.00 V | §8.3.2 **p. 28** |
 | Input levels | VIL max `0.30 × VCC`; VIH min `0.70 × VCC`, max `VCC + 0.30` | Table 8.2 **p. 28** |
 | Input / output leakage | ILI ±2.00 µA, ILO ±1.00 µA | Table 8.2 **p. 28** |
-| Required input slew rate | **2 V/ns** assumed by all AC timings; CK/CK# differential ≥ 4 V/ns, and ≥ 1 V/ns for a single-ended CK measured per Table 9.3 note 1 | Table 9.1 note 1 **p. 32**; Table 9.3 note 1 **p. 33** |
+| Required input slew rate | The AC test assumes **2 V/ns** on inputs, including single-ended CK, and ≥ 4 V/ns for differential CK/CK#. The single-ended CK electrical minimum is 1 V/ns | Table 9.1 note 1 **p. 32**; Table 9.3 note 1 **p. 33** |
 | Ambient temperature classes | Industrial −40…+85 °C; Industrial Plus −40…+105 °C; Extended −40…+125 °C; Hot −40…+145 °C | §8.3.1 **p. 28** |
 
-**Two consequences for this spec, both newly visible and neither resolved
-here** (a Builder does not get to settle them, and no row is relaxed to absorb
-them):
+**Two consequences for this spec, found 2026-11-14** (no row was relaxed to
+absorb either; one is settled and one is the ratified spec's rider):
 
-1. **I/O supply tolerance.** This spec's I/O supply is 3.3 V ±10 %, i.e.
-   2.97–3.63 V (decision 0002, and io-ring's `SUP.1`). The device's own VCCQ
-   range is **2.70–3.60 V**. If the controller and the device share the I/O
-   rail — the normal arrangement — then the high corner, **3.63 V, is outside
-   the device's permitted supply range** by 0.03 V. The device permits at most
-   +9.1 % on a 3.30 V nominal. Either the shared-rail tolerance tightens, or the
-   spec must say the device sits on a separate, tighter rail. Raised in
-   [pad-interface.md](pad-interface.md) and owed a decision record before
-   ratification.
-2. **Input slew rate.** All the AC timings above assume **2 V/ns** into the
-   device. The pad edge-rate target this spec is comparing against is far
-   slower than that over most of its corner space. See
-   [pad-interface.md](pad-interface.md) → edge-rate row; it is now a conflict,
-   not a fit.
+1. **I/O supply tolerance: settled.** This spec's I/O supply was 3.3 V ±10 %,
+   i.e. 2.97–3.63 V (decision 0002, and io-ring's `SUP.1`). The device's own VCCQ
+   range is **2.70–3.60 V**, so on a shared rail the high corner, 3.63 V, was
+   **outside the device's permitted supply range** by 0.03 V. The device permits
+   at most +9.1 % on a 3.30 V nominal. Decision
+   [0010](decisions/0010-io-supply-window-bounded-by-device-vccq.md) tightens
+   the shared rail to 2.97–3.60 V. Raised in
+   [pad-interface.md](pad-interface.md).
+2. **Input slew rate: open, the rider.** All the AC timings above assume
+   **2 V/ns** into the device. The pad edge-rate targets leave its achieved floor
+   unmeasured. C1 uses 2.06 V/ns for 3.0 V-class data and write mask and
+   2 V/ns for CK when applying tIS/tIH and for CS# when applying tDSV. See
+   [pad-interface.md](pad-interface.md), the edge-rate row and conflict C1: it
+   is the ratified spec's single named rider (decision
+   [0013](decisions/0013-ratification-with-c1-rider.md)).
 
 ## Model rules
 
