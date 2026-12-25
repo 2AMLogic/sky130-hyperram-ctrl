@@ -236,9 +236,9 @@ PLAIN_MEAS = ("out_rise", "out_fall", "pad_rise", "pad_fall")
 ANALOG_PINS = (("e0", "PAD_A_ESD_0_H"), ("e1", "PAD_A_ESD_1_H"), ("ne", "PAD_A_NOESD_H"))
 # How a probe's row relates to the cross-check. `point`: same load as the
 # cross-check lists, so the committed tolerance applies. `index`: a load of the
-# timing file's own index, which the cross-check does not list, so the row is
-# diagnostic. `load`: adds capacitance to the PAD node, so it is compared with
-# the committed figure only.
+# timing file's own index, which the cross-check does not list. `load`: adds
+# capacitance to the PAD node, so the PAD load is no longer the listed one.
+# Neither `index` nor `load` gets the tolerance.
 POINT, INDEX, LOAD = "point", "index", "load"
 DIAGNOSTIC = "not a cross-check point"
 LOAD_CHANGED = "PAD load changed"
