@@ -66,7 +66,13 @@ both directions (`OUT -> PAD`, `PAD -> IN`) at the corners tried. But of the
 3.3 V ±10 % window (a typical and a slow one) and none is a fast corner, so
 liberty yields a slow/max pad delay at the ratified supply but no fast/min
 counterpart: the min/max spread row 12 needs still requires the ngspice
-characterization in rows 11/14. Until that campaign lands, any pad delay
+characterization in rows 11/14. **ngspice cross-check, 2026-12-25**
+([record](../sim/pad-delay/records/RECORD.md), issue #275): the PDK's schematic
+SPICE view of the foundry stand-in pad `top_gpiov2` simulates, but is faster
+than the timing files at all 16 points compared (`OUT -> PAD` by 1.2-2.2 ns,
+`PAD -> IN` by 0.33-0.67 ns; tt/25 C and ss/100 C), outside the tolerance
+stated beforehand. The cause is not established. The 60-corner min/max campaign
+has not run, so there is still **no minimum and no spread**. Until it lands, any pad delay
 taken from SPICE as a fixed min/max budget applied to STA I/O constraints
 must be stated in each timing result. The pinned `klt` 0.8.0 cannot drive
 this experiment (it cannot load a second liberty/LEF for a macro cell and

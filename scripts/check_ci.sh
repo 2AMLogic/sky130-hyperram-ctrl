@@ -37,7 +37,8 @@
 #       byte-compare alone; issues #212, #214)
 #   (the --help assertion for the two shell drivers runs as step 2b, beside
 #    the other tool-free gates; the delay-chain derivation unit check runs as
-#    step 3b; the tap-decode structural check runs as step 3c, self-tested
+#    step 3b, the pad-delay one as
+#    step 3b2; the tap-decode structural check runs as step 3c, self-tested
 #    first; the fleet PDK_ROOT runtime guard fixture runs as step 3d; the
 #    item-9 testbench attestation is checked as step 4b, and
 #    step 4c asserts that attestation declares every controller bench present
@@ -114,6 +115,14 @@ echo "== 3b/8 delay-chain derivation unit check =="
 # here, against fixed report fixtures, including a deliberately non-monotonic
 # one (issue #117). Needs no ngspice, no klt and no PDK.
 python3 -I scripts/check_delay_chain_derive.py
+
+echo "== 3b2/8 pad-delay derivation check =="
+# flow/pad_delay.py's derive turns the pad campaign's reports into the committed
+# record and is pure; the ngspice runs are local_only. Checks the decks and
+# requests against corners.json, the negative controls (missing corner,
+# non-crossing output) and the committed record against the committed reports
+# (issue #275). Needs no ngspice, no klt and no PDK.
+python3 -I scripts/check_pad_delay_derive.py
 
 echo "== 3c/8 tap-decode structural check =="
 # The controller benches cannot cover the tap arithmetic of hr_tap_delay: the
