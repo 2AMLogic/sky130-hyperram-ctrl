@@ -23,8 +23,6 @@
                         sim/hyperram/records/functional-verification-ctrl-sdf.runs/
                         (issue #205), so the canonical path carries the latest
                         run without losing the one it supersedes.
-  post_route.py check   the no-simulator freshness gate scripts/check_sdf_evidence.py
-                        runs in CI; same assertions, run by hand from here.
 
 klt runs through scripts/klt.sh (the pin), like every runner in flow/. The sta
 half needs the PDK (`PDK_ROOT`, default ~/.ciel per scripts/setup-env.sh) and
@@ -242,15 +240,7 @@ def verify():
                  "do not relax the bench, the model or the spec")
 
 
-def check():
-    proc = subprocess.run([sys.executable, "-I", str(REPO / "scripts/check_sdf_evidence.py")],
-                          capture_output=True, text=True)
-    sys.stdout.write(proc.stdout)
-    sys.stderr.write(proc.stderr)
-    sys.exit(proc.returncode)
-
-
-COMMANDS = {"sdf": sdf, "verify": verify, "check": check}
+COMMANDS = {"sdf": sdf, "verify": verify}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:
