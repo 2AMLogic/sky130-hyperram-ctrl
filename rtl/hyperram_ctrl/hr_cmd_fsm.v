@@ -171,7 +171,7 @@ module hr_cmd_fsm #(
                     b0 = hold_dat[15:8];  b1 = hold_dat[7:0];
                     r0 = ~hold_sel[1];    r1 = ~hold_sel[0];
                 end else if (wr_can) begin
-                    ck_en = 1'b1;  dq_oe_d = 1'b1;  rwds_oe_d = 1'b1;
+                    ck_en = 1'b1;  dq_oe_d = 1'b1;  rwds_oe_d = ~t_reg;
                     b0 = rq_dat[15:8];  b1 = rq_dat[7:0];
                     r0 = t_reg ? 1'b0 : ~rq_sel[1];
                     r1 = t_reg ? 1'b0 : ~rq_sel[0];

@@ -4,7 +4,7 @@ Roadmap generated from GitHub label state by the Guide triage role.
 Only the region between the markers is machine-generated.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-08T07:51:14Z (snapshot; compare against live labels)_
+_Generated: 2026-12-24T13:45:39Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -42,6 +42,8 @@ Issues currently being built (`loom:building`).
 
 - **#2**: Draft and ratify the target spec
 - **#173**: Routed controller: 612 max-transition, 22 max-capacitance and 1 antenna violation are uninvestigated (and grew in the last regeneration)
+- **#255**: Correct HyperRAM reset defaults for power-up and maximum CS#-low time
+- **#257**: Correct CA1-referenced first-data timing in the command FSM and device model
 
 ## PRs Awaiting Review
 
@@ -62,6 +64,8 @@ Issues carrying `loom:curated`.
 - **#2**: Draft and ratify the target spec *(curated)*
 - **#5**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#173**: Routed controller: 612 max-transition, 22 max-capacitance and 1 antenna violation are uninvestigated (and grew in the last regeneration) *(curated)*
+- **#255**: Correct HyperRAM reset defaults for power-up and maximum CS#-low time *(curated)*
+- **#257**: Correct CA1-referenced first-data timing in the command FSM and device model *(curated)*
 
 ## Proposed (Architect / Hermit)
 
@@ -79,11 +83,11 @@ _None._
 | Very important | 1 |
 | Important | 2 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 2 |
+| In Progress (`loom:building`) | 4 |
 | Held, no other bucket | 4 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 3 |
+| Curated | 5 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
