@@ -1,10 +1,10 @@
 {
   "note": "reported only, not graded: target-spec row 17 is a proposal (budget <= 0.10 mm2 core, corner typ)",
-  "core_area_um2": 80156.9,
-  "core_area_mm2": 0.08016,
-  "die_area_um2": 86168.7,
-  "utilization_pct": 32.6783,
+  "core_area_um2": 80547.3,
+  "core_area_mm2": 0.08055,
+  "die_area_um2": 87148.9,
+  "utilization_pct": 32.8337,
   "row17_max_core_um2": 100000,
   "within_row17_budget": true,
-  "synth_stdcell_area_um2": 24119.3824
+  "synth_stdcell_area_um2": 24403.4048
 }

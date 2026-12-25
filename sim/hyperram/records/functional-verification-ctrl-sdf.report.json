@@ -4,358 +4,388 @@
   "hdl_toplevel": "hyperram_ctrl",
   "testbench": "test_all",
   "status": "fail",
-  "test_count": 45,
-  "passed_count": 5,
-  "failed_count": 40,
+  "test_count": 49,
+  "passed_count": 6,
+  "failed_count": 43,
   "skipped_count": 0,
   "tests": [
     {
       "name": "random_traffic_scoreboard",
       "status": "failed",
-      "sim_time_ns": 805560.0,
-      "real_time_s": 8.284371852874756,
+      "sim_time_ns": 950440.0,
+      "real_time_s": 17.502508878707886,
       "error_type": "AssertionError",
       "error_message": "transfer timed out: issued 5/24, acked 0"
     },
     {
       "name": "ca_is_six_bytes_and_decodes",
       "status": "failed",
-      "sim_time_ns": 5860.0,
-      "real_time_s": 0.061252593994140625,
+      "sim_time_ns": 150739.99999999988,
+      "real_time_s": 2.40134596824646,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 810866.6 ns: half period 9.0 ns\n  tCK @ 810886.6 ns: half period 9.0 ns\n  tCK @ 810906.6 ns: half period 9.0 ns\n  tCK @ 810926.6 ns: half period 9.0 ns\n  tCK @ 810946.6 ns: half period 9.0 ns\n  tCK @ 810966.6 ns: half period 9.0 ns\n  tCK @ 810986.6 ns: half period 9.0 ns\n  tCK @ 811186.6 ns: half period 9.0 ns\n  tCK @ 811206.6 ns: half period 9.0 ns\n  tCK @ 811226.6 ns: half period 9.0 ns\n  tCK @ 811246.6 ns: half period 9.0 ns\n  tCK @ 811266.6 ns: half period 9.0 ns\n  tCK @ 811286.6 ns: half period 9.0 ns\n  tCK @ 811306.6 ns: half period 9.0 ns\n  tCK @ 811326.6 ns: half period 9.0 ns\n  tCK @ 811346.6 ns: half period 9.0 ns\n  tCK @ 811366.6 ns: half period 9.0 ns\n  tCK @ 811386.6 ns: half period 9.0 ns\n  tCK @ 811406.6 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 1100626.6 ns: half period 9.0 ns\n  tCK @ 1100646.6 ns: half period 9.0 ns\n  tCK @ 1100666.6 ns: half period 9.0 ns\n  tCK @ 1100686.6 ns: half period 9.0 ns\n  tCK @ 1100706.6 ns: half period 9.0 ns\n  tCK @ 1100726.6 ns: half period 9.0 ns\n  tCK @ 1100746.6 ns: half period 9.0 ns\n  tCK @ 1100946.6 ns: half period 9.0 ns\n  tCK @ 1100966.6 ns: half period 9.0 ns\n  tCK @ 1100986.6 ns: half period 9.0 ns\n  tCK @ 1101006.6 ns: half period 9.0 ns\n  tCK @ 1101026.6 ns: half period 9.0 ns\n  tCK @ 1101046.6 ns: half period 9.0 ns\n  tCK @ 1101066.6 ns: half period 9.0 ns\n  tCK @ 1101086.6 ns: half period 9.0 ns\n  tCK @ 1101106.6 ns: half period 9.0 ns\n  tCK @ 1101126.6 ns: half period 9.0 ns\n  tCK @ 1101146.6 ns: half period 9.0 ns\n  tCK @ 1101166.6 ns: half period 9.0 ns"
     },
     {
       "name": "ca_address_bits_walk",
       "status": "failed",
-      "sim_time_ns": 7220.0,
-      "real_time_s": 0.08666348457336426,
+      "sim_time_ns": 151260.0,
+      "real_time_s": 2.456052541732788,
       "error_type": "AssertionError",
-      "error_message": "bit 4: CA word address 0x30"
+      "error_message": "bit 2: CA word address 0xc"
     },
     {
       "name": "ca_register_space_bit",
       "status": "failed",
-      "sim_time_ns": 5880.0,
-      "real_time_s": 0.0558323860168457,
+      "sim_time_ns": 150760.0,
+      "real_time_s": 2.527850389480591,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 823946.6 ns: half period 9.0 ns\n  tCK @ 823966.6 ns: half period 9.0 ns\n  tCK @ 823986.6 ns: half period 9.0 ns\n  tCK @ 824006.6 ns: half period 9.0 ns\n  tCK @ 824026.6 ns: half period 9.0 ns\n  tCK @ 824046.6 ns: half period 9.0 ns\n  tCK @ 824066.6 ns: half period 9.0 ns\n  tCK @ 824086.6 ns: half period 9.0 ns\n  tCK @ 824106.6 ns: half period 9.0 ns\n  tCK @ 824126.6 ns: half period 9.0 ns\n  tCK @ 824306.6 ns: half period 9.0 ns\n  tCK @ 824326.6 ns: half period 9.0 ns\n  tCK @ 824346.6 ns: half period 9.0 ns\n  tCK @ 824366.6 ns: half period 9.0 ns\n  tCK @ 824386.6 ns: half period 9.0 ns\n  tCK @ 824406.6 ns: half period 9.0 ns\n  tCK @ 824426.6 ns: half period 9.0 ns\n  tCK @ 824446.6 ns: half period 9.0 ns\n  tCK @ 824466.6 ns: half period 9.0 ns\n  tCK @ 824486.6 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 1402626.6 ns: half period 9.0 ns\n  tCK @ 1402646.6 ns: half period 9.0 ns\n  tCK @ 1402666.6 ns: half period 9.0 ns\n  tCK @ 1402686.6 ns: half period 9.0 ns\n  tCK @ 1402706.6 ns: half period 9.0 ns\n  tCK @ 1402726.6 ns: half period 9.0 ns\n  tCK @ 1402746.6 ns: half period 9.0 ns\n  tCK @ 1402766.6 ns: half period 9.0 ns\n  tCK @ 1402786.6 ns: half period 9.0 ns\n  tCK @ 1402806.6 ns: half period 9.0 ns\n  tCK @ 1402986.6 ns: half period 9.0 ns\n  tCK @ 1403006.6 ns: half period 9.0 ns\n  tCK @ 1403026.6 ns: half period 9.0 ns\n  tCK @ 1403046.6 ns: half period 9.0 ns\n  tCK @ 1403066.6 ns: half period 9.0 ns\n  tCK @ 1403086.6 ns: half period 9.0 ns\n  tCK @ 1403106.6 ns: half period 9.0 ns\n  tCK @ 1403126.6 ns: half period 9.0 ns\n  tCK @ 1403146.6 ns: half period 9.0 ns\n  tCK @ 1403166.6 ns: half period 9.0 ns"
     },
     {
       "name": "ca_spans_three_ck_cycles",
       "status": "failed",
-      "sim_time_ns": 5380.0,
-      "real_time_s": 0.044660091400146484,
+      "sim_time_ns": 150260.0,
+      "real_time_s": 2.4183597564697266,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 829826.6 ns: half period 9.0 ns\n  tCK @ 829846.6 ns: half period 9.0 ns\n  tCK @ 829866.6 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 1553386.6 ns: half period 9.0 ns\n  tCK @ 1553406.6 ns: half period 9.0 ns\n  tCK @ 1553426.6 ns: half period 9.0 ns"
     },
     {
       "name": "variable_latency_normal",
       "status": "failed",
-      "sim_time_ns": 5426.630000000005,
-      "real_time_s": 0.04304194450378418,
+      "sim_time_ns": 150306.63000000012,
+      "real_time_s": 2.308424711227417,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "doubling_decision_at_the_pins",
       "status": "passed",
-      "sim_time_ns": 5940.0,
-      "real_time_s": 0.056231021881103516
+      "sim_time_ns": 150820.0,
+      "real_time_s": 2.2877516746520996
     },
     {
       "name": "variable_latency_doubled_by_rwds",
       "status": "failed",
-      "sim_time_ns": 6980.0,
-      "real_time_s": 0.07969045639038086,
+      "sim_time_ns": 152280.0,
+      "real_time_s": 2.354055881500244,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "fixed_latency_configuration",
       "status": "failed",
-      "sim_time_ns": 7440.0,
-      "real_time_s": 0.09194254875183105,
+      "sim_time_ns": 152739.99999999977,
+      "real_time_s": 2.55668044090271,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "controller_latency_shorter_than_device_is_caught",
       "status": "passed",
-      "sim_time_ns": 5860.0,
-      "real_time_s": 0.05112266540527344
+      "sim_time_ns": 150740.0,
+      "real_time_s": 2.451598644256592
     },
     {
       "name": "clamp_below_four",
       "status": "failed",
-      "sim_time_ns": 5426.630000000005,
-      "real_time_s": 0.042511701583862305,
+      "sim_time_ns": 150306.6299999999,
+      "real_time_s": 2.6149206161499023,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "linear_bursts_of_many_lengths",
       "status": "failed",
-      "sim_time_ns": 5920.0,
-      "real_time_s": 0.05469059944152832,
+      "sim_time_ns": 150800.0,
+      "real_time_s": 2.2812066078186035,
       "error_type": "AssertionError",
       "error_message": "read n=1"
     },
     {
       "name": "single_word_register_style_beat_at_odd_addresses",
       "status": "failed",
-      "sim_time_ns": 5860.0,
-      "real_time_s": 0.05367398262023926,
+      "sim_time_ns": 150740.0,
+      "real_time_s": 2.5116922855377197,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "burst_is_one_transaction_when_it_fits",
       "status": "failed",
-      "sim_time_ns": 5980.0,
-      "real_time_s": 0.056261539459228516,
+      "sim_time_ns": 150860.0,
+      "real_time_s": 2.42761492729187,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "every_byte_lane_pattern",
       "status": "failed",
-      "sim_time_ns": 5760.0,
-      "real_time_s": 0.04966545104980469,
+      "sim_time_ns": 150640.0,
+      "real_time_s": 2.402677536010742,
       "error_type": "AssertionError",
-      "error_message": "sel 0x0: 0x1122c3d4 != 0x11223344"
+      "error_message": "sel 0x0: 0xb12233d4 != 0x11223344"
     },
     {
       "name": "mask_inside_a_burst",
       "status": "failed",
-      "sim_time_ns": 6560.0,
-      "real_time_s": 0.06402325630187988,
+      "sim_time_ns": 151440.0,
+      "real_time_s": 2.5667531490325928,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "register_writes_are_not_masked",
       "status": "failed",
-      "sim_time_ns": 5380.0,
-      "real_time_s": 0.04250812530517578,
+      "sim_time_ns": 150260.0,
+      "real_time_s": 2.5237631797790527,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 902359.9 ns: half period 9.0 ns\n  tCK @ 902379.9 ns: half period 9.0 ns\n  tCK @ 902399.9 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 3365319.9 ns: half period 9.0 ns\n  tCK @ 3365339.9 ns: half period 9.0 ns\n  tCK @ 3365359.9 ns: half period 9.0 ns"
     },
     {
       "name": "read_id_and_config_registers",
       "status": "failed",
-      "sim_time_ns": 5520.0,
-      "real_time_s": 0.04782819747924805,
+      "sim_time_ns": 150400.0,
+      "real_time_s": 2.336984872817993,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "write_then_read_back_register",
       "status": "failed",
-      "sim_time_ns": 5740.0,
-      "real_time_s": 0.053106069564819336,
+      "sim_time_ns": 150620.0,
+      "real_time_s": 2.6126906871795654,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "read_only_register_ignores_write",
       "status": "failed",
-      "sim_time_ns": 5740.0,
-      "real_time_s": 0.050788164138793945,
+      "sim_time_ns": 150620.0,
+      "real_time_s": 2.5927624702453613,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "register_access_does_not_touch_memory",
       "status": "failed",
-      "sim_time_ns": 5920.0,
-      "real_time_s": 0.061673641204833984,
+      "sim_time_ns": 150800.0,
+      "real_time_s": 2.4648032188415527,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 924739.9 ns: half period 9.0 ns\n  tCK @ 924759.9 ns: half period 9.0 ns\n  tCK @ 924779.9 ns: half period 9.0 ns\n  tCK @ 924799.9 ns: half period 9.0 ns\n  tCK @ 924819.9 ns: half period 9.0 ns\n  tCK @ 924839.9 ns: half period 9.0 ns\n  tCK @ 924859.9 ns: half period 9.0 ns\n  tCK @ 925059.9 ns: half period 9.0 ns\n  tCK @ 925079.9 ns: half period 9.0 ns\n  tCK @ 925099.9 ns: half period 9.0 ns\n  tCK @ 925279.9 ns: half period 9.0 ns\n  tCK @ 925299.9 ns: half period 9.0 ns\n  tCK @ 925319.9 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 3967219.9 ns: half period 9.0 ns\n  tCK @ 3967239.9 ns: half period 9.0 ns\n  tCK @ 3967259.9 ns: half period 9.0 ns\n  tCK @ 3967279.9 ns: half period 9.0 ns\n  tCK @ 3967299.9 ns: half period 9.0 ns\n  tCK @ 3967319.9 ns: half period 9.0 ns\n  tCK @ 3967339.9 ns: half period 9.0 ns\n  tCK @ 3967539.9 ns: half period 9.0 ns\n  tCK @ 3967559.9 ns: half period 9.0 ns\n  tCK @ 3967579.9 ns: half period 9.0 ns\n  tCK @ 3967759.9 ns: half period 9.0 ns\n  tCK @ 3967779.9 ns: half period 9.0 ns\n  tCK @ 3967799.9 ns: half period 9.0 ns"
     },
     {
       "name": "cr0_write_leaves_rwds_hi_z_50mhz",
       "status": "failed",
-      "sim_time_ns": 5820.0,
-      "real_time_s": 0.05230379104614258,
+      "sim_time_ns": 150700.0,
+      "real_time_s": 2.2782464027404785,
       "error_type": "AssertionError",
       "error_message": "period=20ns ca_rwds=0 val=0x8f17 sel=0xf: CR0 readback mismatch"
     },
     {
       "name": "cr0_write_leaves_rwds_hi_z_25mhz",
       "status": "passed",
-      "sim_time_ns": 47040.0,
-      "real_time_s": 0.20966172218322754
+      "sim_time_ns": 1206079.9999999995,
+      "real_time_s": 9.711836099624634
     },
     {
-      "name": "interval_is_honoured_and_pads_quiet",
+      "name": "reset_default_power_up_50mhz",
       "status": "failed",
-      "sim_time_ns": 5920.0,
-      "real_time_s": 0.05369734764099121,
+      "sim_time_ns": 150720.0,
+      "real_time_s": 2.051726818084717,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
-      "name": "interval_is_a_register",
+      "name": "reset_default_power_up_25mhz",
+      "status": "passed",
+      "sim_time_ns": 301440.0,
+      "real_time_s": 2.165156841278076
+    },
+    {
+      "name": "interval_is_honoured_and_pads_quiet",
       "status": "failed",
-      "sim_time_ns": 840.0,
-      "real_time_s": 0.02009296417236328,
+      "sim_time_ns": 150740.0,
+      "real_time_s": 2.2997329235076904,
       "error_type": "AssertionError",
-      "error_message": "{40: 181.0, 120: 181.0}"
+      "error_message": null
+    },
+    {
+      "name": "interval_is_a_register_with_floor",
+      "status": "failed",
+      "sim_time_ns": 150300.0,
+      "real_time_s": 1.7720036506652832,
+      "error_type": "AssertionError",
+      "error_message": "device-model violations:\n  tCK @ 6077679.9 ns: half period 9.0 ns\n  tCK @ 6077699.9 ns: half period 9.0 ns\n  tCK @ 6077719.9 ns: half period 9.0 ns\n  tCK @ 6077739.9 ns: half period 9.0 ns\n  tCK @ 6077759.9 ns: half period 9.0 ns\n  tCK @ 6077779.9 ns: half period 9.0 ns\n  tCK @ 6077799.9 ns: half period 9.0 ns"
     },
     {
       "name": "too_short_interval_is_flagged_by_the_model",
       "status": "failed",
-      "sim_time_ns": 420.0,
-      "real_time_s": 0.008732318878173828,
+      "sim_time_ns": 150300.0,
+      "real_time_s": 1.7320852279663086,
+      "error_type": "AssertionError",
+      "error_message": null
+    },
+    {
+      "name": "reset_default_tcsm_50mhz",
+      "status": "failed",
+      "sim_time_ns": 153820.0,
+      "real_time_s": 2.03241229057312,
+      "error_type": "AssertionError",
+      "error_message": null
+    },
+    {
+      "name": "reset_default_tcsm_25mhz",
+      "status": "failed",
+      "sim_time_ns": 307640.0,
+      "real_time_s": 2.2554073333740234,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "long_bursts_are_split_and_never_exceed_tcsm",
       "status": "failed",
-      "sim_time_ns": 7620.0,
-      "real_time_s": 0.10638260841369629,
+      "sim_time_ns": 154180.0,
+      "real_time_s": 2.125371217727661,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "margin_holds_across_tcsm_and_latency",
       "status": "failed",
-      "sim_time_ns": 5486.630000000005,
-      "real_time_s": 0.04493832588195801,
+      "sim_time_ns": 150366.6299999999,
+      "real_time_s": 2.037022113800049,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "margin_is_tight_not_loose",
       "status": "failed",
-      "sim_time_ns": 7280.0,
-      "real_time_s": 0.09078359603881836,
+      "sim_time_ns": 153280.0,
+      "real_time_s": 2.109682083129883,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "negative_control_limit_disabled_is_flagged",
       "status": "failed",
-      "sim_time_ns": 7620.0,
-      "real_time_s": 0.10109543800354004,
+      "sim_time_ns": 154180.0,
+      "real_time_s": 2.4814016819000244,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "budget_too_small_sets_status_bit",
       "status": "failed",
-      "sim_time_ns": 6222.0,
-      "real_time_s": 0.05874943733215332,
+      "sim_time_ns": 151102.0,
+      "real_time_s": 2.1466541290283203,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "doubles_only_when_rwds_high",
       "status": "failed",
-      "sim_time_ns": 5426.630000000005,
-      "real_time_s": 0.043395042419433594,
+      "sim_time_ns": 150306.6299999999,
+      "real_time_s": 2.2248575687408447,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "sampling_is_independent_of_rwds_skew_after_ck",
       "status": "failed",
-      "sim_time_ns": 5606.630000000005,
-      "real_time_s": 0.05592060089111328,
+      "sim_time_ns": 150486.6299999999,
+      "real_time_s": 1.848163366317749,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "doubled_latency_read_returns_correct_data",
       "status": "failed",
-      "sim_time_ns": 5446.630000000005,
-      "real_time_s": 0.04663419723510742,
+      "sim_time_ns": 150326.6299999999,
+      "real_time_s": 1.8721377849578857,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "doubled_latency_write_is_correct",
       "status": "failed",
-      "sim_time_ns": 5546.630000000005,
-      "real_time_s": 0.05227160453796387,
+      "sim_time_ns": 150426.6299999999,
+      "real_time_s": 1.9853706359863281,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "no_calibration_port_or_status_bit",
       "status": "passed",
-      "sim_time_ns": 5376.0,
-      "real_time_s": 0.04494333267211914
+      "sim_time_ns": 150256.0,
+      "real_time_s": 1.890906810760498
     },
     {
       "name": "one_ack_per_accepted_beat_and_none_unasked",
       "status": "passed",
-      "sim_time_ns": 7600.0,
-      "real_time_s": 0.08255672454833984
+      "sim_time_ns": 152440.0,
+      "real_time_s": 2.1188998222351074
     },
     {
       "name": "stall_back_pressures_and_data_is_not_lost",
       "status": "failed",
-      "sim_time_ns": 6700.0,
-      "real_time_s": 0.07405900955200195,
+      "sim_time_ns": 152699.99999999907,
+      "real_time_s": 2.0180578231811523,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "pipelined_reads_overlap",
       "status": "failed",
-      "sim_time_ns": 6800.0,
-      "real_time_s": 0.07157182693481445,
+      "sim_time_ns": 151680.0,
+      "real_time_s": 1.888408899307251,
       "error_type": "AssertionError",
       "error_message": "[0, 0, 0, 0]"
     },
     {
       "name": "dropping_cyc_does_not_cancel_an_accepted_beat",
       "status": "failed",
-      "sim_time_ns": 6480.0,
-      "real_time_s": 0.05076479911804199,
+      "sim_time_ns": 151360.0,
+      "real_time_s": 2.2113373279571533,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 1073491.1 ns: half period 9.0 ns\n  tCK @ 1073511.1 ns: half period 9.0 ns\n  tCK @ 1073531.1 ns: half period 9.0 ns\n  tCK @ 1073551.1 ns: half period 9.0 ns\n  tCK @ 1073571.1 ns: half period 9.0 ns\n  tCK @ 1073591.1 ns: half period 9.0 ns\n  tCK @ 1073611.1 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 8811551.1 ns: half period 9.0 ns\n  tCK @ 8811571.1 ns: half period 9.0 ns\n  tCK @ 8811591.1 ns: half period 9.0 ns\n  tCK @ 8811611.1 ns: half period 9.0 ns\n  tCK @ 8811631.1 ns: half period 9.0 ns\n  tCK @ 8811651.1 ns: half period 9.0 ns\n  tCK @ 8811671.1 ns: half period 9.0 ns"
     },
     {
       "name": "reads_see_earlier_writes_in_order",
       "status": "failed",
-      "sim_time_ns": 8100.0,
-      "real_time_s": 0.09726715087890625,
+      "sim_time_ns": 153320.0,
+      "real_time_s": 2.433748483657837,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "long_write_burst_with_random_host_gaps",
       "status": "failed",
-      "sim_time_ns": 13140.0,
-      "real_time_s": 0.17307591438293457,
+      "sim_time_ns": 158020.0,
+      "real_time_s": 2.74493670463562,
       "error_type": "AssertionError",
       "error_message": "rep 0 n 33"
     },
     {
       "name": "long_read_burst_with_random_host_gaps",
       "status": "failed",
-      "sim_time_ns": 19400.0,
-      "real_time_s": 0.43541812896728516,
+      "sim_time_ns": 168560.0,
+      "real_time_s": 3.2377285957336426,
       "error_type": "AssertionError",
       "error_message": "burst at 0 n 40"
     },
     {
       "name": "burst_longer_than_cs_low_budget_loses_nothing",
       "status": "failed",
-      "sim_time_ns": 14880.0,
-      "real_time_s": 0.36365175247192383,
+      "sim_time_ns": 178520.0,
+      "real_time_s": 4.374679088592529,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "non_sequential_beats_start_new_transactions",
       "status": "failed",
-      "sim_time_ns": 6140.0,
-      "real_time_s": 0.056571245193481445,
+      "sim_time_ns": 151020.0,
+      "real_time_s": 2.4849700927734375,
       "error_type": "AssertionError",
       "error_message": null
     }
@@ -370,33 +400,33 @@
     "results_xml": {
       "path": "flow/.klt/functional-verification/results_icarus.xml",
       "scope": "repo",
-      "sha256": "sha256:783c5ba7db64e83ca4462d5218dbcea65d3f269b5e0a7375e8c738989d86f1ef"
+      "sha256": "sha256:2d6b55467e8004a80a46d9ebe0ca1d7eca2690e18ef25859262476c542a6b3e4"
     },
     "test_log": {
       "path": "flow/.klt/functional-verification/test_icarus.log",
       "scope": "repo",
-      "sha256": "sha256:8c26ecf8e0c93421919477d065e07ef06e10f0b187b87f2052f0c66a314b6b25"
+      "sha256": "sha256:55840a8ed1ba85f40f8a036eadf8d361a64bbdf69b234091ba860187ee6c18f7"
     },
     "build_log": {
       "path": "flow/.klt/functional-verification/build_icarus.log",
       "scope": "repo",
       "sha256": "sha256:32d6de3225d3f08f0c91005c16e7243ed9d30ca69a886896b912472a4d51e5fb"
     },
-    "random_seed": 1797150949,
+    "random_seed": 1798213624,
     "source_defines": {},
     "env": {
       "HRBENCH_SAMPLE_NS": "0"
     },
     "initial_state": null,
     "sdf": {
-      "file": "/home/ubuntu/GitHub/sky130-hyperram-ctrl/.loom/worktrees/issue-256/layout/records/hyperram_ctrl.tt_025C_1v80.sdf",
+      "file": "/home/ubuntu/GitHub/sky130-hyperram-ctrl/.loom/worktrees/pr-263/layout/records/hyperram_ctrl.tt_025C_1v80.sdf",
       "corner": "typ",
       "entries": "all",
       "annotated": true,
       "partial": true,
       "dropped": {
         "timingcheck": {
-          "count": 504,
+          "count": 503,
           "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
         },
         "zero_delay_bus_port_source_interconnect": {
@@ -404,7 +434,7 @@
           "reason": "Icarus Verilog can fail to insert an intermodpath for an INTERCONNECT entry whose source is a bit-selected top-level input port -- such an entry fails with 'Could not find intermodpath!'. Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same source is left in place and still fails loudly"
         },
         "zero_delay_physical_only_interconnect": {
-          "count": 25,
+          "count": 16,
           "reason": "Icarus Verilog cannot insert an intermodpath for an INTERCONNECT entry that runs from a bit-selected top-level input port onto a pin of a physical-only instance (a router-inserted antenna diode, or a filler/tapcell whose model carries no timing) -- such an entry fails with 'Could not find intermodpath!'. The destination's elaborated model has no specify block and no output pin at all, so there is no modpath the entry could ever annotate and no logic that observes the pin; entries whose every min:typ:max delay value is zero are therefore removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same destination is left in place and still fails loudly"
         }
       },
