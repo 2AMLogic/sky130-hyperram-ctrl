@@ -24,6 +24,8 @@
 #       SDF vs its producing klt sta response) is fresh -- no simulator needed
 #   6c. the post-route STA records match the current requests, DEF and SPEF
 #       (self-tested first so `sta-postroute-note` cannot re-stamp stale inputs)
+#   6e. the committed layout was built from the committed netlist, by hash,
+#       or layout/STALE.json declares it stale (self-tested first; issue #274)
 #   7. the committed pre-layout STA note equals a fresh render of the
 #       committed record it sits beside (self-tested first; only the
 #       note<->record binding -- the record's own binding to the netlist
@@ -216,6 +218,16 @@ python3 -I flow/hyperram.py sta-postroute-check
 echo "== 6d/8 characterization table is fresh =="
 python3 -I scripts/derive_characterization.py --self-test
 python3 -I scripts/derive_characterization.py --check
+
+echo "== 6e/8 layout was built from the committed netlist =="
+# Items 2, 3, 4 and 11 once stayed `met` on a stale layout: item-2 evidence
+# binds only the GDS hash (issue #274). Compares the netlist with the
+# place-and-route response's input hash, and the GDS with evidence/item2.json.
+# An RTL fix may land ahead of its rebuild only with layout/STALE.json; see the
+# script's docstring, which also states what this chain does not prove. Needs
+# no klt, no yosys and no PDK.
+python3 -I scripts/check_layout_binding.py --self-test
+python3 -I scripts/check_layout_binding.py
 
 echo "== 7/8 pre-layout STA note is fresh =="
 # The pre-layout STA itself is local_only (needs OpenROAD + PDK; `make

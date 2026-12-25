@@ -11,6 +11,13 @@ make layout                   # klt place-and-route, then refresh layout/records
 make layout-check             # cheap: request inputs vs the committed response, GDS vs the item-2 envelope
 ```
 
+`npm run check:ci` also checks, offline, that the committed netlist is the one
+the committed response was routed from. An RTL fix that changes the netlist
+ahead of its rebuild must commit `layout/STALE.json`, mark items 2, 3, 4 and 11
+stale in `docs/ROADMAP.md` and add the stale banner to the repo README; the
+exact format is in `scripts/check_layout_binding.py`. The rebuild deletes the
+marker and reverts those lines (CI fails on a marker left behind).
+
 `make layout` needs OpenROAD and the sky130A PDK (`PDK=sky130A`, the default
 the Makefile exports). It reads the item-1 netlist
 `sim/hyperram/records/hyperram_ctrl.netlist.v` through

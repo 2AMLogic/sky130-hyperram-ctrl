@@ -18,16 +18,16 @@ all graded against a **draft** spec, so every verdict is provisional.
 | Item | State | Evidence, or what is missing |
 |---|---|---|
 | 1 Design sources | met | `rtl/hyperram_ctrl/`, `sim/hyperram/records/hyperram_ctrl.netlist.v`, re-minted under the pinned Yosys (#81, PR #87) |
-| 2 Layout | met, **stale** | `layout/records/hyperram_ctrl.gds` was routed from the netlist before the #48 fix (PR #51); `make layout-check` reports STALE |
-| 3 DRC clean | met, **stale** | `layout/records/drc.report.json`, on the stale GDS |
-| 4 LVS clean | met, **stale** | `layout/lvs/records/report.json`, on the stale GDS |
+| 2 Layout | met | `layout/records/hyperram_ctrl.gds`, routed from the committed netlist (bound by hash in `npm run check:ci`, #274) |
+| 3 DRC clean | met | `layout/records/drc.report.json` |
+| 4 LVS clean | met | `layout/lvs/records/report.json` |
 | 5 Full corner verification vs a ratified spec | unmet | no ratified spec (#2); no corner-complete timing record for the current netlist |
 | 6 Monte Carlo for statistical claims | unmet | no evidence; whether the spec makes a statistical claim is #2's call |
 | 7 Post-layout verification | unmet, **probed** | the SDF-annotated run exists and fails: 39 of 43 benches on `hyperram_ctrl.routed.v` with the DEF+SPEF SDF at `tt_025C_1v80` fail — the bench samples on the annotated CK pin edge (#199), so the six CA bytes decode and the residuals are the ~9/11 ns annotated CK half-period vs the model's 20 ns placeholder (#2) and host acknowledgement under annotation — the register configuration-read settle race (#200) is fixed (#203, `no_calibration_port_or_status_bit` now passes); #187 traced the typ CK/CA pins and found no fault in the CK launch path or the ICG (`sim/hyperram/records/CK-TRACE.md`); report `sim/hyperram/records/functional-verification-ctrl-sdf.report.json` |
 | 8 Characterization report | unmet | no report; needs items 5 and 7 |
 | 9 Testbenches shipped | met | `verification/ctrl/` (43 cocotb tests, one module per CT row, plus random traffic), `verification/pin_edge_sample/` (the bench's pin-edge pad sample, #205), `verification/hyperram_model/`, `evidence/item9.json` |
 | 10 Repo hygiene | met | `evidence/item10.json`, re-checked by `npm run check:ci` |
-| 11 Power delivery (structural) | met, **stale** | `layout/records/erc.report.json`, on the stale GDS |
+| 11 Power delivery (structural) | met | `layout/records/erc.report.json` |
 
 Also in the tree, outside the tier record:
 
@@ -143,13 +143,6 @@ them; open ones keep their done-criterion.
 As of the header sha above; live label state is
 [`WORK_PLAN.md`](../WORK_PLAN.md).
 
-- **Regenerate layout and its evidence (#52).** Unblocks when the batch image
-  can run DRC, LVS and ERC (see below). Done when `make layout-check` reports
-  fresh and items 2, 3, 4 and 11 cite records built from the current netlist.
-- **Bind the layout evidence to its source netlist.** After #52: items 2, 3, 4
-  and 11 stayed `met` on a stale layout because the item-2 envelope binds only
-  the GDS hash. Done when `npm run check:ci` fails on a netlist/layout
-  mismatch, or the gap is filed on klayout-tools as a grader gap.
 - **Pad and strobe-delay timing campaign (rows 11, 12, 14).** Now 4 and 5 are
   answered (records above); what remains is pad data from the I/O ring
   sibling (2AMLogic/sky130-io-ring#7) and the ngspice min/max pad-delay
@@ -177,7 +170,7 @@ As of the header sha above; live label state is
   `$setup`/`$hold` run against the cell library's placeholder timing, not
   the SDF's characterised limits. Setup/hold margin is the item-5 STA
   record's claim (#172), not this run's.
-- **Max-transition and max-capacitance violations.** After #52, on the fresh
+- **Max-transition and max-capacitance violations (#173).** On the current
   response. Done when each class is fixed or explained in `layout/README.md`.
 
 ## Later
@@ -198,8 +191,6 @@ As of the header sha above; live label state is
 
 ## Blocked and waiting
 
-- **#52** is held on 2AMLogic/2am#7142: the batch image runs place-and-route
-  but lacks magic, netgen and the sky130 PDK for DRC, LVS and ERC.
 - **#2 ratification** is a human/Champion act (`spec/README.md`); items 5, 6
   and 8 wait on it, drafting under #2 does not. Item 7 no longer waits on it
   either: the provisional SDF-annotated run exists (#171) and what it waits
