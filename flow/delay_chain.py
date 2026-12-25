@@ -57,11 +57,6 @@ TAP_NODES = ["dly02", "dly04", "dly06", "dly08", "dly10", "dly12", "dly14", "dly
 TAP_CELLS = [2 * (k + 1) for k in range(len(TAP_NODES))]
 N_CORNERS = 45  # 5 process x 3 temperature x 3 supply (decision 0004)
 
-EXPECTED_MEASUREMENTS = (
-    ["in_rise", "in_fall"]
-    + [f"tap{k}_{edge}" for k in range(len(TAP_NODES)) for edge in ("rise", "fall")]
-)
-
 
 class DeriveError(Exception):
     """The report cannot yield a record (a corner is missing entirely)."""
