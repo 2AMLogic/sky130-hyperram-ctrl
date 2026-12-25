@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Runner for the foundry stand-in pad ngspice campaign (issue #275).
 
-  pad_delay.py requests  regenerate sim/pad-delay/*.sp and requests/*.json from
-                         sim/pad-delay/corners.json
+  pad_delay.py requests  regenerate sim/pad-delay/*.sp, probes/*.sp and
+                          requests/*.json from sim/pad-delay/corners.json
   pad_delay.py sim NAME  submit requests/NAME.json through klt sim and write
-                         records/NAME.report.json (cross-check names first)
+                          records/NAME.report.json; cross-check names and
+                          probe-* names; never over a recorded report
   pad_delay.py derive    re-derive every table and RECORD.md from the committed
-                         reports; no ngspice, no PDK, no fleet
+                          reports; no ngspice, no PDK, no fleet
 
 The derivation is pure and refuses a partial or broken collection: every
 (corner, arc, edge, load) listed by corners.json must have a delay. A missing
 corner or a missing threshold crossing raises DeriveError and nothing is
-written. scripts/check_pad_delay_derive.py checks this in CI.
+written. While the cross-check against the timing files fails at any of its
+points, derive also refuses to publish the campaign's min/max table or e_pad.
+scripts/check_pad_delay_derive.py checks this in CI.
 """
 
 import csv
@@ -19,6 +22,8 @@ import io
 import itertools
 import json
 import os
+import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -30,6 +35,7 @@ MATRIX = BASE / "corners.json"
 LIBERTY = BASE / "liberty_excerpt.json"
 REC = BASE / "records"
 NOTES = REC / "NOTES.md"
+PROBES = BASE / "probes"
 EDGES = ("rise", "fall")
 # Stimulus schedule of the two decks (ns): a measured crossing belongs to the
 # stimulus edge whose window it falls in.
@@ -87,6 +93,24 @@ Xp 0 0 0 0 0 0 0 vccd enh 0 vddio vccd vddio vddio 0 0 inr nc_inh 0
 """
 
 
+def rails(vccd, vddio):
+    return f"""Vccd vccd 0 DC {vccd:.2f}
+Vddio vddio 0 DC {vddio:.2f}
+
+* Unit-amplitude timing sources, scaled to the corner's rails by B-sources.
+Vuenh uenh 0 DC 0 PWL(0 0 5n 0 6n 1)
+Benh enh 0 V=v(uenh)*v(vddio)
+"""
+
+
+def out_stimulus(load):
+    return f"""Vuout uout 0 DC 0 PULSE(0 1 40n 0.4333n 0.4333n 29.5667n 100n)
+Bout out 0 V=v(uout)*v(vccd)
+Voen oe_n 0 DC 0
+Cl pad 0 {load}p
+"""
+
+
 def instances(m):
     """Deck names: out{load} (OUT -> PAD), in (PAD -> IN), hi{load} and
     lo{load} (enable/disable while driving 1 and 0)."""
@@ -99,17 +123,14 @@ def split_instance(inst):
     return kind, int(inst[len(kind):]) if inst[len(kind):] else None
 
 
-def deck_text(inst, m):
-    kind, load = split_instance(inst)
+def deck_text(inst, m, load=None):
+    kind, listed = split_instance(inst)
+    load = listed if load is None else load
     if kind == "out":
-        return HEADER.format(title=f"OUT -> PAD at {load} pF") + OUTPUT_PAD + f"""
+        return HEADER.format(title=f"OUT -> PAD at {load} pF") + OUTPUT_PAD + """
 * OUT: rise at 40 ns, fall at 70 ns; 20-80 % time 0.26 ns (full ramp
 * 0.4333 ns), a grid point of the timing file's OUT slew index.
-Vuout uout 0 DC 0 PULSE(0 1 40n 0.4333n 0.4333n 29.5667n 100n)
-Bout out 0 V=v(uout)*v(vccd)
-Voen oe_n 0 DC 0
-Cl pad 0 {load}p
-"""
+""" + out_stimulus(load)
     if kind == "in":
         return HEADER.format(title="PAD -> IN") + INPUT_PAD + """
 * PAD is driven by a source (20-80 % time 1.0 ns, full ramp 1.6667 ns), so
@@ -168,22 +189,28 @@ def request_names(m):
     return out
 
 
-def request_for(name, m):
-    inst, units = request_names(m)[name]
-    return {
-        "backend": "batch",
+def corner_request(netlist, inst, units, m, backend="batch", timeout_s=200):
+    req = {
+        "backend": backend,
         "models": {"pdk": "sky130A", "lib": "libs.tech/ngspice/sky130.lib.spice"},
-        "netlist": f"../{inst}.sp",
+        "netlist": netlist,
         "engine": "ngspice",
         "analysis": {"kind": "tran", "args": f"25p {T_END:g}n 0 250p"},
         "corners": {"units": [{k: v for k, v in u.items() if k != "name"} for u in units]},
         # A unit measured about 30 s on the fleet and 80-200 s on a dispatch
         # host. The fleet caps a job at 3600 s and klt bounds one as
         # timeout_s x units + 120 s, hence 16 units per job, run 8 at a time.
-        "options": {"timeout_s": 200, "max_workers": 8},
-        "batch": {"runner_version_check": "warn", "max_units_per_job": 16},
-        "measurements": [_crossing(*s) for s in measurement_specs(inst, m)],
+        "options": {"timeout_s": timeout_s, "max_workers": 8},
     }
+    if backend == "batch":
+        req["batch"] = {"runner_version_check": "warn", "max_units_per_job": 16}
+    req["measurements"] = [_crossing(*s) for s in measurement_specs(inst, m)]
+    return req
+
+
+def request_for(name, m):
+    inst, units = request_names(m)[name]
+    return corner_request(f"../{inst}.sp", inst, units, m)
 
 
 def deck_path(inst):
@@ -198,10 +225,139 @@ def request_text(name, m):
     return json.dumps(request_for(name, m), indent=1) + "\n"
 
 
+# ---------------------------------------------------------------- probes
+
+# Single-corner probes of the cross-check discrepancy, each at PROBE_CORNER so
+# that liberty_excerpt.json gives the reference for its arc, edge and load.
+PROBE_CORNER = "xcheck_tt"
+PROBE_TIMEOUT_S = 900
+PLAIN_LOG = REC / "probe-plain.ngspice.txt"
+PLAIN_MEAS = ("out_rise", "out_fall", "pad_rise", "pad_fall")
+ANALOG_PINS = (("e0", "PAD_A_ESD_0_H"), ("e1", "PAD_A_ESD_1_H"), ("ne", "PAD_A_NOESD_H"))
+# How a probe's row relates to the cross-check. `point`: same load as the
+# cross-check lists, so the committed tolerance applies. `index`: a load of the
+# timing file's own index, which the cross-check does not list, so the row is
+# diagnostic. `load`: adds capacitance to the PAD node, so it is compared with
+# the committed figure only.
+POINT, INDEX, LOAD = "point", "index", "load"
+DIAGNOSTIC = "not a cross-check point"
+LOAD_CHANGED = "PAD load changed"
+
+
+def probe_unit(m):
+    return next(u for u in m["crosscheck"] if u["name"] == PROBE_CORNER)
+
+
+def probe_specs(m):
+    """{probe name: kind, base deck instance, load override, what it tests,
+    circuit added to the base deck} (None for the standalone deck)."""
+    pins = ", ".join(f"{pin} ({net})" for net, pin in ANALOG_PINS)
+    return {
+        "probe-analog-tie": dict(
+            kind=POINT, inst="out10", load=None, tests="analog-access pins shorted to PAD",
+            extra="\n".join(
+                ["* PROBE of the cross-check discrepancy (issue #275), one corner.",
+                 f"* {pins} are shorted to PAD by 0 V sources",
+                 "* instead of being left dangling."]
+                + [f"Vtie_{net} {net} pad DC 0" for net, _ in ANALOG_PINS]) + "\n"),
+        "probe-analog-load": dict(
+            kind=LOAD, inst="out10", load=None, tests="5 pF from each analog-access pin to ground",
+            extra=_analog_load(pins)),
+        "probe-analog-load-in": dict(
+            kind=LOAD, inst="in", load=None, tests="5 pF from each analog-access pin to ground",
+            extra=_analog_load(pins)),
+        "probe-out-load0p01": dict(
+            kind=INDEX, inst="out0", load=0.01,
+            tests="the timing file's lowest load index point (1.12721 pF)",
+            extra=_index_point("0.01 pF is index_2[0] of the OUT -> PAD table: 1.12721 pF with",
+                               "the file's 1.117215 pF PAD pin capacitance.")),
+        "probe-out-load550": dict(
+            kind=INDEX, inst="out0", load=550,
+            tests="the timing file's highest load index point (551.117 pF)",
+            extra=_index_point("550 pF is index_2[6] of the OUT -> PAD table: 551.117 pF with",
+                               "the file's 1.117215 pF PAD pin capacitance.")),
+        "probe-out-load89": dict(
+            kind=INDEX, inst="out0", load=89.187185,
+            tests="the timing file's second-highest load index point (90.3044 pF)",
+            extra=_index_point("89.187185 pF is index_2[5] of the OUT -> PAD table: 90.3044 pF with",
+                               "the file's 1.117215 pF PAD pin capacitance.")),
+        "probe-plain": dict(
+            kind=POINT, inst="out10", load=None, tests="complete standalone deck, run verbatim",
+            extra=None),
+    }
+
+
+def _analog_load(pins):
+    return "\n".join(
+        ["* PROBE of the cross-check discrepancy (issue #275), one corner.",
+         f"* 5 pF from each of {pins} to ground,",
+         "* far above any bond-pad or routing capacitance, instead of dangling."]
+        + [f"Cload_{net} {net} 0 5p" for net, _ in ANALOG_PINS]) + "\n"
+
+
+def _index_point(*which):
+    return "\n".join([
+        "* PROBE of the cross-check discrepancy (issue #275), one corner.",
+        *("* " + line for line in which),
+        "* Diagnostic only: not a cross-check point; the committed tolerance does",
+        "* not apply to it.", ""]) + "\n"
+
+
+def plain_deck_text(m):
+    """A complete standalone deck: the OUT -> PAD circuit at 10 pF at
+    PROBE_CORNER, with the model section, temperature, supplies, analysis and
+    thresholds all written out, so it runs verbatim with no corner wrapper."""
+    u = probe_unit(m)
+    vccd, vddio = u["supply_v"]["vccd"], u["supply_v"]["vddio"]
+    return f"""* OUT -> PAD at 10 pF, standalone PROBE deck (issue #275). GENERATED by flow/pad_delay.py requests -- edit there.
+*
+* A COMPLETE deck, run verbatim by a klt sim decks request, unlike the circuit
+* bodies beside it: the model section, the temperature, the supplies, the
+* analysis and the measurement thresholds are written here, so none of klt's
+* corner wrapper stands between this circuit and ngspice. Circuit, control
+* ties, stimulus and load are those of ../out10.sp at {PROBE_CORNER}:
+* {u["process"]} / {u["temperature_c"]} C / vccd {vccd:.2f} V / vddio {vddio:.2f} V.
+.include $PDK_ROOT/sky130A/libs.ref/sky130_fd_io/spice/sky130_fd_io.spice
+.lib $PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice {u["process"]}
+.temp {u["temperature_c"]}
+
+{rails(vccd, vddio)}{OUTPUT_PAD}
+* OUT: rise at 40 ns, fall at 70 ns; 20-80 % time 0.26 ns (full ramp 0.4333 ns).
+{out_stimulus(10)}
+.tran 25p {T_END:g}n 0 250p
+* 50 % of vccd at OUT and 50 % of vddio at PAD, as literal volts.
+.meas tran out_rise when v(out)={vccd / 2:g} rise=1
+.meas tran out_fall when v(out)={vccd / 2:g} fall=1
+.meas tran pad_rise when v(pad)={vddio / 2:g} rise=1
+.meas tran pad_fall when v(pad)={vddio / 2:g} fall=1
+.end
+"""
+
+
+def probe_deck_text(name, m):
+    spec = probe_specs(m)[name]
+    if spec["extra"] is None:
+        return plain_deck_text(m)
+    return deck_text(spec["inst"], m, spec["load"]) + spec["extra"]
+
+
+def probe_request(name, m):
+    if name == "probe-plain":
+        return {"backend": "local", "models": {"pdk": "sky130A"},
+                "decks": [{"id": "plain", "deck": f"../probes/{name}.sp"}],
+                "options": {"timeout_s": PROBE_TIMEOUT_S}}
+    spec = probe_specs(m)[name]
+    return corner_request(f"../probes/{name}.sp", spec["inst"], [probe_unit(m)], m,
+                          backend="local", timeout_s=PROBE_TIMEOUT_S)
+
+
 def generated(m):
     """{path: text} of every deck and request."""
     out = {deck_path(i): deck_text(i, m) for i in instances(m)}
+    out.update({PROBES / f"{n}.sp": probe_deck_text(n, m) for n in probe_specs(m)})
     out.update({request_path(n): request_text(n, m) for n in request_names(m)})
+    out.update({request_path(n): json.dumps(probe_request(n, m), indent=1) + "\n"
+                for n in probe_specs(m)})
     return out
 
 
@@ -244,10 +400,12 @@ def _delay(corner, trig, targ, start, stop):
     return found[1] - found[0], None
 
 
-def arc_specs(inst):
-    """(arc, edge, load, trig, targ, window) -- edge is the output's direction."""
+def arc_specs(inst, load=None):
+    """(arc, edge, load, trig, targ, window) -- edge is the output's direction;
+    `load` overrides the deck's own load."""
     first, second = (T_FIRST, T_SECOND), (T_SECOND, T_END)
     kind, c = split_instance(inst)
+    c = c if load is None else load
     if kind == "out":
         return [("out_pad", "rise", c, "out_rise", "pad_rise", first),
                 ("out_pad", "fall", c, "out_fall", "pad_fall", second)]
@@ -260,9 +418,11 @@ def arc_specs(inst):
             ("oe_disable", dis, c, "oen_rise", "dis", second)]
 
 
-def extract(report, deck, units):
-    """{(corner key, arc, edge, load): delay_ns} for every listed unit, or
-    raise DeriveError naming every absent corner and unmeasurable arc."""
+def measure(report, deck, units, load=None):
+    """({(corner key, arc, edge, load): delay_ns}, problems) for every listed
+    unit. `problems` holds (corner key, arc, edge, load, reason) for every
+    corner that did not pass and every arc whose delay could not be read. A
+    corner that is missing, duplicated or unlisted raises DeriveError."""
     by_key = {}
     for c in report.get("corners") or []:
         k = _key(c.get("process"), c.get("temperature_c"), c.get("supply_v") or {})
@@ -280,16 +440,28 @@ def extract(report, deck, units):
     for k in want:
         c = by_key[k]
         if c.get("status") != "pass":
-            bad.append(f"{corner_label(k)} status={c.get('status')!r}")
+            bad.append((k, None, None, None, f"status={c.get('status')!r}"))
             continue
-        for arc, edge, load, trig, targ, (a, b) in arc_specs(deck):
+        for arc, edge, c_load, trig, targ, (a, b) in arc_specs(deck, load):
             d, why = _delay(c, trig, targ, a, b)
             if d is None:
-                bad.append(f"{corner_label(k)} {arc} {edge} {load}: {why}")
+                bad.append((k, arc, edge, c_load, why))
             else:
-                values[(k, arc, edge, load)] = d
+                values[(k, arc, edge, c_load)] = d
+    return values, bad
+
+
+def _problem(p):
+    k, arc, edge, load, why = p
+    return f"{corner_label(k)} {why}" if arc is None else f"{corner_label(k)} {arc} {edge} {load}: {why}"
+
+
+def extract(report, deck, units, load=None):
+    """{(corner key, arc, edge, load): delay_ns} for every listed unit, or
+    raise DeriveError naming every absent corner and unmeasurable arc."""
+    values, bad = measure(report, deck, units, load)
     if bad:
-        raise DeriveError(f"{deck}: {len(bad)} failed result(s): {bad[:6]}")
+        raise DeriveError(f"{deck}: {len(bad)} failed result(s): {[_problem(p) for p in bad[:6]]}")
     return values
 
 
@@ -316,6 +488,17 @@ def liberty_delay(table, slew, load):
     return _interp(slew, table["index_1"], per_slew)
 
 
+def liberty_reference(lib, tol, arc, edge, load):
+    """(timing file's delay, committed tolerance, slew index, load index)."""
+    table = lib["arcs"][arc][edge]
+    if arc == "out_pad":
+        slew, idx = tol["out_slew_20_80_ns"], load + lib["pad_capacitance_pf"]
+    else:
+        slew, idx = tol["pad_slew_20_80_ns"], tol["in_load_pf"]
+    ref = liberty_delay(table, slew, idx)
+    return ref, max(tol["abs_ns"], tol["rel"] * ref), slew, idx
+
+
 def _collect(reports, m, prefix, units):
     values = {}
     for inst in instances(m):
@@ -337,13 +520,7 @@ def crosscheck(reports, m, liberty):
         for (kk, arc, edge, load), spice in values.items():
             if kk != k:
                 continue
-            table = lib["arcs"][arc][edge]
-            if arc == "out_pad":
-                slew, idx = tol["out_slew_20_80_ns"], load + lib["pad_capacitance_pf"]
-            else:
-                slew, idx = tol["pad_slew_20_80_ns"], tol["in_load_pf"]
-            ref = liberty_delay(table, slew, idx)
-            limit = max(tol["abs_ns"], tol["rel"] * ref)
+            ref, limit, slew, idx = liberty_reference(lib, tol, arc, edge, load)
             rows.append({"point": u["name"], "arc": arc, "edge": edge, "load_pf": load,
                          "liberty_slew_ns": slew, "liberty_load_index_pf": idx,
                          "spice_ns": spice, "liberty_ns": ref, "diff_ns": spice - ref,
@@ -381,6 +558,17 @@ def derive(reports, m, liberty):
             "epad": epad, "crosscheck": crosscheck(reports, m, liberty)}
 
 
+def publish_guard(rows):
+    """Refuse the campaign's table and e_pad while the cross-check fails."""
+    failed = [r for r in rows if r["result"] != "pass"]
+    if failed:
+        f = failed[0]
+        raise DeriveError(
+            f"the cross-check fails at {len(failed)} of {len(rows)} points (first: {f['point']} "
+            f"{f['arc']} {f['edge']} {f['load_pf']} pF, diff {f['diff_ns']:+.4f} ns, limit "
+            f"{f['limit_ns']:.4f} ns); the min/max table and e_pad are not published from this bench")
+
+
 def _worst(rows):
     return max(rows, key=lambda r: r["spread_ns"])
 
@@ -401,10 +589,150 @@ def epad_summary(rec):
     return out
 
 
+# ---------------------------------------------------------------- probes
+
+def report_path(name):
+    return REC / f"{name}.report.json"
+
+
+def check_new_report(name):
+    """Recorded results are append-only: sim never runs over a report."""
+    if report_path(name).exists():
+        sys.exit(f"FATAL: {report_path(name).relative_to(REPO)} exists; recorded results are "
+                 "append-only, so a rerun goes under a new name")
+
+
+def keep_plain_log(name):
+    """The plain probe's ngspice output is its evidence. klt leaves the stdout
+    of a verbatim deck in its artifact directory; copy it beside the report."""
+    rep = _load(name)
+    unit = rep["units"][0]
+    outdir = Path(rep["outdir"])
+    PLAIN_LOG.write_text((outdir / unit["stdout"]).read_text())
+    shutil.rmtree(outdir, ignore_errors=True)
+    try:
+        outdir.parent.rmdir()
+    except OSError:
+        pass
+
+
+def _plain_corner(name, m):
+    """The plain probe's four crossings, read from ngspice's own .meas output,
+    as a one-corner klt-style report."""
+    rep = _load(name)
+    found = dict(re.findall(r"^\s*(\S+)\s*=\s*([-+\d.eE]+)\s*$", PLAIN_LOG.read_text(), re.M))
+    times = {n: float(found[n]) * 1e9 for n in PLAIN_MEAS if n in found}
+    if rep.get("status") != "pass" or len(times) != len(PLAIN_MEAS):
+        raise DeriveError(f"{name}: status={rep.get('status')!r}, .meas results read: {sorted(times)}")
+    u = probe_unit(m)
+    return {"corners": [dict(
+        process=u["process"], temperature_c=u["temperature_c"], supply_v=dict(u["supply_v"]),
+        status="pass",
+        measurements=[{"name": n, "status": "pass",
+                       "crossings": {"times": [times[n] * 1e-9], "truncated": False}} for n in PLAIN_MEAS])]}
+
+
+def probe_report(name, m):
+    return _plain_corner(name, m) if name == "probe-plain" else _load(name)
+
+
+NO_DELAY = "no delay"
+
+
+def probe_rows(name, report, m, liberty, xvalues):
+    """One row per arc and edge of a probe: its delay; `baseline_ns`, the
+    committed cross-check figure at the same point, and `shift_ns`, probe
+    minus baseline; `liberty_ns`, the timing file's figure, and `diff_ns`,
+    probe minus timing file. The committed tolerance is applied only to a
+    `point` probe; an `index` probe's row is diagnostic and a `load` probe's
+    row, whose PAD load is no longer the listed one, gets no timing file. An
+    arc with no threshold crossing is a `NO_DELAY` row, never a delay."""
+    spec = probe_specs(m)[name]
+    u = probe_unit(m)
+    lib, tol = liberty["files"][PROBE_CORNER], m["crosscheck_tolerance"]
+    values, bad = measure(report, spec["inst"], [u], spec["load"])
+    rows = []
+    for _kk, arc, edge, load, why in bad:
+        row = {"probe": name, "tests": spec["tests"], "arc": arc, "edge": edge, "load_pf": load,
+               "spice_ns": None, "baseline_ns": None, "shift_ns": None, "liberty_ns": None,
+               "diff_ns": None, "limit_ns": None, "result": f"{NO_DELAY}: {why}"}
+        if spec["kind"] == INDEX and arc is not None:
+            row["liberty_ns"] = liberty_reference(lib, tol, arc, edge, load)[0]
+        rows.append(row)
+    for (kk, arc, edge, load), spice in values.items():
+        base = xvalues.get((kk, arc, edge, load))
+        row = {"probe": name, "tests": spec["tests"], "arc": arc, "edge": edge, "load_pf": load,
+               "spice_ns": spice, "baseline_ns": base, "shift_ns": None if base is None else spice - base}
+        if spec["kind"] == LOAD:
+            row.update(liberty_ns=None, diff_ns=None, limit_ns=None, result=LOAD_CHANGED)
+        else:
+            ref, limit, _, _ = liberty_reference(lib, tol, arc, edge, load)
+            row.update(liberty_ns=ref, diff_ns=spice - ref)
+            if spec["kind"] == POINT:
+                row.update(limit_ns=limit, result="pass" if abs(spice - ref) <= limit else "FAIL")
+            else:
+                row.update(limit_ns=None, result=DIAGNOSTIC)
+        rows.append(row)
+    return rows
+
+
+def probe_table(m, liberty, xvalues):
+    rows = []
+    for name in probe_specs(m):
+        if report_path(name).exists():
+            rows += probe_rows(name, probe_report(name, m), m, liberty, xvalues)
+    return rows
+
+
+def _signed(v):
+    return f"{0.0 if abs(v) < 5e-5 else v:+.4f}"
+
+
+def probe_summary(rows, m):
+    """The record's statement on its probes, from the rows alone."""
+    if not rows:
+        return f"No probe is recorded ({len(probe_specs(m))} defined)."
+    names = list(dict.fromkeys(r["probe"] for r in rows))
+    at = [r for r in rows if r["result"] in ("pass", "FAIL")]
+    text = f"{len(names)} of {len(probe_specs(m))} probes are recorded."
+    if at:
+        moved = max(at, key=lambda r: abs(r["shift_ns"]))
+        text += (
+            f" {sum(r['result'] == 'pass' for r in at)} of {len(at)} probe results at cross-check "
+            f"points are inside the tolerance. The largest change from the committed figure among "
+            f"them is {_signed(moved['shift_ns'])} ns ({moved['probe']}, {moved['arc']} "
+            f"{moved['edge']}, {moved['load_pf']} pF).")
+    loaded = [r for r in rows if r["result"] == LOAD_CHANGED]
+    if loaded:
+        text += (" Probes that load the analog-access pins with 5 pF each move the delay by "
+                 + "; ".join(f"{_signed(r['shift_ns'])} ns ({r['arc']} {r['edge']})" for r in loaded) + ".")
+    diag = sorted((r for r in rows if r["result"] == DIAGNOSTIC), key=lambda r: r["load_pf"])
+    if diag:
+        text += (" Schematic minus timing file at the OUT -> PAD table's own load index points: "
+                 + "; ".join(f"{r['load_pf']:g} pF {r['edge']} {_signed(r['diff_ns'])} ns" for r in diag) + ".")
+    none = [r for r in rows if r["result"].startswith(NO_DELAY)]
+    if none:
+        text += " No delay could be read for " + "; ".join(
+            f"{r['probe']} at {r['load_pf']:g} pF, {r['arc']} {r['edge']}: {r['why']}"
+            + (f", against {r['liberty_ns']:.4f} ns in the timing file"
+               if r["liberty_ns"] is not None else "")
+            for r in _with_why(none)) + "."
+    return text
+
+
+def _with_why(rows):
+    for r in rows:
+        yield dict(r, why=r["result"][len(NO_DELAY) + 2:])
+
+
+# ---------------------------------------------------------------- rendering
+
 def _cell(v):
     if v is None:
         return "n/a"
-    return f"{v:.4f}" if isinstance(v, float) else str(v)
+    if isinstance(v, float):
+        return f"{0.0 if abs(v) < 5e-5 else v:.4f}"
+    return str(v)
 
 
 def csv_text(rows):
@@ -439,7 +767,28 @@ def render_provenance(reports):
     return "\n".join(lines)
 
 
-def render_outputs(rec, reports, notes):
+PROBES_SECTION = [
+    "## Probes of the discrepancy", "",
+    "Single-corner local runs at `{0}`. `spice_ns` is the probe's delay; `baseline_ns` is the "
+    "committed cross-check figure at the same point and `shift_ns` the probe minus it; "
+    "`liberty_ns` is the timing file's figure and `diff_ns` the probe minus it. Only a probe that "
+    "leaves the PAD load as the cross-check lists it gets the committed tolerance; a probe at "
+    "one of the timing file's own load index points is diagnostic, and a probe that puts "
+    "capacitance on the analog-access pins changes the PAD load, so it is compared with the "
+    "committed figure only. Each probe's circuit is in `../probes/`, its report in "
+    "`probe-*.report.json` and, for the standalone deck, ngspice's own output in "
+    "`probe-plain.ngspice.txt`.", "",
+    "{1}", ""]
+
+
+def render_probes(probes):
+    if not probes:
+        return []
+    return [line.format(PROBE_CORNER, md_table(probes)) if "{" in line else line
+            for line in PROBES_SECTION]
+
+
+def render_outputs(rec, reports, notes, probes=()):
     """{file name: text} -- the whole committed derivation."""
     failed = [r for r in rec["crosscheck"] if r["result"] != "pass"]
     verdict = (f"**CROSS-CHECK FAILED: {len(failed)} of {len(rec['crosscheck'])} points are outside "
@@ -455,6 +804,7 @@ def render_outputs(rec, reports, notes):
         notes.strip(), "",
         "## Cross-check against the timing files", "",
         md_table(rec["crosscheck"]), "",
+        *render_probes(probes),
         f"## Delay table: min, max and spread over {rec['n_corners']} corners", "",
         "`load_pf` is the capacitance on PAD; `n/a` for PAD -> IN, where PAD is driven by a source. "
         "`edge` is the direction of the measured output.", "",
@@ -474,7 +824,7 @@ def render_outputs(rec, reports, notes):
 
 
 def _load(name):
-    return json.loads((REC / f"{name}.report.json").read_text())
+    return json.loads(report_path(name).read_text())
 
 
 def _crosscheck_reports(m):
@@ -485,7 +835,7 @@ def _crosscheck_reports(m):
     for name, (inst, units) in request_names(m).items():
         if not name.startswith("xcheck-"):
             continue
-        if (REC / f"{name}.report.json").exists():
+        if report_path(name).exists():
             out[name] = _load(name)
             continue
         out[name] = {"corners": [c for u in units
@@ -494,30 +844,49 @@ def _crosscheck_reports(m):
 
 
 def committed_outputs():
-    """The full record once the campaign reports are in; a cross-check-only
-    record while none of them is. A partly collected campaign is an error."""
+    """The full record once the campaign reports are in, refused while the
+    cross-check fails; a cross-check-only record while none of them is. A
+    partly collected campaign is an error."""
     m = matrix()
     liberty = json.loads(LIBERTY.read_text())
     xchecks = _crosscheck_reports(m)
-    campaign = [i for i in instances(m) if (REC / f"{i}.report.json").exists()]
+    probes = probe_table(m, liberty, _collect(xchecks, m, "xcheck-", m["crosscheck"]))
+    campaign = [i for i in instances(m) if report_path(i).exists()]
+    csvs = {"probes.csv": csv_text(probes)} if probes else {}
     if campaign:
+        publish_guard(crosscheck(xchecks, m, liberty))
         reports = {**xchecks, **{i: _load(i) for i in campaign}}
         rec = derive(reports, m, liberty)
-        return render_outputs(rec, reports, NOTES.read_text())
+        return {**render_outputs(rec, reports, NOTES.read_text(), probes), **csvs}
     rows = crosscheck(xchecks, m, liberty)
     failed = sum(r["result"] != "pass" for r in rows)
+    if failed:
+        title = "cross-check failed, no min/max"
+        state = ("The campaign is not run from this bench while the cross-check fails, and `derive` "
+                 "refuses to publish its table: no min, max, spread or `e_pad` figure exists.")
+    else:
+        title = "cross-check only"
+        state = ("To finish: submit every `../requests/<deck>.json` (the ten names without `xcheck-`) with "
+                 "`python3 flow/pad_delay.py sim <deck>`, then `python3 flow/pad_delay.py derive`.")
     md = "\n".join([
-        "# Foundry stand-in pad delay: cross-check only (issue #275)", "",
+        f"# Foundry stand-in pad delay: {title} (issue #275)", "",
         "**The 60-corner campaign has NOT been run. There is no min, max or spread here.** "
         "Foundry stand-in pad `sky130_fd_io__top_gpiov2`, not the I/O ring's own cell; PDK "
         "schematic SPICE view, without layout parasitics beyond what the cell view contains.", "",
         f"**Cross-check: {len(rows) - failed} of {len(rows)} points inside the tolerance stated "
-        f"before the run, {failed} outside it.**", "",
-        "To finish: submit every `../requests/<deck>.json` (the ten names without `xcheck-`) with "
-        "`python3 flow/pad_delay.py sim <deck>`, then `python3 flow/pad_delay.py derive`.", "",
+        f"before the run, {failed} outside it. "
+        + ("It fails at {} of {} points.**".format(failed, len(rows)) if failed
+           else "It passes at every point.**"), "",
+        state, "",
+        probe_summary(probes, m), "",
         NOTES.read_text().strip(), "",
-        "## Cross-check against the timing files", "", md_table(rows), ""])
-    return {"crosscheck.csv": csv_text(rows), "RECORD.md": md}
+        "## Cross-check against the timing files", "", md_table(rows), "",
+        *render_probes(probes)])
+    return {"crosscheck.csv": csv_text(rows), **csvs, "RECORD.md": md}
+
+
+def submit_names(m):
+    return sorted(list(request_names(m)) + list(probe_specs(m)))
 
 
 def main(argv):
@@ -526,12 +895,20 @@ def main(argv):
         for path, text in generated(m).items():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
-    elif len(argv) == 3 and argv[1] == "sim" and argv[2] in request_names(m):
+    elif len(argv) == 3 and argv[1] == "sim" and argv[2] in submit_names(m):
+        name = argv[2]
+        check_new_report(name)
         env = dict(os.environ)
         env.setdefault("PDK_ROOT", os.path.expanduser("~/.ciel"))
         REC.mkdir(parents=True, exist_ok=True)
-        klt_json("sim", str(request_path(argv[2])), "--wait-for-capacity", "600",
-                 "--report-out", str(REC / f"{argv[2]}.report.json"), env=env)
+        if name in probe_specs(m):
+            klt_json("sim", str(request_path(name)), "--backend", "local",
+                     "--report-out", str(report_path(name)), env=env)
+            if name == "probe-plain":
+                keep_plain_log(name)
+        else:
+            klt_json("sim", str(request_path(name)), "--wait-for-capacity", "600",
+                     "--report-out", str(report_path(name)), env=env)
     elif argv[1:] == ["derive"]:
         try:
             outputs = committed_outputs()

@@ -4,7 +4,7 @@
   "kind": "digital",
   "spec": {
     "path": "spec/target-spec.md",
-    "sha256": "sha256:bd0b9dbe8dc26e532d923397f5c10f0ccf58a4ccd34e6df1c0eda634d873aa7f",
+    "sha256": "sha256:a8a9ddb155b54af5a9307e1bf397c074102f39a9559aae99d29a44eb3bbddeaa",
     "status": "draft_unratified",
     "ratification_issue": "#2",
     "row_count": 21

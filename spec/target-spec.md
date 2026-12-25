@@ -71,8 +71,13 @@ characterization in rows 11/14. **ngspice cross-check, 2026-12-25**
 SPICE view of the foundry stand-in pad `top_gpiov2` simulates, but is faster
 than the timing files at all 16 points compared (`OUT -> PAD` by 1.2-2.2 ns,
 `PAD -> IN` by 0.33-0.67 ns; tt/25 C and ss/100 C), outside the tolerance
-stated beforehand. The cause is not established. The 60-corner min/max campaign
-has not run, so there is still **no minimum and no spread**. Until it lands, any pad delay
+stated beforehand. Seven single-corner probes of the discrepancy rule out a
+bench error and the unconnected analog-access pins and place the difference in
+the cell's own delay, not in its load; the cause is not established, and no
+view of the cell that could settle it is public. The 60-corner min/max campaign
+is therefore not run from this bench, so there is still **no minimum and no
+spread**, and the schematic SPICE view cannot supply them as it stands. Until
+a bench passes the cross-check, any pad delay
 taken from SPICE as a fixed min/max budget applied to STA I/O constraints
 must be stated in each timing result. The pinned `klt` 0.8.0 cannot drive
 this experiment (it cannot load a second liberty/LEF for a macro cell and
