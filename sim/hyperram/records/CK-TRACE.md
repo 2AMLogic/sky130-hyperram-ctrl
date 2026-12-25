@@ -194,3 +194,23 @@ across-PVT duty claim -- the delay-chain campaign
 (`sim/delay-chain/records/RECORD.md`) owns the chain's PVT behaviour, #2 owns
 the duty requirement, and the pad-facing half stays with the I/O-ring sibling.
 No spec row is called met here.
+
+## Update 2026-12-25: re-run after the reset-default change (issue #255)
+
+Everything above describes the earlier layout and is kept unchanged. `make
+ck-trace ck-trace-gl0` was re-run on the regenerated netlist, routed netlist and
+SDF (`tt_025C_1v80`, typ; Icarus 13.0, klt 0.9.2). Both runs print `TRACE_OK`.
+The power-up floor now holds CS# high for 7,500 clocks, so the transfers start
+after 150 us.
+
+Annotated run, `$realtime` ns:
+
+| transfer | CK edge times | DQ at the edge | DQ 5 ns after the edge |
+|---|---|---|---|
+| register write (CA) | 150196.630 150207.633 150216.630 150227.633 150236.630 150247.633 | `60 00 01 00 00 00` | `60 01 00 00 00 00` |
+| memory read (CA) | 150536.630 150547.633 150556.630 150567.633 150576.630 150587.633 | `a0 00 00 55 00 02` | `20 00 55 00 02 00` |
+
+- DQ at the CK edges is the expected CA sequence for both transfers.
+- CK high / low at the pins is 11.003 / 8.997 ns at the 20 ns core period, so
+  the low half-period is still under the model's 10 ns check.
+- The margin and tap-latency figures above were not re-derived.
