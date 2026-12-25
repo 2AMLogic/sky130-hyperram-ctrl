@@ -100,8 +100,9 @@ to run over a recorded report.
   resistors each. Shorting all three to PAD changes nothing. 5 pF from each to
   ground, far more than an unconnected pin carries, moves `OUT -> PAD` by less
   than 15 pF directly on PAD would (two of the three loads sit behind
-  resistors) and leaves `PAD -> IN` unchanged, because there PAD is driven by
-  a source. The timing file lists no capacitance on these pins.
+  resistors), leaves it still below the timing file's figure at 10 pF, and
+  leaves `PAD -> IN` unchanged, because there PAD is driven by a source. The
+  timing file lists no capacitance on these pins.
 - **Load index points, `probe-out-load0p01`, `probe-out-load89`,
   `probe-out-load550`.** The timing file's own lowest, second-highest and
   highest load index points, outside the cross-check and without its

@@ -644,9 +644,10 @@ def probe_rows(name, report, m, liberty, xvalues):
     committed cross-check figure at the same point, and `shift_ns`, probe
     minus baseline; `liberty_ns`, the timing file's figure, and `diff_ns`,
     probe minus timing file. The committed tolerance is applied only to a
-    `point` probe; an `index` probe's row is diagnostic and a `load` probe's
-    row, whose PAD load is no longer the listed one, gets no timing file. An
-    arc with no threshold crossing is a `NO_DELAY` row, never a delay."""
+    `point` probe. An `index` probe (a load of the timing file's own index,
+    outside the cross-check) and a `load` probe (its PAD load is no longer the
+    listed one) carry the timing file's figure as information only. An arc
+    with no threshold crossing is a `NO_DELAY` row, never a delay."""
     spec = probe_specs(m)[name]
     u = probe_unit(m)
     lib, tol = liberty["files"][PROBE_CORNER], m["crosscheck_tolerance"]
@@ -663,15 +664,12 @@ def probe_rows(name, report, m, liberty, xvalues):
         base = xvalues.get((kk, arc, edge, load))
         row = {"probe": name, "tests": spec["tests"], "arc": arc, "edge": edge, "load_pf": load,
                "spice_ns": spice, "baseline_ns": base, "shift_ns": None if base is None else spice - base}
-        if spec["kind"] == LOAD:
-            row.update(liberty_ns=None, diff_ns=None, limit_ns=None, result=LOAD_CHANGED)
+        ref, limit, _, _ = liberty_reference(lib, tol, arc, edge, load)
+        row.update(liberty_ns=ref, diff_ns=spice - ref)
+        if spec["kind"] == POINT:
+            row.update(limit_ns=limit, result="pass" if abs(spice - ref) <= limit else "FAIL")
         else:
-            ref, limit, _, _ = liberty_reference(lib, tol, arc, edge, load)
-            row.update(liberty_ns=ref, diff_ns=spice - ref)
-            if spec["kind"] == POINT:
-                row.update(limit_ns=limit, result="pass" if abs(spice - ref) <= limit else "FAIL")
-            else:
-                row.update(limit_ns=None, result=DIAGNOSTIC)
+            row.update(limit_ns=None, result=LOAD_CHANGED if spec["kind"] == LOAD else DIAGNOSTIC)
         rows.append(row)
     return rows
 
@@ -773,9 +771,9 @@ PROBES_SECTION = [
     "committed cross-check figure at the same point and `shift_ns` the probe minus it; "
     "`liberty_ns` is the timing file's figure and `diff_ns` the probe minus it. Only a probe that "
     "leaves the PAD load as the cross-check lists it gets the committed tolerance; a probe at "
-    "one of the timing file's own load index points is diagnostic, and a probe that puts "
-    "capacitance on the analog-access pins changes the PAD load, so it is compared with the "
-    "committed figure only. Each probe's circuit is in `../probes/`, its report in "
+    "one of the timing file's own load index points, or one that puts capacitance on the "
+    "analog-access pins and so changes the PAD load, carries the timing file's figure as "
+    "information only. Each probe's circuit is in `../probes/`, its report in "
     "`probe-*.report.json` and, for the standalone deck, ngspice's own output in "
     "`probe-plain.ngspice.txt`.", "",
     "{1}", ""]

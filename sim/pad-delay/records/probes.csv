@@ -1,10 +1,10 @@
 probe,tests,arc,edge,load_pf,spice_ns,baseline_ns,shift_ns,liberty_ns,diff_ns,limit_ns,result
 probe-analog-tie,analog-access pins shorted to PAD,out_pad,rise,10,3.1837,3.1837,0.0000,4.5623,-1.3787,0.6843,FAIL
 probe-analog-tie,analog-access pins shorted to PAD,out_pad,fall,10,3.4875,3.4874,0.0000,4.8596,-1.3721,0.7289,FAIL
-probe-analog-load,5 pF from each analog-access pin to ground,out_pad,rise,10,3.8856,3.1837,0.7020,n/a,n/a,n/a,PAD load changed
-probe-analog-load,5 pF from each analog-access pin to ground,out_pad,fall,10,4.7344,3.4874,1.2469,n/a,n/a,n/a,PAD load changed
-probe-analog-load-in,5 pF from each analog-access pin to ground,pad_in,rise,n/a,1.0880,1.0897,-0.0017,n/a,n/a,n/a,PAD load changed
-probe-analog-load-in,5 pF from each analog-access pin to ground,pad_in,fall,n/a,1.2330,1.2311,0.0018,n/a,n/a,n/a,PAD load changed
+probe-analog-load,5 pF from each analog-access pin to ground,out_pad,rise,10,3.8856,3.1837,0.7020,4.5623,-0.6767,n/a,PAD load changed
+probe-analog-load,5 pF from each analog-access pin to ground,out_pad,fall,10,4.7344,3.4874,1.2469,4.8596,-0.1252,n/a,PAD load changed
+probe-analog-load-in,5 pF from each analog-access pin to ground,pad_in,rise,n/a,1.0880,1.0897,-0.0017,1.4240,-0.3359,n/a,PAD load changed
+probe-analog-load-in,5 pF from each analog-access pin to ground,pad_in,fall,n/a,1.2330,1.2311,0.0018,1.6277,-0.3947,n/a,PAD load changed
 probe-out-load0p01,the timing file's lowest load index point (1.12721 pF),out_pad,rise,0.0100,1.7744,n/a,n/a,3.1931,-1.4187,n/a,not a cross-check point
 probe-out-load0p01,the timing file's lowest load index point (1.12721 pF),out_pad,fall,0.0100,1.8830,n/a,n/a,3.4554,-1.5724,n/a,not a cross-check point
 probe-out-load550,the timing file's highest load index point (551.117 pF),out_pad,rise,550,n/a,n/a,n/a,40.4148,n/a,n/a,no delay: pad_rise: 0 threshold crossings in 40-70 ns

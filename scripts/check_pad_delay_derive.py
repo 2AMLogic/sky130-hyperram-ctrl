@@ -9,11 +9,12 @@ ngspice, klt, a PDK or the fleet.
   corner are each rejected;
 - the probes of the cross-check discrepancy: a probe's shift is against the
   committed cross-check figure at the same point, a load the cross-check does
-  not list gets no tolerance, a probe that loads the PAD node gets no timing
-  file, a probe with no threshold crossing is recorded as such, every recorded
-  probe report was run from its committed deck, the campaign table is not
-  published while the cross-check fails, and sim never runs over a recorded
-  report;
+  not list gets no tolerance, a probe that loads the PAD node carries the
+  timing file's figure as information only, a probe with no threshold crossing
+  is recorded as such, the standalone deck's ngspice output with a missing
+  crossing is rejected, every recorded probe report was run from its
+  committed deck, the campaign table is not published while the cross-check
+  fails, and sim never runs over a recorded report;
 - the committed record equals a fresh derivation of the committed reports
   (cross-check only while the campaign has not run).
 """
@@ -21,6 +22,7 @@ ngspice, klt, a PDK or the fleet.
 import copy
 import hashlib
 import sys
+import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -126,9 +128,10 @@ def main():
     print("ok a probe at a load the cross-check does not list is diagnostic: no tolerance, no shift")
 
     rows = pd.probe_rows("probe-analog-load", moved, m, liberty, xvalues)
-    assert all(r["result"] == pd.LOAD_CHANGED and r["liberty_ns"] is None and r["diff_ns"] is None
-               and r["limit_ns"] is None and abs(r["shift_ns"] - 0.25) < 1e-9 for r in rows), rows
-    print("ok a probe that loads the PAD node is compared with the committed figure only")
+    assert all(r["result"] == pd.LOAD_CHANGED and r["limit_ns"] is None
+               and abs(r["shift_ns"] - 0.25) < 1e-9
+               and r["diff_ns"] == r["spice_ns"] - r["liberty_ns"] for r in rows), rows
+    print("ok a probe that loads the PAD node carries the timing file's figure as information only")
 
     spec = pd.probe_specs(m)["probe-out-load550"]
     lost = fake_report(spec["inst"], [unit])
@@ -137,6 +140,24 @@ def main():
     assert [r["result"].startswith(pd.NO_DELAY) for r in rows] == [True, False], rows
     assert rows[0]["spice_ns"] is None and rows[0]["diff_ns"] is None and rows[0]["liberty_ns"] is not None, rows
     print("ok a probe with no threshold crossing is recorded as such, never as a delay")
+
+    log, plain_log = pd.PLAIN_LOG.read_text(), pd.PLAIN_LOG
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            pd.PLAIN_LOG = Path(d) / "ngspice.txt"
+            pd.PLAIN_LOG.write_text(log)
+            assert len(pd._plain_corner("probe-plain", m)["corners"][0]["measurements"]) == 4
+            pd.PLAIN_LOG.write_text(
+                "\n".join(l for l in log.splitlines() if not l.startswith("pad_fall")))
+            try:
+                pd._plain_corner("probe-plain", m)
+            except pd.DeriveError as e:
+                assert "'pad_rise'" in str(e) and "'pad_fall'" not in str(e), e
+                print("ok the standalone deck's ngspice output with a missing crossing is rejected")
+            else:
+                raise AssertionError("a plain-probe log without pad_fall: accepted")
+    finally:
+        pd.PLAIN_LOG = plain_log
 
     stray = [p.name for p in pd.REC.glob("probe-*.report.json")
              if p.name[:-len(".report.json")] not in pd.probe_specs(m)]

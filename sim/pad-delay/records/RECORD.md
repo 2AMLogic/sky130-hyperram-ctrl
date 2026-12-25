@@ -110,8 +110,9 @@ to run over a recorded report.
   resistors each. Shorting all three to PAD changes nothing. 5 pF from each to
   ground, far more than an unconnected pin carries, moves `OUT -> PAD` by less
   than 15 pF directly on PAD would (two of the three loads sit behind
-  resistors) and leaves `PAD -> IN` unchanged, because there PAD is driven by
-  a source. The timing file lists no capacitance on these pins.
+  resistors), leaves it still below the timing file's figure at 10 pF, and
+  leaves `PAD -> IN` unchanged, because there PAD is driven by a source. The
+  timing file lists no capacitance on these pins.
 - **Load index points, `probe-out-load0p01`, `probe-out-load89`,
   `probe-out-load550`.** The timing file's own lowest, second-highest and
   highest load index points, outside the cross-check and without its
@@ -161,16 +162,16 @@ tolerance is what would let the campaign run; none of these probes is one.
 
 ## Probes of the discrepancy
 
-Single-corner local runs at `xcheck_tt`. `spice_ns` is the probe's delay; `baseline_ns` is the committed cross-check figure at the same point and `shift_ns` the probe minus it; `liberty_ns` is the timing file's figure and `diff_ns` the probe minus it. Only a probe that leaves the PAD load as the cross-check lists it gets the committed tolerance; a probe at one of the timing file's own load index points is diagnostic, and a probe that puts capacitance on the analog-access pins changes the PAD load, so it is compared with the committed figure only. Each probe's circuit is in `../probes/`, its report in `probe-*.report.json` and, for the standalone deck, ngspice's own output in `probe-plain.ngspice.txt`.
+Single-corner local runs at `xcheck_tt`. `spice_ns` is the probe's delay; `baseline_ns` is the committed cross-check figure at the same point and `shift_ns` the probe minus it; `liberty_ns` is the timing file's figure and `diff_ns` the probe minus it. Only a probe that leaves the PAD load as the cross-check lists it gets the committed tolerance; a probe at one of the timing file's own load index points, or one that puts capacitance on the analog-access pins and so changes the PAD load, carries the timing file's figure as information only. Each probe's circuit is in `../probes/`, its report in `probe-*.report.json` and, for the standalone deck, ngspice's own output in `probe-plain.ngspice.txt`.
 
 | probe | tests | arc | edge | load_pf | spice_ns | baseline_ns | shift_ns | liberty_ns | diff_ns | limit_ns | result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | probe-analog-tie | analog-access pins shorted to PAD | out_pad | rise | 10 | 3.1837 | 3.1837 | 0.0000 | 4.5623 | -1.3787 | 0.6843 | FAIL |
 | probe-analog-tie | analog-access pins shorted to PAD | out_pad | fall | 10 | 3.4875 | 3.4874 | 0.0000 | 4.8596 | -1.3721 | 0.7289 | FAIL |
-| probe-analog-load | 5 pF from each analog-access pin to ground | out_pad | rise | 10 | 3.8856 | 3.1837 | 0.7020 | n/a | n/a | n/a | PAD load changed |
-| probe-analog-load | 5 pF from each analog-access pin to ground | out_pad | fall | 10 | 4.7344 | 3.4874 | 1.2469 | n/a | n/a | n/a | PAD load changed |
-| probe-analog-load-in | 5 pF from each analog-access pin to ground | pad_in | rise | n/a | 1.0880 | 1.0897 | -0.0017 | n/a | n/a | n/a | PAD load changed |
-| probe-analog-load-in | 5 pF from each analog-access pin to ground | pad_in | fall | n/a | 1.2330 | 1.2311 | 0.0018 | n/a | n/a | n/a | PAD load changed |
+| probe-analog-load | 5 pF from each analog-access pin to ground | out_pad | rise | 10 | 3.8856 | 3.1837 | 0.7020 | 4.5623 | -0.6767 | n/a | PAD load changed |
+| probe-analog-load | 5 pF from each analog-access pin to ground | out_pad | fall | 10 | 4.7344 | 3.4874 | 1.2469 | 4.8596 | -0.1252 | n/a | PAD load changed |
+| probe-analog-load-in | 5 pF from each analog-access pin to ground | pad_in | rise | n/a | 1.0880 | 1.0897 | -0.0017 | 1.4240 | -0.3359 | n/a | PAD load changed |
+| probe-analog-load-in | 5 pF from each analog-access pin to ground | pad_in | fall | n/a | 1.2330 | 1.2311 | 0.0018 | 1.6277 | -0.3947 | n/a | PAD load changed |
 | probe-out-load0p01 | the timing file's lowest load index point (1.12721 pF) | out_pad | rise | 0.0100 | 1.7744 | n/a | n/a | 3.1931 | -1.4187 | n/a | not a cross-check point |
 | probe-out-load0p01 | the timing file's lowest load index point (1.12721 pF) | out_pad | fall | 0.0100 | 1.8830 | n/a | n/a | 3.4554 | -1.5724 | n/a | not a cross-check point |
 | probe-out-load550 | the timing file's highest load index point (551.117 pF) | out_pad | rise | 550 | n/a | n/a | n/a | 40.4148 | n/a | n/a | no delay: pad_rise: 0 threshold crossings in 40-70 ns |
