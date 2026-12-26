@@ -11,6 +11,6 @@ Per-study simulation artifacts. Each study keeps its raw tool response under
   decision-0004 corners (spec open question (b); `make delay-chain`).
 - `pad-delay/` — ngspice bench for the foundry stand-in pad (issue #275;
   `flow/pad_delay.py`). The two-point cross-check against the timing files
-  fails at all 16 points; seven single-corner probes of the discrepancy are
+  fails at all 16 points; eight single-corner probes of the discrepancy are
   recorded beside it, and the 60-corner campaign is withheld until a bench
   passes the cross-check.

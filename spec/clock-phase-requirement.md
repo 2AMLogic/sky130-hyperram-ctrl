@@ -48,7 +48,7 @@ phase window (degrees, CK relative to the data launch) = 90° ± 360·(B - e_pad
 | Term | Meaning | Source | Status |
 |---|---|---|---|
 | `e_nom` | nominal CLK90–CLK phase error (incl. duty-cycle effect, see worked check) | the clock source | the quantity this document bounds |
-| `e_pad` | spread of (CK output-pad delay − DQ output-pad delay) over all corners | [pad-interface.md](pad-interface.md) "Output delay and spread" | **UNMEASURED**: no corner spread exists. The ngspice cross-check of the foundry stand-in pad ([record](../sim/pad-delay/records/RECORD.md), issue #275) fails at all 16 points; its probes rule out the bench, not the cell's schematic view, which cannot supply the spread until it reproduces the timing files; io-ring gives no figure |
+| `e_pad` | spread of (CK output-pad delay − DQ output-pad delay) over all corners | [pad-interface.md](pad-interface.md) "Output delay and spread" | **UNMEASURED**. The foundry stand-in pad's ngspice cross-check fails at all 16 points ([record](../sim/pad-delay/records/RECORD.md), issue #275). At tt, the standalone 10 pF run reproduces the discrepancy and the output difference varies with load and edge. The 60-corner campaign requires a passing cross-check. The I/O ring has no spread figure. |
 | `e_skew` | core-side skew between the CLK90-launched CK path and the CLK-launched DQ path (clock tree, flop clk→Q) | STA, once the design exists | **UNMEASURED** |
 | `e_jit` | peak relative jitter between the CK edge and the data edge | the clock source | **UNMEASURED**; only an upper bound is stated below |
 

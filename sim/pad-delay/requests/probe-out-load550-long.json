@@ -1,0 +1,87 @@
+{
+ "backend": "local",
+ "models": {
+  "pdk": "sky130A",
+  "lib": "libs.tech/ngspice/sky130.lib.spice"
+ },
+ "netlist": "../probes/probe-out-load550-long.sp",
+ "engine": "ngspice",
+ "analysis": {
+  "kind": "tran",
+  "args": "25p 320n 0 250p"
+ },
+ "corners": {
+  "units": [
+   {
+    "process": "tt",
+    "temperature_c": 25,
+    "supply_v": {
+     "vccd": 1.8,
+     "vddio": 3.3
+    }
+   }
+  ]
+ },
+ "options": {
+  "timeout_s": 900,
+  "max_workers": 8
+ },
+ "measurements": [
+  {
+   "name": "out_rise",
+   "crossings": {
+    "signal": "v(out)",
+    "level": {
+     "frac_of": "vccd",
+     "fraction": 0.5
+    },
+    "edge": "rise",
+    "from": 0,
+    "to": "320n",
+    "max": 8
+   }
+  },
+  {
+   "name": "out_fall",
+   "crossings": {
+    "signal": "v(out)",
+    "level": {
+     "frac_of": "vccd",
+     "fraction": 0.5
+    },
+    "edge": "fall",
+    "from": 0,
+    "to": "320n",
+    "max": 8
+   }
+  },
+  {
+   "name": "pad_rise",
+   "crossings": {
+    "signal": "v(pad)",
+    "level": {
+     "frac_of": "vddio",
+     "fraction": 0.5
+    },
+    "edge": "rise",
+    "from": 0,
+    "to": "320n",
+    "max": 8
+   }
+  },
+  {
+   "name": "pad_fall",
+   "crossings": {
+    "signal": "v(pad)",
+    "level": {
+     "frac_of": "vddio",
+     "fraction": 0.5
+    },
+    "edge": "fall",
+    "from": 0,
+    "to": "320n",
+    "max": 8
+   }
+  }
+ ]
+}

@@ -55,11 +55,10 @@ point: `OUT -> PAD` by 1.2-1.6 ns at tt and 1.8-2.2 ns at ss, `PAD -> IN` by
 plus the pad's own 1.117 pF pin capacitance) does not decide the result: indexing
 by external load alone moves the `OUT -> PAD` references by about 0.11 ns.
 
-The cause is not established. The probes below rule out the bench and the
-unconnected analog-access pins, and place the difference in the cell's own
-delay; whether the timing files were characterized from a netlist with layout
-parasitics that this schematic view does not carry stays untested, because the
-public PDK has no such view. Until it is explained:
+The probes below reproduce the 10 pF output discrepancy with a standalone
+deck, and the analog-pin connections tested at tt do not account for it.
+The output discrepancy persists at low external load and varies with load
+and edge. The cause remains open. Until it is explained:
 
 - no figure here is a pad delay to budget with, in particular not a minimum or
   a maximum;
@@ -69,15 +68,17 @@ public PDK has no such view. Until it is explained:
 - the 60-corner campaign is not run from this bench: `derive` refuses to
   publish its table while the cross-check fails.
 
-## Probes: what was tested and what was not (2026-12-25)
+## Probes run at the typical corner
 
-Seven single-corner local runs at the `xcheck_tt` point (tt / 25 C / 1.80 V /
+Eight single-corner local runs at the `xcheck_tt` point (tt / 25 C / 1.80 V /
 3.30 V), each with the timing file's figure for the same arc, edge and load
 beside it (RECORD.md, "Probes of the discrepancy"; circuits in `../probes/`,
 reports in `probe-*.report.json`). They are generated with the decks, run one
 at a time with `python3 flow/pad_delay.py sim <probe>`, and recorded under
-their own names: nothing here replaces a cross-check figure, and `sim` refuses
-to run over a recorded report.
+their own names. `sim` publishes completed results once. A fresh standalone
+run publishes its report and ngspice log together under
+`records/probe-plain/`. Failed attempts retain their artifacts under
+`records/.attempts/`, so the same name can be retried.
 
 - **Standalone deck, `probe-plain`.** A complete deck with the model section,
   the temperature, the supplies, the analysis and the 50 % thresholds written
@@ -97,34 +98,37 @@ to run over a recorded report.
 - **Analog-access pins, `probe-analog-tie`, `probe-analog-load`,
   `probe-analog-load-in`.** Inside the cell `PAD_A_NOESD_H` is a short to PAD
   and `PAD_A_ESD_0_H`/`PAD_A_ESD_1_H` sit behind two `res75only_small`
-  resistors each. Shorting all three to PAD changes nothing. 5 pF from each to
-  ground, far more than an unconnected pin carries, moves `OUT -> PAD` by less
-  than 15 pF directly on PAD would (two of the three loads sit behind
-  resistors), leaves it still below the timing file's figure at 10 pF, and
-  leaves `PAD -> IN` unchanged, because there PAD is driven by a source. The
-  timing file lists no capacitance on these pins.
+  resistors each. Shorting all three to PAD reproduces the 10 pF output delays
+  within 0.0001 ns. Adding 5 pF from each pin to ground shifts the output
+  delays by +0.7020 ns on rise and +1.2469 ns on fall. Both delays remain below
+  the timing file's 10 pF references, which are shown for context because the
+  load changed. On the input arc, the source still holds the PAD slew at 1 ns
+  and `Ci` still loads IN with 0.0519797 pF. The delays shift by less than
+  0.002 ns and both differences from the timing file (−0.3359 ns on rise and
+  −0.3947 ns on fall) exceed the 0.30 ns tolerance.
 - **Load index points, `probe-out-load0p01`, `probe-out-load89`,
-  `probe-out-load550`.** The timing file's own lowest, second-highest and
-  highest load index points, outside the cross-check and without its
-  tolerance. At the lowest (0.01 pF) the schematic view is faster by about
-  what it is at 5-20 pF, so the difference is not a load effect. At the
-  second-highest (89.2 pF) the timing file's rise is slower than its fall,
-  and at the highest (550 pF) it puts rise at 40.4 ns and fall at 22.0 ns,
-  where the schematic view has rise and fall nearly equal at 89.2 pF and, at
-  550 pF, no 50 % crossing inside the committed 30 ns stimulus; that point is
-  recorded as `no delay`, not as a figure.
+  `probe-out-load550` and `probe-out-load550-long`.** These are diagnostic
+  runs at the timing file's lowest, second-highest and highest load index
+  points. At 0.01 pF external load, the schematic view is faster by 1.4187 ns
+  on rise and 1.5724 ns on fall. At 89.2 pF it is faster by 2.4856 ns on rise
+  and 1.9972 ns on fall. At 550 pF the original 30 ns pulse gives neither
+  crossing in its assigned window. That pulse reverses sooner than the
+  40.4148 ns Liberty rise delay, so the missing crossings warrant a longer
+  stimulus. The follow-up keeps the 40 ns rise and the same slew and load,
+  starts the fall at 180 ns, uses a 330 ns period and ends the transient and
+  crossing search at 320 ns. This follow-up measures 32.3405 ns on rise
+  (−8.0743 ns relative to Liberty) and 22.1744 ns on fall (+0.1922 ns).
 
-**Ruled out:** an error in the bench (corner wrapper, crossing extraction,
-port order, control ties, thresholds, index semantics); the unconnected
-analog-access pins; the PAD load as the origin of the difference.
+The standalone run checks the corner wrapper and crossing extraction at
+10 pF. The Liberty inspection checks thresholds, arc conditions and index
+semantics. The analog-pin probes cover the three connections and loads
+described above at tt. These checks narrow the discrepancy without
+establishing its cause.
 
-**Not tested, still candidates:** the netlist the timing file was
-characterized from, and with it the layout parasitics of the driver and its
-pre-driver (the PDK ships the schematic SPICE view and the wrapper's CDL only,
-and `sky130_fd_io__com_pad` is an empty subcircuit, so an extracted view would
-have to be made first); the device models the foundry used; the other `DM` and
-`SLOW` drive modes, which the cross-check does not cover; the same probes at
-`xcheck_ss`.
+The characterization netlist and its layout parasitics, the foundry's device
+models, other `DM` and `SLOW` drive modes, and the same probes at `xcheck_ss`
+remain untested. The public PDK ships the schematic SPICE view and the
+wrapper's CDL. It has no extracted driver view to compare against.
 
 A bench that passes the cross-check at all 16 points under the committed
 tolerance is what would let the campaign run; none of these probes is one.

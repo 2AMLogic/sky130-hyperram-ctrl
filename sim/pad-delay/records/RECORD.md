@@ -6,7 +6,7 @@
 
 The campaign is not run from this bench while the cross-check fails, and `derive` refuses to publish its table: no min, max, spread or `e_pad` figure exists.
 
-7 of 7 probes are recorded. 0 of 4 probe results at cross-check points are inside the tolerance. The largest change from the committed figure among them is -0.0001 ns (probe-plain, out_pad rise, 10 pF). Probes that load the analog-access pins with 5 pF each move the delay by +0.7020 ns (out_pad rise); +1.2469 ns (out_pad fall); -0.0017 ns (pad_in rise); +0.0018 ns (pad_in fall). Schematic minus timing file at the OUT -> PAD table's own load index points: 0.01 pF rise -1.4187 ns; 0.01 pF fall -1.5724 ns; 89.1872 pF rise -2.4856 ns; 89.1872 pF fall -1.9972 ns. No delay could be read for probe-out-load550 at 550 pF, out_pad rise: pad_rise: 0 threshold crossings in 40-70 ns, against 40.4148 ns in the timing file; probe-out-load550 at 550 pF, out_pad fall: pad_fall: 0 threshold crossings in 70-100 ns, against 21.9822 ns in the timing file.
+8 of 8 probes are recorded. 0 of 6 probe results at cross-check points are inside the tolerance. The largest change from the committed figure among them is +0.0018 ns (probe-analog-load-in, pad_in fall, PAD load n/a). Loading the analog-access pins with 5 pF each changes OUT -> PAD delay by +0.7020 ns (out_pad rise); +1.2469 ns (out_pad fall). Schematic minus timing file at the OUT -> PAD table's own load index points: 0.01 pF rise -1.4187 ns; 0.01 pF fall -1.5724 ns; 89.1872 pF rise -2.4856 ns; 89.1872 pF fall -1.9972 ns; 550 pF rise -8.0743 ns; 550 pF fall +0.1922 ns. No delay could be read for probe-out-load550, out_pad rise (PAD load 550 pF): pad_rise: 0 threshold crossings in 40-70 ns, against 40.4148 ns in the timing file; probe-out-load550, out_pad fall (PAD load 550 pF): pad_fall: 0 threshold crossings in 70-100 ns, against 21.9822 ns in the timing file.
 
 ## Conditions and assumptions
 
@@ -65,11 +65,10 @@ point: `OUT -> PAD` by 1.2-1.6 ns at tt and 1.8-2.2 ns at ss, `PAD -> IN` by
 plus the pad's own 1.117 pF pin capacitance) does not decide the result: indexing
 by external load alone moves the `OUT -> PAD` references by about 0.11 ns.
 
-The cause is not established. The probes below rule out the bench and the
-unconnected analog-access pins, and place the difference in the cell's own
-delay; whether the timing files were characterized from a netlist with layout
-parasitics that this schematic view does not carry stays untested, because the
-public PDK has no such view. Until it is explained:
+The probes below reproduce the 10 pF output discrepancy with a standalone
+deck, and the analog-pin connections tested at tt do not account for it.
+The output discrepancy persists at low external load and varies with load
+and edge. The cause remains open. Until it is explained:
 
 - no figure here is a pad delay to budget with, in particular not a minimum or
   a maximum;
@@ -79,15 +78,17 @@ public PDK has no such view. Until it is explained:
 - the 60-corner campaign is not run from this bench: `derive` refuses to
   publish its table while the cross-check fails.
 
-## Probes: what was tested and what was not (2026-12-25)
+## Probes run at the typical corner
 
-Seven single-corner local runs at the `xcheck_tt` point (tt / 25 C / 1.80 V /
+Eight single-corner local runs at the `xcheck_tt` point (tt / 25 C / 1.80 V /
 3.30 V), each with the timing file's figure for the same arc, edge and load
 beside it (RECORD.md, "Probes of the discrepancy"; circuits in `../probes/`,
 reports in `probe-*.report.json`). They are generated with the decks, run one
 at a time with `python3 flow/pad_delay.py sim <probe>`, and recorded under
-their own names: nothing here replaces a cross-check figure, and `sim` refuses
-to run over a recorded report.
+their own names. `sim` publishes completed results once. A fresh standalone
+run publishes its report and ngspice log together under
+`records/probe-plain/`. Failed attempts retain their artifacts under
+`records/.attempts/`, so the same name can be retried.
 
 - **Standalone deck, `probe-plain`.** A complete deck with the model section,
   the temperature, the supplies, the analysis and the 50 % thresholds written
@@ -107,34 +108,37 @@ to run over a recorded report.
 - **Analog-access pins, `probe-analog-tie`, `probe-analog-load`,
   `probe-analog-load-in`.** Inside the cell `PAD_A_NOESD_H` is a short to PAD
   and `PAD_A_ESD_0_H`/`PAD_A_ESD_1_H` sit behind two `res75only_small`
-  resistors each. Shorting all three to PAD changes nothing. 5 pF from each to
-  ground, far more than an unconnected pin carries, moves `OUT -> PAD` by less
-  than 15 pF directly on PAD would (two of the three loads sit behind
-  resistors), leaves it still below the timing file's figure at 10 pF, and
-  leaves `PAD -> IN` unchanged, because there PAD is driven by a source. The
-  timing file lists no capacitance on these pins.
+  resistors each. Shorting all three to PAD reproduces the 10 pF output delays
+  within 0.0001 ns. Adding 5 pF from each pin to ground shifts the output
+  delays by +0.7020 ns on rise and +1.2469 ns on fall. Both delays remain below
+  the timing file's 10 pF references, which are shown for context because the
+  load changed. On the input arc, the source still holds the PAD slew at 1 ns
+  and `Ci` still loads IN with 0.0519797 pF. The delays shift by less than
+  0.002 ns and both differences from the timing file (−0.3359 ns on rise and
+  −0.3947 ns on fall) exceed the 0.30 ns tolerance.
 - **Load index points, `probe-out-load0p01`, `probe-out-load89`,
-  `probe-out-load550`.** The timing file's own lowest, second-highest and
-  highest load index points, outside the cross-check and without its
-  tolerance. At the lowest (0.01 pF) the schematic view is faster by about
-  what it is at 5-20 pF, so the difference is not a load effect. At the
-  second-highest (89.2 pF) the timing file's rise is slower than its fall,
-  and at the highest (550 pF) it puts rise at 40.4 ns and fall at 22.0 ns,
-  where the schematic view has rise and fall nearly equal at 89.2 pF and, at
-  550 pF, no 50 % crossing inside the committed 30 ns stimulus; that point is
-  recorded as `no delay`, not as a figure.
+  `probe-out-load550` and `probe-out-load550-long`.** These are diagnostic
+  runs at the timing file's lowest, second-highest and highest load index
+  points. At 0.01 pF external load, the schematic view is faster by 1.4187 ns
+  on rise and 1.5724 ns on fall. At 89.2 pF it is faster by 2.4856 ns on rise
+  and 1.9972 ns on fall. At 550 pF the original 30 ns pulse gives neither
+  crossing in its assigned window. That pulse reverses sooner than the
+  40.4148 ns Liberty rise delay, so the missing crossings warrant a longer
+  stimulus. The follow-up keeps the 40 ns rise and the same slew and load,
+  starts the fall at 180 ns, uses a 330 ns period and ends the transient and
+  crossing search at 320 ns. This follow-up measures 32.3405 ns on rise
+  (−8.0743 ns relative to Liberty) and 22.1744 ns on fall (+0.1922 ns).
 
-**Ruled out:** an error in the bench (corner wrapper, crossing extraction,
-port order, control ties, thresholds, index semantics); the unconnected
-analog-access pins; the PAD load as the origin of the difference.
+The standalone run checks the corner wrapper and crossing extraction at
+10 pF. The Liberty inspection checks thresholds, arc conditions and index
+semantics. The analog-pin probes cover the three connections and loads
+described above at tt. These checks narrow the discrepancy without
+establishing its cause.
 
-**Not tested, still candidates:** the netlist the timing file was
-characterized from, and with it the layout parasitics of the driver and its
-pre-driver (the PDK ships the schematic SPICE view and the wrapper's CDL only,
-and `sky130_fd_io__com_pad` is an empty subcircuit, so an extracted view would
-have to be made first); the device models the foundry used; the other `DM` and
-`SLOW` drive modes, which the cross-check does not cover; the same probes at
-`xcheck_ss`.
+The characterization netlist and its layout parasitics, the foundry's device
+models, other `DM` and `SLOW` drive modes, and the same probes at `xcheck_ss`
+remain untested. The public PDK ships the schematic SPICE view and the
+wrapper's CDL. It has no extracted driver view to compare against.
 
 A bench that passes the cross-check at all 16 points under the committed
 tolerance is what would let the campaign run; none of these probes is one.
@@ -162,7 +166,7 @@ tolerance is what would let the campaign run; none of these probes is one.
 
 ## Probes of the discrepancy
 
-Single-corner local runs at `xcheck_tt`. `spice_ns` is the probe's delay; `baseline_ns` is the committed cross-check figure at the same point and `shift_ns` the probe minus it; `liberty_ns` is the timing file's figure and `diff_ns` the probe minus it. Only a probe that leaves the PAD load as the cross-check lists it gets the committed tolerance; a probe at one of the timing file's own load index points, or one that puts capacitance on the analog-access pins and so changes the PAD load, carries the timing file's figure as information only. Each probe's circuit is in `../probes/`, its report in `probe-*.report.json` and, for the standalone deck, ngspice's own output in `probe-plain.ngspice.txt`.
+Single-corner local runs at `xcheck_tt`. `spice_ns` is the probe's delay; `baseline_ns` is the committed cross-check figure at the same point and `shift_ns` the probe minus it; `liberty_ns` is the timing file's figure and `diff_ns` the probe minus it. The tolerance applies at the cross-check's slew and load. For PAD → IN, the source fixes the PAD slew and the IN capacitor fixes the load even with capacitance on the analog-access pins. For OUT → PAD, capacitance added through those pins changes the PAD load, and the diagnostics at other load index points also fall outside the cross-check. The decks are in `../probes/`. The committed `probe-*.report.json` files and the standalone deck's `probe-plain.ngspice.txt` are beside this record.
 
 | probe | tests | arc | edge | load_pf | spice_ns | baseline_ns | shift_ns | liberty_ns | diff_ns | limit_ns | result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -170,12 +174,14 @@ Single-corner local runs at `xcheck_tt`. `spice_ns` is the probe's delay; `basel
 | probe-analog-tie | analog-access pins shorted to PAD | out_pad | fall | 10 | 3.4875 | 3.4874 | 0.0000 | 4.8596 | -1.3721 | 0.7289 | FAIL |
 | probe-analog-load | 5 pF from each analog-access pin to ground | out_pad | rise | 10 | 3.8856 | 3.1837 | 0.7020 | 4.5623 | -0.6767 | n/a | PAD load changed |
 | probe-analog-load | 5 pF from each analog-access pin to ground | out_pad | fall | 10 | 4.7344 | 3.4874 | 1.2469 | 4.8596 | -0.1252 | n/a | PAD load changed |
-| probe-analog-load-in | 5 pF from each analog-access pin to ground | pad_in | rise | n/a | 1.0880 | 1.0897 | -0.0017 | 1.4240 | -0.3359 | n/a | PAD load changed |
-| probe-analog-load-in | 5 pF from each analog-access pin to ground | pad_in | fall | n/a | 1.2330 | 1.2311 | 0.0018 | 1.6277 | -0.3947 | n/a | PAD load changed |
+| probe-analog-load-in | 5 pF from each analog-access pin to ground | pad_in | rise | n/a | 1.0880 | 1.0897 | -0.0017 | 1.4240 | -0.3359 | 0.3000 | FAIL |
+| probe-analog-load-in | 5 pF from each analog-access pin to ground | pad_in | fall | n/a | 1.2330 | 1.2311 | 0.0018 | 1.6277 | -0.3947 | 0.3000 | FAIL |
 | probe-out-load0p01 | the timing file's lowest load index point (1.12721 pF) | out_pad | rise | 0.0100 | 1.7744 | n/a | n/a | 3.1931 | -1.4187 | n/a | not a cross-check point |
 | probe-out-load0p01 | the timing file's lowest load index point (1.12721 pF) | out_pad | fall | 0.0100 | 1.8830 | n/a | n/a | 3.4554 | -1.5724 | n/a | not a cross-check point |
 | probe-out-load550 | the timing file's highest load index point (551.117 pF) | out_pad | rise | 550 | n/a | n/a | n/a | 40.4148 | n/a | n/a | no delay: pad_rise: 0 threshold crossings in 40-70 ns |
 | probe-out-load550 | the timing file's highest load index point (551.117 pF) | out_pad | fall | 550 | n/a | n/a | n/a | 21.9822 | n/a | n/a | no delay: pad_fall: 0 threshold crossings in 70-100 ns |
+| probe-out-load550-long | the highest load index point with 140 ns between stimulus edges | out_pad | rise | 550 | 32.3405 | n/a | n/a | 40.4148 | -8.0743 | n/a | not a cross-check point |
+| probe-out-load550-long | the highest load index point with 140 ns between stimulus edges | out_pad | fall | 550 | 22.1744 | n/a | n/a | 21.9822 | 0.1922 | n/a | not a cross-check point |
 | probe-out-load89 | the timing file's second-highest load index point (90.3044 pF) | out_pad | rise | 89.1872 | 7.9530 | n/a | n/a | 10.4386 | -2.4856 | n/a | not a cross-check point |
 | probe-out-load89 | the timing file's second-highest load index point (90.3044 pF) | out_pad | fall | 89.1872 | 7.8514 | n/a | n/a | 9.8486 | -1.9972 | n/a | not a cross-check point |
 | probe-plain | complete standalone deck, run verbatim | out_pad | rise | 10 | 3.1836 | 3.1837 | -0.0001 | 4.5623 | -1.3787 | 0.6843 | FAIL |
