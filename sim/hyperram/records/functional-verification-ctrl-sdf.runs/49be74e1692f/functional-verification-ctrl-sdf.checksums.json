@@ -1,0 +1,23 @@
+{
+  "note": "committer-written companion: klt 0.9.2's functional-verification report writer emits the annotation status, corner and SDF path but no design-input digests, so the run's exact inputs are bound here instead. scripts/check_sdf_evidence.py recomputes every digest from checkout-relative paths and cross-checks the SDF against the producing STA response; no simulator is needed.",
+  "request": "flow/functional-verification-ctrl-sdf.json",
+  "sta": {
+    "request": "flow/sta-sdf-hyperram.json",
+    "response": "layout/records/sta-sdf.response.json",
+    "sdf_content_hash": "sha256:ca0fe38b62d1f00a5f3c485d42c2fcfae059ccd82b104594fedc6cb7c58b1ea3"
+  },
+  "inputs": [
+    {
+      "path": "layout/records/hyperram_ctrl.routed.v",
+      "sha256": "sha256:a109080569d050fbe800b0c035ebf17baa82421c9df81c5d6dbf4b9610632101"
+    },
+    {
+      "path": "layout/records/hyperram_ctrl.tt_025C_1v80.sdf",
+      "sha256": "sha256:ca0fe38b62d1f00a5f3c485d42c2fcfae059ccd82b104594fedc6cb7c58b1ea3"
+    }
+  ],
+  "report": {
+    "path": "sim/hyperram/records/functional-verification-ctrl-sdf.report.json",
+    "sha256": "sha256:49be74e1692fcf05589aad78f8c0878017da86624ef4099c14f16414c1ce7b73"
+  }
+}

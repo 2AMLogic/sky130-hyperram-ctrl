@@ -2198,8 +2198,8 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         traced = sdf_report_raw["tests"][sb["test_index"]]
         assert traced["name"] == "random_traffic_scoreboard"
         assert traced["status"] == "failed"
-        assert "issued 5/24, acked 0" in traced["error_message"]
-        assert sb["error_message_summary"] == "transfer timed out: issued 5/24, acked 0"
+        assert traced["error_message"].startswith("op 1: read 24 at 0x3018: ")
+        assert sb["error_message_summary"] == traced["error_message"].splitlines()[0]
         assert sb["report_sha256"] == sdf_checksums_raw["report"]["sha256"]
         assert sha256_file(baseline_root / SDF_REPORT) == sb["report_sha256"]
         sdf_blk = baseline_doc["controller_only"]["functional_verification"]["post_route_sdf"]

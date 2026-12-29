@@ -4,177 +4,177 @@
   "engine_version": "26Q4-1310-g98c6045c72",
   "engine_logs": [
     {
-      "invocation_id": "5e963b9217b24c118be30b8ccb7a346b",
+      "invocation_id": "527e32ffdff040d79bc6a58f4c3d060e",
       "script_name": "pnr_hyperram_ctrl_floorplan.tcl",
-      "script_sha256": "476faa10e760093cfb314f73ec7608da0ae60b520f57b8d766858bc9b5d6087b",
+      "script_sha256": "577dda09d749d85e894d36a8360b6bf8523e663f84c1b487d0c90c328ceb98eb",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "93f7b68b0938444da58ab8962b674be5",
+      "invocation_id": "abf8d50e9f38485fa31aef53b213bc2b",
       "script_name": "pnr_hyperram_ctrl_place.tcl",
-      "script_sha256": "359cc036f097b6906d89d3b4ff61df7a1cd1c114185755c0a99319616cc687fd",
+      "script_sha256": "80137b0113a808b0648b0b0899411fbb1220ea4dd4799ff6b0826bfaa0d39c0c",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "c33f0716ed7f4b02a8e7adc671ef1800",
+      "invocation_id": "92da2a6e2179482cb5da283b4bd6e24b",
       "script_name": "pnr_hyperram_ctrl_cts.tcl",
-      "script_sha256": "dd1573ceb9548a7781781640ff70802e0e4d62fb559756448b4caf1baf4de38e",
+      "script_sha256": "49ad8a2ec66e8171c1ffc3afe3f3dcc8ce65760af552b6cf124f558fbc31890f",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "648b06a38a42465eaa1f66bfb968f57d",
+      "invocation_id": "d701bfbf636640a190109c2dec843dff",
       "script_name": "pnr_hyperram_ctrl_route.tcl",
-      "script_sha256": "1a6f5db18e7207d25416a929b3095f7b3acfc2994a094f49187301b496cfd444",
+      "script_sha256": "0bdfad21bd6c0ed15b799ac414dc47c467c9ef65dac20be58e71dbb095b93d19",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "db493fe72b9b4ff29d2ab4c8c4cf7da3",
+      "invocation_id": "703be404aa5e4fb993ed1ebf8ab29479",
       "script_name": "pnr_hyperram_ctrl_route_corners.tcl",
-      "script_sha256": "10669c81cfdf093f77cc10bbe793088d1b258281b02f808c06eeda189e92c5fd",
+      "script_sha256": "9a0513664919676dfc15cf1c17513d5ea411ac7e8b3196c1060b3f9e6d722a1b",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "e27e8f26c6374ce0b7e44b50e2a8e35e",
+      "invocation_id": "b7f62148dac140408dff8ff5603ea0a0",
       "script_name": "pnr_hyperram_ctrl_route_corner_ff_100C_1v65.tcl",
-      "script_sha256": "1efd44790b47db4115fa37c4e020583c2a55fe3449597030b10093f8913b0d33",
+      "script_sha256": "f03db00926a70ae15f68535fc027ca06729f57a12019e908eaf6476a5e3760ed",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "9cb78efe323645fe83bced734a1aeae8",
+      "invocation_id": "5b4929d0edb745b08ffb738865c422e4",
       "script_name": "pnr_hyperram_ctrl_route_corner_ff_100C_1v95.tcl",
-      "script_sha256": "af200859f012e7458a4a1fe315663897850c5a88802806dd47a1ebc542707614",
+      "script_sha256": "81f2ca37eed66533293adc248fd0a3590471abf586b5d73a5c364b47b0194761",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "8d714ae3e68a4c02b7373c8d5fc32d32",
+      "invocation_id": "7a9f88187fb24d8fbcfc26d9eb7646d4",
       "script_name": "pnr_hyperram_ctrl_route_corner_ff_n40C_1v56.tcl",
-      "script_sha256": "a986f57aeefc01517098712bf48fb5e7938449e0321577e689dc5a38df29dad6",
+      "script_sha256": "8ecf73d9ff50a3c4ef5db33648525daecd2572fb0c19891fdd4f06aaf944d4d7",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "21e1f908e6ce4ffe94ccac8f2f57fffb",
+      "invocation_id": "8e0d372431e244bf8408ea6ff6eb5dad",
       "script_name": "pnr_hyperram_ctrl_route_corner_ff_n40C_1v65.tcl",
-      "script_sha256": "9da80216b29ef4a8887ba73e7892f0e69a8926eb0fcf1cfd2cc5015b710e3063",
+      "script_sha256": "7f07e31a61b3f497a439047a250bbd382d26ba5dd400e09aa3d780ab24bf7eb9",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "18d35054371d448788cc05ec12856ef2",
+      "invocation_id": "96c18980992b41e09afd8c6381f16906",
       "script_name": "pnr_hyperram_ctrl_route_corner_ff_n40C_1v76.tcl",
-      "script_sha256": "979e7de6d947b02cdfd90a51db7ec3a6b1fcf1c45dd1dc1911a85e69dd40c173",
+      "script_sha256": "5d664280bae566ba720685d7eb7490f0ab01c9ae5109ae2759dba026a35beded",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "1cbb697b03e24706bb04ca102152c338",
+      "invocation_id": "df150786951b400e9fa0a3643c1f3e00",
       "script_name": "pnr_hyperram_ctrl_route_corner_ff_n40C_1v95.tcl",
-      "script_sha256": "59e8e6d89d265b516b9b0ae555673ea6e7a56d936b47ae878faf18bacf7318f9",
+      "script_sha256": "3814f78bb45eebc6e3e47938060c3287f688a5979b37e73b6e613969a7b74225",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "57a7a88f32dd4578a874803008493be9",
+      "invocation_id": "1eb4bc22f1fe4ecf99d706be9e6d0b4b",
       "script_name": "pnr_hyperram_ctrl_route_corner_ss_100C_1v40.tcl",
-      "script_sha256": "b934b81dee83aacf9909c48f663c989e7f44659bdbeceecade17d9ab994b68ad",
+      "script_sha256": "937ed57df3d268b2d824157daacb60d60f697e894c4959fba8164121a3a1b465",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "d19716817d654f07afff40a5bab25d1f",
+      "invocation_id": "bc1314f415874e60b93e2c8c7f3ca0c3",
       "script_name": "pnr_hyperram_ctrl_route_corner_ss_100C_1v60.tcl",
-      "script_sha256": "ad0064081256946c8f877331e8978e5da9ca6ccdb73ed3345e3022d1d9d51166",
+      "script_sha256": "98c739600e47405114cd26927c25ad99debc0acd2c41cc0c51eaf3d4165841e5",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "b3c83849ac034592a132209e1e2a5402",
+      "invocation_id": "bde92c89c1fa466f9545e24ed7bfbe80",
       "script_name": "pnr_hyperram_ctrl_route_corner_ss_n40C_1v28.tcl",
-      "script_sha256": "5d7917656ce4b2af30a360d05092d9101118a7756d6cbd5c3916f9518afcbbe3",
+      "script_sha256": "c2906911a8de384d1a668fc2660fada268b84707817907348a22e3be2cf5ad68",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "142aab66c9cb4961885027331a9c03f9",
+      "invocation_id": "0834f3e5b45b44178b3e2dd9d09dcc47",
       "script_name": "pnr_hyperram_ctrl_route_corner_ss_n40C_1v35.tcl",
-      "script_sha256": "c5d31dcc91eb0d6b7b1fcb1f7bfe9fd823eb4a40396ffa5fc109a7d77f1b8f51",
+      "script_sha256": "ddb5705cfdd55ee42a77d88475a06c82fa1a46159b92f59c71ee914e590947de",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "7e16c90988df4f3b96c174ce4b95f8df",
+      "invocation_id": "4a71ec12a9db4684b410ddd1a279b522",
       "script_name": "pnr_hyperram_ctrl_route_corner_ss_n40C_1v40.tcl",
-      "script_sha256": "43ea7607653fc2e4f3d0ec2cc77fcc010c8e7ac5258c7df281f1e2f0ae9c5d31",
+      "script_sha256": "ff49c51a7402e6720ca16ce06ef63424d3ef1561913134044a890901c468d2e2",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "51a58a73f7ae4598a299c69baccac820",
+      "invocation_id": "ea29279741594277bf4b419367cdd1e1",
       "script_name": "pnr_hyperram_ctrl_route_corner_ss_n40C_1v44.tcl",
-      "script_sha256": "f3b1c5fa627cc37f11746c295d2efc34188e2d9fbfc63a47232ff6d96e72dd91",
+      "script_sha256": "5bccd6d089193a914a2e171e4c64cea364674af9a15411da97c2e52cb98d9ad2",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "58342c0e0bbe4a8b99debe78f6ec6eec",
+      "invocation_id": "c6244e9b2847491586dd31562697e865",
       "script_name": "pnr_hyperram_ctrl_route_corner_ss_n40C_1v60.tcl",
-      "script_sha256": "dccb27166ddecacbc40e9caa0eb55c2326668ff4f2058ba3989a28ff74d18ca3",
+      "script_sha256": "0c43746eba18a3c27d671ba029f14da7c80cab6fba036588cdd37bed6f719478",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "c71fa6c16a9f45b4ae8ff05a217e45d6",
+      "invocation_id": "573c4bdbc1224acb9a78c2d06cce917d",
       "script_name": "pnr_hyperram_ctrl_route_corner_ss_n40C_1v76.tcl",
-      "script_sha256": "95a08ff1fba0490fda72b519c6d8801a88aa0985775b0a4615e4315697beae96",
+      "script_sha256": "78391b47760a9a0b40e16853e8f4dee34e75220178b6aa2415c5399831f5b26d",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "3cc0c0454c6443faa471f140efeba556",
+      "invocation_id": "ebf33a53d49f44728dd8b1a948349a63",
       "script_name": "pnr_hyperram_ctrl_route_corner_tt_025C_1v80.tcl",
-      "script_sha256": "5ef476bac932740ac5dda86e9d79b709c650395afe62fbe5ee043b71818a8037",
+      "script_sha256": "7824f61daf1dc154d357bc6434529427912bc21ef44ebe30079da948fb227270",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "72b219229e8349e081f7dfdf7d29533e",
+      "invocation_id": "a3ad6012dafb40bba8024893e197619a",
       "script_name": "pnr_hyperram_ctrl_route_corner_tt_100C_1v80.tcl",
-      "script_sha256": "463d942f2652d976562353ae61b51d3f2a300fce7e172560e70605933fde473a",
+      "script_sha256": "b24a280efded20428bae82dd1d546a21246d3261662268e9f924c6703286f942",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
     },
     {
-      "invocation_id": "5ec987fc4b8144cea5d611c0c002ed7a",
+      "invocation_id": "e02cd0b210e54fe9b03bad37a436ce4b",
       "script_name": "pnr_hyperram_ctrl_route_spef.tcl",
-      "script_sha256": "e3b3cd996a76d83a299d06c4a39e39bef5750e7b7dfe3337a024e7c624784556",
+      "script_sha256": "d31b2a2e698c7a1a13cff40b77e5c160de38217ecc6a4f524cd3ded81a5b5e64",
       "outcome": "exited",
       "returncode": 0,
       "retention_errors": []
@@ -213,27 +213,27 @@
     }
   },
   "interconnect_corner": "nom",
-  "die_area_um2": 88250.6,
-  "core_area_um2": 81847.2,
-  "utilization_pct": 32.6714,
-  "wirelength_um": 76878,
-  "worst_slack_ns": 9.54683,
+  "die_area_um2": 87329.1,
+  "core_area_um2": 80677.4,
+  "utilization_pct": 32.9048,
+  "wirelength_um": 77355,
+  "worst_slack_ns": 9.5424,
   "total_negative_slack_ns": 0,
-  "fmax_mhz": 219.319,
+  "fmax_mhz": 211.823,
   "setup_violation_count": 0,
   "hold_violation_count": 0,
   "nominal_hold_slack_ns": 0.33121,
   "antenna_violation_count": 0,
   "route_drc_violation_count": 0,
-  "estimated_power_mw": 1.8453,
-  "clock_skew_ns": 0.37814,
-  "worst_setup_slack_ns": -17.8395,
-  "worst_hold_slack_ns": 0.20513,
+  "estimated_power_mw": 1.8928,
+  "clock_skew_ns": 0.50555,
+  "worst_setup_slack_ns": -19.7739,
+  "worst_hold_slack_ns": 0.20497,
   "corners": [
     {
       "name": "ff_100C_1v65",
-      "setup_slack_ns": 9.63648,
-      "hold_slack_ns": 0.27739,
+      "setup_slack_ns": 9.6328,
+      "hold_slack_ns": 0.27716,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -244,8 +244,8 @@
     },
     {
       "name": "ff_100C_1v95",
-      "setup_slack_ns": 9.71525,
-      "hold_slack_ns": 0.22082,
+      "setup_slack_ns": 9.71227,
+      "hold_slack_ns": 0.22065,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -256,20 +256,20 @@
     },
     {
       "name": "ff_n40C_1v56",
-      "setup_slack_ns": 9.54858,
-      "hold_slack_ns": 0.3131,
+      "setup_slack_ns": 9.5445,
+      "hold_slack_ns": 0.31283,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
-      "max_transition_violation_count": 33,
+      "max_transition_violation_count": 32,
       "max_capacitance_violation_count": 1,
-      "max_transition_violation_count_vs_library": 33,
+      "max_transition_violation_count_vs_library": 32,
       "max_capacitance_violation_count_vs_library": 1
     },
     {
       "name": "ff_n40C_1v65",
-      "setup_slack_ns": 9.60708,
-      "hold_slack_ns": 0.27701,
+      "setup_slack_ns": 9.60338,
+      "hold_slack_ns": 0.27677,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -280,8 +280,8 @@
     },
     {
       "name": "ff_n40C_1v76",
-      "setup_slack_ns": 9.65834,
-      "hold_slack_ns": 0.24337,
+      "setup_slack_ns": 9.65499,
+      "hold_slack_ns": 0.24317,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -292,8 +292,8 @@
     },
     {
       "name": "ff_n40C_1v95",
-      "setup_slack_ns": 9.71735,
-      "hold_slack_ns": 0.20513,
+      "setup_slack_ns": 9.71441,
+      "hold_slack_ns": 0.20497,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -304,8 +304,8 @@
     },
     {
       "name": "ss_100C_1v40",
-      "setup_slack_ns": 5.86351,
-      "hold_slack_ns": 0.98606,
+      "setup_slack_ns": 5.8074,
+      "hold_slack_ns": 0.98547,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -316,33 +316,33 @@
     },
     {
       "name": "ss_100C_1v60",
-      "setup_slack_ns": 9.01558,
-      "hold_slack_ns": 0.68013,
+      "setup_slack_ns": 9.00746,
+      "hold_slack_ns": 0.6797,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
-      "max_transition_violation_count": 431,
-      "max_capacitance_violation_count": 13,
-      "max_transition_violation_count_vs_library": 431,
-      "max_capacitance_violation_count_vs_library": 13
+      "max_transition_violation_count": 367,
+      "max_capacitance_violation_count": 9,
+      "max_transition_violation_count_vs_library": 367,
+      "max_capacitance_violation_count_vs_library": 9
     },
     {
       "name": "ss_n40C_1v28",
-      "setup_slack_ns": -17.8395,
-      "hold_slack_ns": 2.01361,
-      "total_negative_setup_slack_ns": -1823.74,
+      "setup_slack_ns": -19.7739,
+      "hold_slack_ns": 2.01324,
+      "total_negative_setup_slack_ns": -2820.93,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
-      "max_transition_violation_count": 419,
-      "max_capacitance_violation_count": 14,
-      "max_transition_violation_count_vs_library": 419,
-      "max_capacitance_violation_count_vs_library": 14
+      "max_transition_violation_count": 438,
+      "max_capacitance_violation_count": 13,
+      "max_transition_violation_count_vs_library": 438,
+      "max_capacitance_violation_count_vs_library": 13
     },
     {
       "name": "ss_n40C_1v35",
-      "setup_slack_ns": -5.57947,
-      "hold_slack_ns": 1.45625,
-      "total_negative_setup_slack_ns": -140.58,
+      "setup_slack_ns": -7.16585,
+      "hold_slack_ns": 1.45524,
+      "total_negative_setup_slack_ns": -590.781,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
       "max_transition_violation_count": 0,
@@ -352,9 +352,9 @@
     },
     {
       "name": "ss_n40C_1v40",
-      "setup_slack_ns": -0.51776,
-      "hold_slack_ns": 1.20262,
-      "total_negative_setup_slack_ns": -1.83721,
+      "setup_slack_ns": -1.80992,
+      "hold_slack_ns": 1.20178,
+      "total_negative_setup_slack_ns": -46.7605,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
       "max_transition_violation_count": 0,
@@ -364,8 +364,8 @@
     },
     {
       "name": "ss_n40C_1v44",
-      "setup_slack_ns": 2.40777,
-      "hold_slack_ns": 1.05858,
+      "setup_slack_ns": 1.45137,
+      "hold_slack_ns": 1.05781,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -376,32 +376,32 @@
     },
     {
       "name": "ss_n40C_1v60",
-      "setup_slack_ns": 8.90838,
-      "hold_slack_ns": 0.6928,
+      "setup_slack_ns": 8.57533,
+      "hold_slack_ns": 0.69229,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
-      "max_transition_violation_count": 580,
-      "max_capacitance_violation_count": 20,
-      "max_transition_violation_count_vs_library": 580,
-      "max_capacitance_violation_count_vs_library": 20
+      "max_transition_violation_count": 571,
+      "max_capacitance_violation_count": 19,
+      "max_transition_violation_count_vs_library": 571,
+      "max_capacitance_violation_count_vs_library": 19
     },
     {
       "name": "ss_n40C_1v76",
-      "setup_slack_ns": 9.22857,
-      "hold_slack_ns": 0.52115,
+      "setup_slack_ns": 9.22273,
+      "hold_slack_ns": 0.52071,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
-      "max_transition_violation_count": 431,
-      "max_capacitance_violation_count": 11,
-      "max_transition_violation_count_vs_library": 431,
-      "max_capacitance_violation_count_vs_library": 11
+      "max_transition_violation_count": 336,
+      "max_capacitance_violation_count": 7,
+      "max_transition_violation_count_vs_library": 336,
+      "max_capacitance_violation_count_vs_library": 7
     },
     {
       "name": "tt_025C_1v80",
-      "setup_slack_ns": 9.54683,
-      "hold_slack_ns": 0.33274,
+      "setup_slack_ns": 9.5424,
+      "hold_slack_ns": 0.33248,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -412,8 +412,8 @@
     },
     {
       "name": "tt_100C_1v80",
-      "setup_slack_ns": 9.55113,
-      "hold_slack_ns": 0.34111,
+      "setup_slack_ns": 9.54655,
+      "hold_slack_ns": 0.34079,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -428,8 +428,8 @@
       "total_overflow": 0,
       "max_horizontal_overflow": 0,
       "max_vertical_overflow": 0,
-      "usage_pct": 12.73,
-      "max_layer_usage_pct": 22.26,
+      "usage_pct": 13.4,
+      "max_layer_usage_pct": 22.41,
       "overflow_per_layer": {
         "li1": {
           "resource": 0,
@@ -440,39 +440,39 @@
           "total_overflow": 0
         },
         "met1": {
-          "resource": 27882,
-          "demand": 4781,
-          "usage_pct": 17.15,
+          "resource": 27023,
+          "demand": 5253,
+          "usage_pct": 19.44,
           "max_horizontal_overflow": 0,
           "max_vertical_overflow": 0,
           "total_overflow": 0
         },
         "met2": {
-          "resource": 23560,
-          "demand": 5245,
-          "usage_pct": 22.26,
+          "resource": 22959,
+          "demand": 5144,
+          "usage_pct": 22.41,
           "max_horizontal_overflow": 0,
           "max_vertical_overflow": 0,
           "total_overflow": 0
         },
         "met3": {
-          "resource": 17472,
-          "demand": 444,
-          "usage_pct": 2.54,
+          "resource": 16964,
+          "demand": 428,
+          "usage_pct": 2.52,
           "max_horizontal_overflow": 0,
           "max_vertical_overflow": 0,
           "total_overflow": 0
         },
         "met4": {
-          "resource": 11697,
-          "demand": 142,
-          "usage_pct": 1.21,
+          "resource": 11419,
+          "demand": 40,
+          "usage_pct": 0.35,
           "max_horizontal_overflow": 0,
           "max_vertical_overflow": 0,
           "total_overflow": 0
         },
         "met5": {
-          "resource": 2772,
+          "resource": 2747,
           "demand": 0,
           "usage_pct": 0.0,
           "max_horizontal_overflow": 0,
@@ -480,36 +480,35 @@
           "total_overflow": 0
         }
       },
-      "routed_net_count": 2383,
+      "routed_net_count": 2422,
       "overflow_regions": null,
       "max_gcell_usage_pct": null
     },
     "detailed_route": {
-      "first_iteration_drc_violation_count": 2328,
-      "iteration_count": 10,
+      "first_iteration_drc_violation_count": 2444,
+      "iteration_count": 9,
       "drc_violations_per_iteration": [
-        2328,
-        1549,
-        1251,
-        244,
-        81,
-        8,
-        8,
-        1,
-        1,
+        2444,
+        1461,
+        1473,
+        415,
+        105,
+        44,
+        31,
+        31,
         0
       ],
       "converged": true
     },
     "completeness": {
-      "signal_net_count": 2251,
+      "signal_net_count": 2291,
       "unrouted_net_count": 0,
       "partially_routed_net_count": null
     },
     "placement": {
       "total_routing_overflow": null,
       "overflowed_tile_count": null,
-      "final_weighted_congestion": 0.5743
+      "final_weighted_congestion": 0.648
     },
     "null_reasons": {
       "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
@@ -519,74 +518,74 @@
       "completeness.partially_routed_net_count": "OpenROAD exposes no per-net connectivity check; only nets with no routed wire at all are counted"
     }
   },
-  "max_transition_violation_count": 580,
-  "max_capacitance_violation_count": 20,
-  "max_transition_violation_count_vs_library": 580,
-  "max_capacitance_violation_count_vs_library": 20,
+  "max_transition_violation_count": 575,
+  "max_capacitance_violation_count": 19,
+  "max_transition_violation_count_vs_library": 575,
+  "max_capacitance_violation_count_vs_library": 19,
   "timing_status": "constrained",
   "stages": [
     {
       "name": "floorplan",
-      "die_area_um2": 88250.6,
-      "core_area_um2": 81847.2,
-      "utilization_pct": 31.8413,
+      "die_area_um2": 87329.1,
+      "core_area_um2": 80677.4,
+      "utilization_pct": 31.9572,
       "worst_slack_ns": 9.55587,
       "total_negative_slack_ns": 0,
       "timing_status": "constrained"
     },
     {
       "name": "place",
-      "die_area_um2": 88250.6,
-      "core_area_um2": 81847.2,
-      "utilization_pct": 31.505,
-      "worst_slack_ns": 9.55387,
+      "die_area_um2": 87329.1,
+      "core_area_um2": 80677.4,
+      "utilization_pct": 31.6517,
+      "worst_slack_ns": 9.55356,
       "total_negative_slack_ns": 0,
-      "wirelength_um": 53316.2,
-      "fmax_mhz": 214.667,
-      "estimated_power_mw": 1.3866,
+      "wirelength_um": 53935.8,
+      "fmax_mhz": 215.556,
+      "estimated_power_mw": 1.4004,
       "setup_violation_count": 0,
       "hold_violation_count": 0,
-      "nominal_hold_slack_ns": 0.33252,
+      "nominal_hold_slack_ns": 0.33242,
       "timing_status": "constrained"
     },
     {
       "name": "cts",
-      "die_area_um2": 88250.6,
-      "core_area_um2": 81847.2,
-      "utilization_pct": 32.6286,
-      "worst_slack_ns": 9.70036,
+      "die_area_um2": 87329.1,
+      "core_area_um2": 80677.4,
+      "utilization_pct": 32.8427,
+      "worst_slack_ns": 9.70163,
       "total_negative_slack_ns": 0,
-      "fmax_mhz": 213.518,
-      "estimated_power_mw": 1.8095,
-      "clock_skew_ns": 0.38361,
+      "fmax_mhz": 215.253,
+      "estimated_power_mw": 1.8556,
+      "clock_skew_ns": 0.40729,
       "setup_violation_count": 0,
       "hold_violation_count": 0,
-      "nominal_hold_slack_ns": 0.3465,
+      "nominal_hold_slack_ns": 0.33831,
       "timing_status": "constrained"
     },
     {
       "name": "route",
-      "die_area_um2": 88250.6,
-      "core_area_um2": 81847.2,
-      "utilization_pct": 32.6714,
-      "worst_slack_ns": 9.54683,
+      "die_area_um2": 87329.1,
+      "core_area_um2": 80677.4,
+      "utilization_pct": 32.9048,
+      "worst_slack_ns": 9.5424,
       "total_negative_slack_ns": 0,
-      "wirelength_um": 76878,
-      "fmax_mhz": 219.319,
-      "estimated_power_mw": 1.8453,
-      "clock_skew_ns": 0.37814,
+      "wirelength_um": 77355,
+      "fmax_mhz": 211.823,
+      "estimated_power_mw": 1.8928,
+      "clock_skew_ns": 0.50555,
       "setup_violation_count": 0,
       "hold_violation_count": 0,
       "nominal_hold_slack_ns": 0.33121,
       "antenna_violation_count": 0,
       "route_drc_violation_count": 0,
-      "worst_setup_slack_ns": -17.8395,
-      "worst_hold_slack_ns": 0.20513,
+      "worst_setup_slack_ns": -19.7739,
+      "worst_hold_slack_ns": 0.20497,
       "corners": [
         {
           "name": "ff_100C_1v65",
-          "setup_slack_ns": 9.63648,
-          "hold_slack_ns": 0.27739,
+          "setup_slack_ns": 9.6328,
+          "hold_slack_ns": 0.27716,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -597,8 +596,8 @@
         },
         {
           "name": "ff_100C_1v95",
-          "setup_slack_ns": 9.71525,
-          "hold_slack_ns": 0.22082,
+          "setup_slack_ns": 9.71227,
+          "hold_slack_ns": 0.22065,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -609,20 +608,20 @@
         },
         {
           "name": "ff_n40C_1v56",
-          "setup_slack_ns": 9.54858,
-          "hold_slack_ns": 0.3131,
+          "setup_slack_ns": 9.5445,
+          "hold_slack_ns": 0.31283,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
-          "max_transition_violation_count": 33,
+          "max_transition_violation_count": 32,
           "max_capacitance_violation_count": 1,
-          "max_transition_violation_count_vs_library": 33,
+          "max_transition_violation_count_vs_library": 32,
           "max_capacitance_violation_count_vs_library": 1
         },
         {
           "name": "ff_n40C_1v65",
-          "setup_slack_ns": 9.60708,
-          "hold_slack_ns": 0.27701,
+          "setup_slack_ns": 9.60338,
+          "hold_slack_ns": 0.27677,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -633,8 +632,8 @@
         },
         {
           "name": "ff_n40C_1v76",
-          "setup_slack_ns": 9.65834,
-          "hold_slack_ns": 0.24337,
+          "setup_slack_ns": 9.65499,
+          "hold_slack_ns": 0.24317,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -645,8 +644,8 @@
         },
         {
           "name": "ff_n40C_1v95",
-          "setup_slack_ns": 9.71735,
-          "hold_slack_ns": 0.20513,
+          "setup_slack_ns": 9.71441,
+          "hold_slack_ns": 0.20497,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -657,8 +656,8 @@
         },
         {
           "name": "ss_100C_1v40",
-          "setup_slack_ns": 5.86351,
-          "hold_slack_ns": 0.98606,
+          "setup_slack_ns": 5.8074,
+          "hold_slack_ns": 0.98547,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -669,33 +668,33 @@
         },
         {
           "name": "ss_100C_1v60",
-          "setup_slack_ns": 9.01558,
-          "hold_slack_ns": 0.68013,
+          "setup_slack_ns": 9.00746,
+          "hold_slack_ns": 0.6797,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
-          "max_transition_violation_count": 431,
-          "max_capacitance_violation_count": 13,
-          "max_transition_violation_count_vs_library": 431,
-          "max_capacitance_violation_count_vs_library": 13
+          "max_transition_violation_count": 367,
+          "max_capacitance_violation_count": 9,
+          "max_transition_violation_count_vs_library": 367,
+          "max_capacitance_violation_count_vs_library": 9
         },
         {
           "name": "ss_n40C_1v28",
-          "setup_slack_ns": -17.8395,
-          "hold_slack_ns": 2.01361,
-          "total_negative_setup_slack_ns": -1823.74,
+          "setup_slack_ns": -19.7739,
+          "hold_slack_ns": 2.01324,
+          "total_negative_setup_slack_ns": -2820.93,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
-          "max_transition_violation_count": 419,
-          "max_capacitance_violation_count": 14,
-          "max_transition_violation_count_vs_library": 419,
-          "max_capacitance_violation_count_vs_library": 14
+          "max_transition_violation_count": 438,
+          "max_capacitance_violation_count": 13,
+          "max_transition_violation_count_vs_library": 438,
+          "max_capacitance_violation_count_vs_library": 13
         },
         {
           "name": "ss_n40C_1v35",
-          "setup_slack_ns": -5.57947,
-          "hold_slack_ns": 1.45625,
-          "total_negative_setup_slack_ns": -140.58,
+          "setup_slack_ns": -7.16585,
+          "hold_slack_ns": 1.45524,
+          "total_negative_setup_slack_ns": -590.781,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
           "max_transition_violation_count": 0,
@@ -705,9 +704,9 @@
         },
         {
           "name": "ss_n40C_1v40",
-          "setup_slack_ns": -0.51776,
-          "hold_slack_ns": 1.20262,
-          "total_negative_setup_slack_ns": -1.83721,
+          "setup_slack_ns": -1.80992,
+          "hold_slack_ns": 1.20178,
+          "total_negative_setup_slack_ns": -46.7605,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
           "max_transition_violation_count": 0,
@@ -717,8 +716,8 @@
         },
         {
           "name": "ss_n40C_1v44",
-          "setup_slack_ns": 2.40777,
-          "hold_slack_ns": 1.05858,
+          "setup_slack_ns": 1.45137,
+          "hold_slack_ns": 1.05781,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -729,32 +728,32 @@
         },
         {
           "name": "ss_n40C_1v60",
-          "setup_slack_ns": 8.90838,
-          "hold_slack_ns": 0.6928,
+          "setup_slack_ns": 8.57533,
+          "hold_slack_ns": 0.69229,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
-          "max_transition_violation_count": 580,
-          "max_capacitance_violation_count": 20,
-          "max_transition_violation_count_vs_library": 580,
-          "max_capacitance_violation_count_vs_library": 20
+          "max_transition_violation_count": 571,
+          "max_capacitance_violation_count": 19,
+          "max_transition_violation_count_vs_library": 571,
+          "max_capacitance_violation_count_vs_library": 19
         },
         {
           "name": "ss_n40C_1v76",
-          "setup_slack_ns": 9.22857,
-          "hold_slack_ns": 0.52115,
+          "setup_slack_ns": 9.22273,
+          "hold_slack_ns": 0.52071,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
-          "max_transition_violation_count": 431,
-          "max_capacitance_violation_count": 11,
-          "max_transition_violation_count_vs_library": 431,
-          "max_capacitance_violation_count_vs_library": 11
+          "max_transition_violation_count": 336,
+          "max_capacitance_violation_count": 7,
+          "max_transition_violation_count_vs_library": 336,
+          "max_capacitance_violation_count_vs_library": 7
         },
         {
           "name": "tt_025C_1v80",
-          "setup_slack_ns": 9.54683,
-          "hold_slack_ns": 0.33274,
+          "setup_slack_ns": 9.5424,
+          "hold_slack_ns": 0.33248,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -765,8 +764,8 @@
         },
         {
           "name": "tt_100C_1v80",
-          "setup_slack_ns": 9.55113,
-          "hold_slack_ns": 0.34111,
+          "setup_slack_ns": 9.54655,
+          "hold_slack_ns": 0.34079,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -776,17 +775,17 @@
           "max_capacitance_violation_count_vs_library": 0
         }
       ],
-      "max_transition_violation_count": 580,
-      "max_capacitance_violation_count": 20,
-      "max_transition_violation_count_vs_library": 580,
-      "max_capacitance_violation_count_vs_library": 20,
+      "max_transition_violation_count": 575,
+      "max_capacitance_violation_count": 19,
+      "max_transition_violation_count_vs_library": 575,
+      "max_capacitance_violation_count_vs_library": 19,
       "congestion": {
         "global_route": {
           "total_overflow": 0,
           "max_horizontal_overflow": 0,
           "max_vertical_overflow": 0,
-          "usage_pct": 12.73,
-          "max_layer_usage_pct": 22.26,
+          "usage_pct": 13.4,
+          "max_layer_usage_pct": 22.41,
           "overflow_per_layer": {
             "li1": {
               "resource": 0,
@@ -797,39 +796,39 @@
               "total_overflow": 0
             },
             "met1": {
-              "resource": 27882,
-              "demand": 4781,
-              "usage_pct": 17.15,
+              "resource": 27023,
+              "demand": 5253,
+              "usage_pct": 19.44,
               "max_horizontal_overflow": 0,
               "max_vertical_overflow": 0,
               "total_overflow": 0
             },
             "met2": {
-              "resource": 23560,
-              "demand": 5245,
-              "usage_pct": 22.26,
+              "resource": 22959,
+              "demand": 5144,
+              "usage_pct": 22.41,
               "max_horizontal_overflow": 0,
               "max_vertical_overflow": 0,
               "total_overflow": 0
             },
             "met3": {
-              "resource": 17472,
-              "demand": 444,
-              "usage_pct": 2.54,
+              "resource": 16964,
+              "demand": 428,
+              "usage_pct": 2.52,
               "max_horizontal_overflow": 0,
               "max_vertical_overflow": 0,
               "total_overflow": 0
             },
             "met4": {
-              "resource": 11697,
-              "demand": 142,
-              "usage_pct": 1.21,
+              "resource": 11419,
+              "demand": 40,
+              "usage_pct": 0.35,
               "max_horizontal_overflow": 0,
               "max_vertical_overflow": 0,
               "total_overflow": 0
             },
             "met5": {
-              "resource": 2772,
+              "resource": 2747,
               "demand": 0,
               "usage_pct": 0.0,
               "max_horizontal_overflow": 0,
@@ -837,36 +836,35 @@
               "total_overflow": 0
             }
           },
-          "routed_net_count": 2383,
+          "routed_net_count": 2422,
           "overflow_regions": null,
           "max_gcell_usage_pct": null
         },
         "detailed_route": {
-          "first_iteration_drc_violation_count": 2328,
-          "iteration_count": 10,
+          "first_iteration_drc_violation_count": 2444,
+          "iteration_count": 9,
           "drc_violations_per_iteration": [
-            2328,
-            1549,
-            1251,
-            244,
-            81,
-            8,
-            8,
-            1,
-            1,
+            2444,
+            1461,
+            1473,
+            415,
+            105,
+            44,
+            31,
+            31,
             0
           ],
           "converged": true
         },
         "completeness": {
-          "signal_net_count": 2251,
+          "signal_net_count": 2291,
           "unrouted_net_count": 0,
           "partially_routed_net_count": null
         },
         "placement": {
           "total_routing_overflow": null,
           "overflowed_tile_count": null,
-          "final_weighted_congestion": 0.5743
+          "final_weighted_congestion": 0.648
         },
         "null_reasons": {
           "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
@@ -888,1170 +886,1170 @@
     {
       "name": "VDD",
       "edge": "north",
-      "x_um": 148.35,
+      "x_um": 147.66,
       "y_um": 277.44,
       "layer": "met5"
     },
     {
       "name": "VSS",
       "edge": "north",
-      "x_um": 148.35,
-      "y_um": 291.04,
+      "x_um": 147.945,
+      "y_um": 263.84,
       "layer": "met5"
     },
     {
       "name": "cfg_adr[0]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 260.1,
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 35.7,
       "layer": "met3"
     },
     {
       "name": "cfg_adr[1]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 204.34,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_adr[2]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 147.22,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[0]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 145.86,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[10]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 235.62,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[11]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 149.94,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[12]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 205.7,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[13]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 249.22,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[14]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 140.42,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[15]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 151.3,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[1]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 139.06,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[2]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 207.06,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[3]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 136.34,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[4]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 152.66,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[5]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 168.98,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[6]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 133.62,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[7]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 208.42,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[8]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 236.98,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_rdata[9]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 175.78,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[0]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 156.74,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[10]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 128.18,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[11]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 209.78,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[12]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 126.82,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[13]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 125.46,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[14]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 124.1,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[15]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 163.54,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[1]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 211.14,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[2]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 121.38,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[3]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 120.02,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[4]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 238.34,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[5]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 118.66,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[6]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 212.5,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[7]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 256.02,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[8]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 159.46,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_wdata[9]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 250.58,
-      "layer": "met3"
-    },
-    {
-      "name": "cfg_we",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 113.22,
-      "layer": "met3"
-    },
-    {
-      "name": "clk",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 213.86,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_ck",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 160.82,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_cs_n",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 115.94,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_i[0]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 155.38,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_i[1]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 107.78,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_i[2]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 215.22,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_i[3]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 239.7,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_i[4]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 105.06,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_i[5]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 103.7,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_i[6]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 182.58,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_i[7]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 216.58,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_o[0]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 100.98,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_o[1]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 114.58,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_o[2]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 164.9,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_o[3]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 98.26,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_o[4]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 217.94,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_o[5]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 95.54,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_o[6]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 166.26,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_o[7]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 94.18,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_dq_oe",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 92.82,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_reset_n",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 219.3,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_rwds_i",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 167.62,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_rwds_o",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 241.06,
-      "layer": "met3"
-    },
-    {
-      "name": "hb_rwds_oe",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 88.74,
-      "layer": "met3"
-    },
-    {
-      "name": "rst_n",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 251.94,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_ack",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 220.66,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[0]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 106.42,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[10]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 141.78,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[11]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 83.3,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[12]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 170.34,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[13]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 81.94,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[14]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 222.02,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[15]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 242.42,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[16]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 171.7,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[17]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 183.94,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[18]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 76.5,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[19]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 75.14,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[1]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 173.06,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[20]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 223.38,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[21]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 73.78,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[22]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 72.42,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[23]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 174.42,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[24]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 71.06,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[25]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 80.58,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[26]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 144.5,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[27]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 243.78,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[28]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 227.46,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[29]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 66.98,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[2]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 224.74,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[30]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 177.14,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[3]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 65.62,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[4]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 96.9,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[5]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 64.26,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[6]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 178.5,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[7]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 102.34,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[8]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 62.9,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_adr[9]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 61.54,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_cyc",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 179.86,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[0]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 111.86,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[10]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 77.86,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[11]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 226.1,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[12]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 181.22,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[13]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 60.18,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[14]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 122.74,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[15]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 253.3,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[16]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 245.14,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[17]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 154.02,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[18]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 132.26,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[19]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 197.54,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[1]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 257.38,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[20]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 258.74,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[21]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 56.1,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[22]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 143.14,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[23]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 185.3,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[24]",
-      "edge": "east",
-      "x_um": 296.67,
+      "edge": "west",
+      "x_um": 0.4,
       "y_um": 91.46,
       "layer": "met3"
     },
     {
-      "name": "wb_dat_r[25]",
-      "edge": "east",
-      "x_um": 296.67,
+      "name": "cfg_adr[2]",
+      "edge": "west",
+      "x_um": 0.4,
       "y_um": 148.58,
       "layer": "met3"
     },
     {
-      "name": "wb_dat_r[26]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 58.82,
+      "name": "cfg_rdata[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 149.94,
       "layer": "met3"
     },
     {
-      "name": "wb_dat_r[27]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 186.66,
+      "name": "cfg_rdata[10]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 60.18,
       "layer": "met3"
     },
     {
-      "name": "wb_dat_r[28]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 158.1,
+      "name": "cfg_rdata[11]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 145.86,
       "layer": "met3"
     },
     {
-      "name": "wb_dat_r[29]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 228.82,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[2]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 246.5,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[30]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 188.02,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[31]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 53.38,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[3]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 84.66,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[4]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 49.3,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[5]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 189.38,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[6]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 68.34,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[7]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 69.7,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[8]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 109.14,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_r[9]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 190.74,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[0]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 50.66,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[10]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 45.22,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[11]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 230.18,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[12]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 192.1,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[13]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 130.9,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[14]",
-      "edge": "east",
-      "x_um": 296.67,
+      "name": "cfg_rdata[12]",
+      "edge": "west",
+      "x_um": 0.4,
       "y_um": 90.1,
       "layer": "met3"
     },
     {
-      "name": "wb_dat_w[15]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 47.94,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[16]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 193.46,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[17]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 254.66,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[18]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 79.22,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[19]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 57.46,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[1]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 194.82,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[20]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 231.54,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[21]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 42.5,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[22]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 41.14,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[23]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 196.18,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[24]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 117.3,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[25]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 129.54,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[26]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 134.98,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[27]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 247.86,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[28]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 137.7,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[29]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 39.78,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[2]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 232.9,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[30]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 198.9,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[31]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 87.38,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[3]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 86.02,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[4]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 38.42,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[5]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 200.26,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[6]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 99.62,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[7]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 43.86,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[8]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 162.18,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_dat_w[9]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 201.62,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_sel[0]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 234.26,
-      "layer": "met3"
-    },
-    {
-      "name": "wb_sel[1]",
-      "edge": "east",
-      "x_um": 296.67,
+      "name": "cfg_rdata[13]",
+      "edge": "west",
+      "x_um": 0.4,
       "y_um": 46.58,
       "layer": "met3"
     },
     {
-      "name": "wb_sel[2]",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 37.06,
+      "name": "cfg_rdata[14]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 155.38,
       "layer": "met3"
     },
     {
-      "name": "wb_sel[3]",
-      "edge": "east",
-      "x_um": 296.67,
+      "name": "cfg_rdata[15]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 144.5,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_rdata[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 156.74,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_rdata[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 88.74,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_rdata[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 159.46,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_rdata[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 143.14,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_rdata[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 126.82,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_rdata[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 162.18,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_rdata[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 87.38,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_rdata[8]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 58.82,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_rdata[9]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 120.02,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 139.06,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[10]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 167.62,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[11]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 86.02,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[12]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 168.98,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[13]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 170.34,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[14]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 171.7,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[15]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 132.26,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 84.66,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 174.42,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 175.78,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 57.46,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 177.14,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 83.3,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 39.78,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[8]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 136.34,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_wdata[9]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 45.22,
+      "layer": "met3"
+    },
+    {
+      "name": "cfg_we",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 182.58,
+      "layer": "met3"
+    },
+    {
+      "name": "clk",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 81.94,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_ck",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 134.98,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_cs_n",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 179.86,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_i[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 140.42,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_i[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 188.02,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_i[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 80.58,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_i[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 56.1,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_i[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 190.74,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_i[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 192.1,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_i[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 113.22,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_i[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 79.22,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_o[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 194.82,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_o[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 181.22,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_o[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 130.9,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_o[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 197.54,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_o[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 77.86,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_o[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 200.26,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_o[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 129.54,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_o[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 201.62,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_dq_oe",
+      "edge": "west",
+      "x_um": 0.4,
       "y_um": 202.98,
       "layer": "met3"
     },
     {
-      "name": "wb_stall",
-      "edge": "east",
-      "x_um": 296.67,
-      "y_um": 110.5,
+      "name": "hb_reset_n",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 76.5,
       "layer": "met3"
     },
     {
-      "name": "wb_stb",
-      "edge": "east",
-      "x_um": 296.67,
+      "name": "hb_rwds_i",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 128.18,
+      "layer": "met3"
+    },
+    {
+      "name": "hb_rwds_o",
+      "edge": "west",
+      "x_um": 0.4,
       "y_um": 54.74,
       "layer": "met3"
     },
     {
-      "name": "wb_we",
-      "edge": "east",
-      "x_um": 296.67,
+      "name": "hb_rwds_oe",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 207.06,
+      "layer": "met3"
+    },
+    {
+      "name": "rst_n",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 43.86,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_ack",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 75.14,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 189.38,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[10]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 154.02,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[11]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 212.5,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[12]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 125.46,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[13]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 213.86,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[14]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 73.78,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[15]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 53.38,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[16]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 124.1,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[17]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 111.86,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[18]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 219.3,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[19]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 220.66,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 122.74,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[20]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 72.42,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[21]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 222.02,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[22]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 223.38,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[23]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 121.38,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[24]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 224.74,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[25]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 215.22,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[26]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 151.3,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[27]",
+      "edge": "west",
+      "x_um": 0.4,
       "y_um": 52.02,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[28]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 68.34,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[29]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 228.82,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 71.06,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[30]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 118.66,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 230.18,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 198.9,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 231.54,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 117.3,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 193.46,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[8]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 232.9,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_adr[9]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 234.26,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_cyc",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 115.94,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 183.94,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[10]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 217.94,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[11]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 69.7,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[12]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 114.58,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[13]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 235.62,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[14]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 173.06,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[15]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 42.5,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[16]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 50.66,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[17]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 141.78,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[18]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 163.54,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[19]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 98.26,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 38.42,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[20]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 37.06,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[21]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 239.7,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[22]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 152.66,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[23]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 110.5,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[24]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 204.34,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[25]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 147.22,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[26]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 236.98,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[27]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 109.14,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[28]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 137.7,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[29]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 66.98,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 49.3,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[30]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 107.78,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[31]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 242.42,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 211.14,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 246.5,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 106.42,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 227.46,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 226.1,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[8]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 186.66,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_r[9]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 105.06,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 245.14,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[10]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 250.58,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[11]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 65.62,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[12]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 103.7,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[13]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 164.9,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[14]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 205.7,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[15]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 247.86,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[16]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 102.34,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[17]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 41.14,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[18]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 216.58,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[19]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 238.34,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 100.98,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[20]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 64.26,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[21]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 253.3,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[22]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 254.66,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[23]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 99.62,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[24]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 178.5,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[25]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 166.26,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[26]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 160.82,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[27]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 47.94,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[28]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 158.1,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[29]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 256.02,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 62.9,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[30]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 96.9,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[31]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 208.42,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 209.78,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 257.38,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 95.54,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 196.18,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 251.94,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[8]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 133.62,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_dat_w[9]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 94.18,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_sel[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 61.54,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_sel[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 249.22,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_sel[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 258.74,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_sel[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 92.82,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_stall",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 185.3,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_stb",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 241.06,
+      "layer": "met3"
+    },
+    {
+      "name": "wb_we",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 243.78,
       "layer": "met3"
     }
   ],
@@ -2098,17 +2096,17 @@
       "scope": "repo"
     },
     "sdf_path": null,
-    "worst_slack_ns": 9.54126,
+    "worst_slack_ns": 9.54015,
     "total_negative_slack_ns": 0,
     "timing_status": "constrained",
     "setup_violation_count": 0,
     "hold_violation_count": 0,
-    "nets_annotated": 2384,
-    "nets_total": 8287,
-    "design_nets_annotated": 2384,
-    "design_nets_total": 2402,
+    "nets_annotated": 2423,
+    "nets_total": 8095,
+    "design_nets_annotated": 2423,
+    "design_nets_total": 2441,
     "annotation_complete": false,
-    "annotation_warning": "only 2384 of 2402 nets in the linked design are named by this SPEF -- the slack/violation values in this block are NOT a real-parasitics measurement to the extent annotation is missing, and should not be compared against the top-level estimate_parasitics-derived fields as if they were. See docs/cli/place-and-route.md's 'Net-name correlation' subsection."
+    "annotation_warning": "only 2423 of 2441 nets in the linked design are named by this SPEF -- the slack/violation values in this block are NOT a real-parasitics measurement to the extent annotation is missing, and should not be compared against the top-level estimate_parasitics-derived fields as if they were. See docs/cli/place-and-route.md's 'Net-name correlation' subsection."
   },
   "power": {
     "preset": "sky130hd",
@@ -2177,17 +2175,17 @@
       "unavailable_reason": null,
       "status": "complete",
       "missing": [],
-      "components": 11678,
-      "tapcells": 1070,
+      "components": 11621,
+      "tapcells": 1060,
       "endcaps": 0,
-      "fillers": 8241,
+      "fillers": 8150,
       "special_nets": [
         {
           "name": "VDD",
           "use": "POWER",
-          "followpin_segments": 53,
-          "stripe_segments": 1710,
-          "other_segments": 1060,
+          "followpin_segments": 52,
+          "stripe_segments": 1680,
+          "other_segments": 1040,
           "stripe_layers": [
             "met5",
             "met4",
@@ -2195,13 +2193,13 @@
             "met2",
             "met1"
           ],
-          "vias": 1690
+          "vias": 1660
         },
         {
           "name": "VSS",
           "use": "GROUND",
           "followpin_segments": 53,
-          "stripe_segments": 1892,
+          "stripe_segments": 1880,
           "other_segments": 1166,
           "stripe_layers": [
             "met5",
@@ -2210,7 +2208,7 @@
             "met2",
             "met1"
           ],
-          "vias": 1870
+          "vias": 1859
         }
       ]
     }
@@ -2236,7 +2234,7 @@
       }
     },
     "input": {
-      "content_hash": "sha256:c7f796d9123a64998df713b34d4f85b607ac84142760184033b7b061cc254aab",
+      "content_hash": "sha256:04b1c2c48fb28524ac87c5674d550268643a7cdf6aa75c891fa01e85b95af679",
       "role": "netlist"
     }
   }

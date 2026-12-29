@@ -3,7 +3,7 @@
 `make hyperram-sta` -> [`sta.json`](sta.json), the unmodified `klt sta` response.
 Request: [`flow/sta-hyperram.json`](../../../flow/sta-hyperram.json) -- `clk` at 20.0 ns (50 MHz, spec/target-spec.md row 1's target, not the 100 MHz stretch), 16 corners in one round trip.
 
-- Netlist: `sim/hyperram/records/hyperram_ctrl.netlist.v`, sha256:c7f796d9123a64998df713b34d4f85b607ac84142760184033b7b061cc254aab.
+- Netlist: `sim/hyperram/records/hyperram_ctrl.netlist.v`, sha256:04b1c2c48fb28524ac87c5674d550268643a7cdf6aa75c891fa01e85b95af679.
 - Engine: openroad 26Q4-1310-g98c6045c72; klt 0.9.2; PDK open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7.
 - `hyperram_ctrl`, status `ok`, `geometry_source: netlist_estimate`.
 
@@ -22,14 +22,14 @@ Decision 0004 puts the core supply at 1.8 V +/- 10 %, i.e. 1.62-1.98 V. `make hy
 
 | corner | supply (V) | worst setup (ns) | worst hold (ns) | setup viol. endpoints | setup TNS (ns) | hold viol. endpoints | hold TNS (ns) | fmax (MHz) | status |
 |---|---|---|---|---|---|---|---|---|---|
-| `ff_100C_1v65` | 1.65 | 9.64408 | 0.27604 | 0 | 0 | 0 | 0 | 283.072 | constrained |
-| `ff_100C_1v95` | 1.95 | 9.72145 | 0.21974 | 0 | 0 | 0 | 0 | 365.89 | constrained |
-| `ff_n40C_1v65` | 1.65 | 9.61458 | 0.27562 | 0 | 0 | 0 | 0 | 260.327 | constrained |
-| `ff_n40C_1v76` | 1.76 | 9.66518 | 0.24213 | 0 | 0 | 0 | 0 | 303.173 | constrained |
-| `ff_n40C_1v95` | 1.95 | 9.72341 | 0.20407 | 0 | 0 | 0 | 0 | 372.716 | constrained |
-| `ss_n40C_1v76` | 1.76 | 9.24029 | 0.519 | 0 | 0 | 0 | 0 | 137.49 | constrained |
-| `tt_025C_1v80` | 1.80 | 9.55587 | 0.33121 | 0 | 0 | 0 | 0 | 226.921 | constrained |
-| `tt_100C_1v80` | 1.80 | 9.56054 | 0.33955 | 0 | 0 | 0 | 0 | 227.699 | constrained |
+| `ff_100C_1v65` | 1.65 | 9.64408 | 0.27604 | 0 | 0 | 0 | 0 | 286.482 | constrained |
+| `ff_100C_1v95` | 1.95 | 9.72145 | 0.21974 | 0 | 0 | 0 | 0 | 369.881 | constrained |
+| `ff_n40C_1v65` | 1.65 | 9.61458 | 0.27562 | 0 | 0 | 0 | 0 | 266.23 | constrained |
+| `ff_n40C_1v76` | 1.76 | 9.66518 | 0.24213 | 0 | 0 | 0 | 0 | 309.631 | constrained |
+| `ff_n40C_1v95` | 1.95 | 9.72341 | 0.20407 | 0 | 0 | 0 | 0 | 379.883 | constrained |
+| `ss_n40C_1v76` | 1.76 | 9.24029 | 0.519 | 0 | 0 | 0 | 0 | 140.906 | constrained |
+| `tt_025C_1v80` | 1.80 | 9.55587 | 0.33121 | 0 | 0 | 0 | 0 | 230.651 | constrained |
+| `tt_100C_1v80` | 1.80 | 9.56054 | 0.33955 | 0 | 0 | 0 | 0 | 230.22 | constrained |
 
 ## Corners outside it (reported, not graded)
 
@@ -37,14 +37,14 @@ The PDK ships liberty at supplies decision 0004's window excludes. These 8 corne
 
 | corner | supply (V) | worst setup (ns) | worst hold (ns) | setup viol. endpoints | setup TNS (ns) | hold viol. endpoints | hold TNS (ns) | fmax (MHz) | status |
 |---|---|---|---|---|---|---|---|---|---|
-| `ff_n40C_1v56` | 1.56 | 9.55665 | 0.31153 | 0 | 0 | 0 | 0 | 224.395 | constrained |
-| `ss_100C_1v40` | 1.40 | 6.81139 | 0.98269 | 0 | 0 | 0 | 0 | 75.823 | constrained |
-| `ss_100C_1v60` | 1.60 | 9.03149 | 0.67759 | 0 | 0 | 0 | 0 | 111.591 | constrained |
-| `ss_n40C_1v28` | 1.28 | -15.1446 | 2.00452 | 212 | -1141.73 | 0 | 0 | 28.4539 | constrained |
-| `ss_n40C_1v35` | 1.35 | -3.92388 | 1.45077 | 20 | -46.4558 | 0 | 0 | 41.7992 | constrained |
-| `ss_n40C_1v40` | 1.40 | 0.76916 | 1.19796 | 0 | 0 | 0 | 0 | 51.9998 | constrained |
-| `ss_n40C_1v44` | 1.44 | 3.524 | 1.05445 | 0 | 0 | 0 | 0 | 60.6943 | constrained |
-| `ss_n40C_1v60` | 1.60 | 8.9227 | 0.69001 | 0 | 0 | 0 | 0 | 98.2907 | constrained |
+| `ff_n40C_1v56` | 1.56 | 9.55665 | 0.31153 | 0 | 0 | 0 | 0 | 230.034 | constrained |
+| `ss_100C_1v40` | 1.40 | 7.00613 | 0.98269 | 0 | 0 | 0 | 0 | 76.9594 | constrained |
+| `ss_100C_1v60` | 1.60 | 9.03149 | 0.67759 | 0 | 0 | 0 | 0 | 113.09 | constrained |
+| `ss_n40C_1v28` | 1.28 | -13.5155 | 2.00452 | 234 | -1507.68 | 0 | 0 | 29.8369 | constrained |
+| `ss_n40C_1v35` | 1.35 | -2.86542 | 1.45077 | 84 | -93.8335 | 0 | 0 | 43.7342 | constrained |
+| `ss_n40C_1v40` | 1.40 | 1.55535 | 1.19796 | 0 | 0 | 0 | 0 | 54.2163 | constrained |
+| `ss_n40C_1v44` | 1.44 | 4.13819 | 1.05445 | 0 | 0 | 0 | 0 | 63.0445 | constrained |
+| `ss_n40C_1v60` | 1.60 | 8.9227 | 0.69001 | 0 | 0 | 0 | 0 | 100.997 | constrained |
 
 ## What was not timed
 
