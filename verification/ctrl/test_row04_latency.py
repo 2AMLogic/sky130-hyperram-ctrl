@@ -1,11 +1,12 @@
 """Row 4: variable latency with RWDS-signalled extra latency; fixed latency
 selectable by configuration; CT, functional."""
+from dataclasses import replace
 from typing import NamedTuple
 
 import cocotb
 from cocotb.triggers import ReadOnly, Timer
 from cocotb.utils import get_sim_time
-from hrbench import CFG_CTRL, CFG_LAT, CFG_STATUS, SAMPLE_NS, Bench
+from hrbench import BENCH_PARAMS, CFG_CTRL, CFG_LAT, CFG_STATUS, CFG_TCSM, SAMPLE_NS, Bench
 from model import CR0_FIXED_LATENCY_BIT, REG_ID0
 
 DATA = [0x11223344, 0x55667788, 0x99AABBCC]
@@ -175,13 +176,16 @@ class PinTrace:
             assert len(self.cs) >= 4, "expected the burst to reissue"
         else:
             assert len(self.cs) == 2, self.cs
+        widths_ps = []
         for (start, _), (end, _) in zip(self.cs[::2], self.cs[1::2]):
-            assert end - start <= 1_000_000, f"CS# low for {(end - start) / 1000} ns"
+            widths_ps.append(end - start)
             ck = [edge for edge in self.ck if start < edge.time_ps < end]
             assert all(e.rising == (i % 2 == 0) for i, e in enumerate(ck))
             yield start, end, ck
-        assert (await self.b.cfg_read(CFG_STATUS)) & 2 == 0, "tcsm_small"
-        self.b.model.assert_clean()
+        status = await self.b.cfg_read(CFG_STATUS)
+        assert max(widths_ps) <= 1_000_000 and not status & 2, (
+            f"CS# widths (ps) {widths_ps}, STATUS={status:#x}"
+        )
 
     def check_read(self, start, end, ck, first, word):
         # The first nonzero DQ and first data strobe must originate at the
@@ -200,18 +204,27 @@ class PinTrace:
         assert rwds[:2] == [(a.time_ps + ds_delay, 1), (b.time_ps + ds_delay, 0)], (first, rwds[:2])
 
 
-async def check_memory(b, trace, base, doubled, n):
+async def check_memory(b, trace, base, doubled, n, operations=("write", "read")):
     addr = 0x120
     words = [0x5193701C + k * 0x01010101 for k in range(n)]
     sels = [0b1101 if k % 2 == 0 else 0b1110 for k in range(n)]
-    b.model.mem[4 * addr : 4 * (addr + n)] = bytes.fromhex("e1e2e3e4") * n
     expected = [
         (w & 0xFFFF00FF) | 0xE100 if sel == 0b1101 else (w & 0xFFFFFF00) | 0xE2
         for w, sel in zip(words, sels)
     ]
+    if operations[0] == "write":
+        b.model.mem[4 * addr : 4 * (addr + n)] = bytes.fromhex("e1e2e3e4") * n
+    else:
+        # The standalone read must reach the boundary even if writes fail.
+        expected = words
+        for k, word in enumerate(words):
+            off = 4 * (addr + k)
+            b.model.mem[off : off + 2] = (word & 0xFFFF).to_bytes(2, "big")
+            b.model.mem[off + 2 : off + 4] = (word >> 16).to_bytes(2, "big")
     # CA[23:16] is captured on falling edge 4. Count whole clocks from there.
     first = 5 + 2 * base * (2 if doubled else 1)
-    for read in (False, True):
+    for op in operations:
+        read = op == "read"
         trace.clear()
         if read:
             assert await b.read(addr, n) == expected
@@ -239,7 +252,7 @@ async def check_memory(b, trace, base, doubled, n):
             assert [b.mem_beat(addr + k) for k in range(n)] == expected
         if doubled and base in (8, 9, 16):
             b.dut._log.info(
-                "%d MHz base %d %s %s, %d beats, first edge %d, %d CS# pulses, longest %.1f ns",
+                "%d MHz base %d %s %s, %d beats, first edge %d, %d CS# pulses, longest %.3f ns",
                 1000 // b.period_ns,
                 base,
                 "fixed" if b.model.fixed_latency else "variable",
@@ -277,6 +290,7 @@ async def latency_matrix(dut, period, maximum, budget):
                     trace.check_read(start, end, ck, first, b.params.id0)
             if (fixed or extra) and (base == maximum or (period == 40 and base == 8)):
                 await check_memory(b, trace, base, True, 32)
+            b.model.assert_clean()
 
 
 @cocotb.test()
@@ -287,3 +301,30 @@ async def first_data_and_cs_budget_50mhz(dut):
 @cocotb.test()
 async def first_data_and_cs_budget_25mhz(dut):
     await latency_matrix(dut, period=40, maximum=9, budget=22)
+
+
+async def check_doubled_boundary(dut, period, base, budget, n, op, params=BENCH_PARAMS):
+    b = await Bench(dut, params=params, period_ns=period).start()
+    await b.wait_ready()
+    b.model.request_extra_latency = True
+    await b.configure(lat=base, tcsm=budget)
+    assert await b.cfg_read(CFG_CTRL) == 0
+    assert await b.cfg_read(CFG_LAT) == base
+    assert await b.cfg_read(CFG_TCSM) == budget
+    await check_memory(b, PinTrace(b), base, True, n, operations=(op,))
+
+
+@cocotb.test()
+async def doubled_base9_one_read_pin_budget_25mhz(dut):
+    await check_doubled_boundary(dut, 40, 9, 22, 1, "read")
+
+
+@cocotb.test()
+async def doubled_base9_matched_dq_rwds_pin_budget_25mhz(dut):
+    params = replace(BENCH_PARAMS, t_ckd_ns=5.5, t_ckds_ns=5.5, rwds_skew_ns=0)
+    await check_doubled_boundary(dut, 40, 9, 22, 1, "read", params)
+
+
+@cocotb.test()
+async def doubled_base16_write_reissue_pin_budget_50mhz(dut):
+    await check_doubled_boundary(dut, 20, 16, 47, 32, "write")

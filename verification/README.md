@@ -97,6 +97,11 @@ Row 9 relation, as verified: `cfg_tcsm = floor(tCSM / T) - 3` clocks keeps CS#
 low within tCSM at 50 MHz for tCSM 30..64 clocks and latency 4..10. The
 row 4 pin tests also enforce the 1.00 µs limit at 25 and 50 MHz with the
 programmed budgets of 22 and 47 clocks, including doubled latency.
+Three standalone row 4 tests exercise the routed boundaries even when a
+matrix test fails earlier. They check the doubled base-9 single read with
+both the usual bench strobe and matched 5.5 ns DQ/RWDS delays, and every
+reissue of a 32-beat doubled base-16 write. Each run checks the programmed
+budget, first data edge, payload, ACKs, sticky status, and CS# widths in ps.
 
 ## Gate-level run (`GL=1`)
 

@@ -141,3 +141,33 @@ async def budget_too_small_sets_status_bit(dut):
         assert (await b.cfg_read(6)) & 2
         if not write:
             await b.restart()
+
+
+@cocotb.test()
+async def incomplete_read_reissues_without_acking_partial_word(dut):
+    b = await Bench(dut, period_ns=40).start()
+    await b.wait_ready()
+    await b.configure(lat=9, tcsm=22)
+    b.model.request_extra_latency = True
+    addr = 0x120
+    b.model.mem[4 * addr : 4 * addr + 4] = bytes.fromhex("701c5193")
+
+    # Suppress only the second 16-bit word's strobe on the first attempt.
+    # DQ still changes. The capture ring has only one word when CS# rises.
+    device_clock = b.model.clock
+
+    def drop_second_strobe(*pins):
+        out = device_clock(*pins)
+        txns = b.model.transactions
+        if out.dq is not None and len(txns) == 1 and txns[0].bytes_transferred in (3, 4):
+            return dataclasses.replace(out, rwds=0)
+        return out
+
+    b.model.clock = drop_second_strobe
+    assert await b.read(addr) == [0x5193701C]
+    await b.idle(10)
+    assert len(b.acks) == 1
+    assert [t.word_addr for t in b.model.transactions] == [2 * addr, 2 * addr]
+    assert b.max_cs_low_ns() <= SOURCED_TCSM_NS
+    assert (await b.cfg_read(6)) & 2
+    b.model.assert_clean()
