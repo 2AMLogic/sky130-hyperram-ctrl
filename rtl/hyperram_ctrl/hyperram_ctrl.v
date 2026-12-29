@@ -157,7 +157,7 @@ module hyperram_ctrl #(
     end
 
     // ---- engine, launch stage, capture -------------------------------------
-    wire        rd_flush, rd_pop1, rd_pop2;
+    wire        rd_capture_en, rd_flush, rd_pop1, rd_pop2;
     wire [3:0]  rd_avail;
     wire [15:0] rd_w0, rd_w1;
     wire        cs_n_d, ck_en, dq_oe_d, rwds_oe_d, r0, r1;
@@ -172,7 +172,7 @@ module hyperram_ctrl #(
         .rq_valid(rq_valid), .rq_we(rq_we), .rq_reg(rq_reg), .rq_adr(rq_adr),
         .rq_sel(rq_sel), .rq_dat(rq_dat),
         .rq_take(rq_take), .wr_ack(wr_ack), .rd_ack(rd_ack), .rd_dat(rd_dat),
-        .rd_flush(rd_flush), .rd_pop1(rd_pop1), .rd_pop2(rd_pop2),
+        .rd_capture_en(rd_capture_en), .rd_flush(rd_flush), .rd_pop1(rd_pop1), .rd_pop2(rd_pop2),
         .rd_avail(rd_avail), .rd_w0(rd_w0), .rd_w1(rd_w1), .rwds_in(hb_rwds_i),
         .cs_n_d(cs_n_d), .ck_en(ck_en), .dq_oe_d(dq_oe_d), .rwds_oe_d(rwds_oe_d),
         .b0(b0), .b1(b1), .r0(r0), .r1(r1), .hb_reset_n(hb_reset_n),
@@ -190,7 +190,7 @@ module hyperram_ctrl #(
     hr_rd_capture u_cap (
         .clk(clk), .rst_n(rst_n), .tap_sel(cfg_rd_tap),
         .dq_i(hb_dq_i), .rwds_i(hb_rwds_i),
-        .flush(rd_flush), .pop1(rd_pop1), .pop2(rd_pop2),
+        .capture_en(rd_capture_en), .flush(rd_flush), .pop1(rd_pop1), .pop2(rd_pop2),
         .avail(rd_avail), .w0(rd_w0), .w1(rd_w1)
     );
 endmodule

@@ -47,8 +47,7 @@ async def doubling_decision_at_the_pins(dut):
     assert b.model.transactions[-1].latency_clk == 12
 
 
-# Data-path check of doubled latency (the junk word from the RWDS fall after CA
-# is flushed through ST_LAT, #48).
+# The RWDS fall after CA must not enter the returned read data (#48).
 @cocotb.test()
 async def variable_latency_doubled_by_rwds(dut):
     b = await Bench(dut).start()

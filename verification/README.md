@@ -165,6 +165,7 @@ real cell functions. Zero delay: no timing claim (SDF re-run is item 7).
   count when CA RWDS is low and two when it is high. Fixed mode always uses
   two counts. Register writes transfer their first byte on edge 7.
 - **RWDS after CA.** The model drops RWDS low after CA when it signalled extra
-  latency (public interface definition). The controller discards that edge by
-  flushing the capture ring through `ST_LAT` (#48).
+  latency (public interface definition). The capture ring starts accepting
+  words at the first read-data clock. It stays enabled through the quiet
+  tail and freezes at deselect while the core retires complete beats.
 - Wrapped bursts, the CR0 latency-field encoding and tIS/tIH are not modelled.

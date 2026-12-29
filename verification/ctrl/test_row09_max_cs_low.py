@@ -12,8 +12,9 @@ used here, plus a negative control that shows the model flags it.
 import dataclasses
 
 import cocotb
+from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
-from hrbench import BENCH_PARAMS, PERIOD_NS, TCSM_MARGIN_CLK, Bench
+from hrbench import BENCH_PARAMS, CFG_CTRL, CFG_STATUS, CFG_TAPS, PERIOD_NS, TCSM_MARGIN_CLK, Bench
 
 SOURCED_TCSM_NS = 1000.0
 SOURCED_POWER_UP_NS = 150_000.0
@@ -171,3 +172,79 @@ async def incomplete_read_reissues_without_acking_partial_word(dut):
     assert b.max_cs_low_ns() <= SOURCED_TCSM_NS
     assert (await b.cfg_read(6)) & 2
     b.model.assert_clean()
+
+
+@cocotb.test()
+async def split_read_ignores_deselected_strobe(dut):
+    params = dataclasses.replace(BENCH_PARAMS, t_ckd_ns=5.5, t_ckds_ns=5.5, rwds_skew_ns=0)
+    b = await Bench(dut, params=params).start()
+    await b.wait_ready()
+    await b.configure(lat=16, tcsm=47)
+    b.model.request_extra_latency = True
+    addr, beats = 0x120, 32
+    payload = bytes(range(4 * beats))
+    b.model.mem[4 * addr : 4 * (addr + beats)] = payload
+    expected = [b.mem_beat(addr + k) for k in range(beats)]
+
+    read = cocotb.start_soon(b.read(addr, beats))
+    await FallingEdge(dut.hb_cs_n)
+    await RisingEdge(dut.hb_cs_n)
+    # The device has released DQ and RWDS with only half of beat seven sent.
+    assert b.model.transactions[0].bytes_transferred == 26
+    await Timer(8, unit="ns")
+    dut.hb_dq_i.value = 0xA5
+    await Timer(2, unit="ns")
+    dut.hb_rwds_i.value = 1
+    await Timer(10, unit="ns")
+    dut.hb_rwds_i.value = 0
+    assert dut.hb_cs_n.value == 1
+
+    got = await read
+    await b.idle(10)
+    reissue = b.model.transactions[1].word_addr
+    assert reissue == 2 * (addr + 6), f"first reissue at device word {reissue:#x}"
+    assert got == expected
+    assert len(b.acks) == beats
+    assert b.max_cs_low_ns() <= SOURCED_TCSM_NS
+    assert not (await b.cfg_read(CFG_STATUS)) & 2
+    b.model.assert_clean()
+
+
+@cocotb.test()
+async def restart_waits_for_budget_boundary_read(dut):
+    params = dataclasses.replace(BENCH_PARAMS, t_ckd_ns=5.5, t_ckds_ns=5.5, rwds_skew_ns=0)
+    b = await Bench(dut, params=params, period_ns=40).start()
+    for late in (False, True):
+        if late:
+            await b.restart()
+        await b.wait_ready()
+        await b.configure(lat=9, tcsm=22)
+        await b.cfg_write(CFG_TAPS, 0x37)
+        b.model.request_extra_latency = True
+        addr = 0x120
+        b.model.mem[4 * addr : 4 * addr + 4] = bytes.fromhex("701c5193")
+        if late:
+            # Move the last falling strobe past the next core rising edge,
+            # still within CS# low. This exercises the late pointer crossing
+            # even with zero-delay RTL flops and tap cells.
+            device_clock = b.model.clock
+
+            def delayed_last_strobe(*pins):
+                out = device_clock(*pins)
+                if out.dq is not None and b.model.transactions[-1].bytes_transferred == 4:
+                    return dataclasses.replace(out, rwds_delay_ns=25)
+                return out
+
+            b.model.clock = delayed_last_strobe
+
+        read = cocotb.start_soon(b.xfer([(0, addr, 0, 0xF)], timeout_clk=100))
+        await FallingEdge(dut.hb_cs_n)
+        await RisingEdge(dut.hb_ck)
+        await b.cfg_write(CFG_CTRL, 2)
+        assert await read == [0x5193701C]
+        await b.idle(4)
+        assert not (await b.cfg_read(CFG_STATUS)) & 1, "pending restart did not enter power-up"
+        await b.wait_ready()
+        assert len(b.model.transactions) == 1
+        assert b.max_cs_low_ns() <= SOURCED_TCSM_NS
+        b.model.assert_clean()

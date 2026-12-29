@@ -53,6 +53,7 @@ module hr_cmd_fsm #(
     output reg         rd_ack,
     output reg  [31:0] rd_dat,
     // capture ring
+    output reg         rd_capture_en,
     output reg         rd_flush,
     output reg         rd_pop1,
     output reg         rd_pop2,
@@ -117,7 +118,7 @@ module hr_cmd_fsm #(
 
     wire rd_active = (st == ST_CSL) || (st == ST_CA) || (st == ST_LAT) || (st == ST_RD);
     wire rd_match  = rq_valid && !rq_we && !rq_reg && !t_we && !t_reg && (rq_adr == exp_adr);
-    wire rd_cont   = rd_active && rd_match && (outst < 3'd4);
+    wire rd_cont   = rd_active && rd_match && !restart_pend && (outst < 3'd4);
     wire rd_have   = (outst != 3'd0) && (t_reg ? (rd_avail >= 4'd1) : (rd_avail >= 4'd2));
     // The second data CK completes a memory beat. Stop CK near the budget,
     // hold CS# for a full idle clock for the returning DQ and delayed RWDS,
@@ -172,10 +173,6 @@ module hr_cmd_fsm #(
             ST_LAT: begin
                 cs_n_d   = 1'b0;
                 ck_en    = 1'b1;
-                // With extra or fixed latency the device drops RWDS low after
-                // CA; that falling edge is captured as a junk word. Keep
-                // flushing through the latency wait so it is discarded.
-                rd_flush = 1'b1;
             end
             ST_WR: begin
                 cs_n_d = 1'b0;
@@ -226,10 +223,14 @@ module hr_cmd_fsm #(
             hold_cnt     <= 4'd0;
             progress     <= 1'b0;
             restart_pend <= 1'b0;
+            rd_capture_en <= 1'b0;
             rwds_s       <= 1'b0;
             hb_reset_n   <= 1'b0;
             tcsm_small   <= 1'b0;
         end else begin
+            // Register the window on the same launch edge as CK and CS#.
+            // Include the quiet tail for the last returning delayed strobe.
+            rd_capture_en <= (st == ST_RD) || (st == ST_RD_HOLD);
             rwds_s     <= rwds_in;
             hb_reset_n <= 1'b1;
             outst      <= outst_n;
@@ -249,10 +250,10 @@ module hr_cmd_fsm #(
                     else                  pu_cnt <= pu_cnt + 16'd1;
                 end
                 ST_IDLE: begin
-                    if (restart_pend) begin
+                    // Drain or reissue accepted reads before entering power-up.
+                    if (restart_pend && outst == 3'd0) begin
                         restart_pend <= 1'b0;
                         pu_cnt       <= 16'd0;
-                        outst        <= 3'd0;
                         st           <= ST_PU;
                     end else if (gap != 4'd0) begin
                         gap <= gap - 4'd1;
