@@ -4,132 +4,148 @@
   "hdl_toplevel": "hyperram_ctrl",
   "testbench": "test_all",
   "status": "fail",
-  "test_count": 49,
-  "passed_count": 6,
-  "failed_count": 43,
+  "test_count": 51,
+  "passed_count": 7,
+  "failed_count": 44,
   "skipped_count": 0,
   "tests": [
     {
       "name": "random_traffic_scoreboard",
       "status": "failed",
-      "sim_time_ns": 950440.0,
-      "real_time_s": 17.502508878707886,
+      "sim_time_ns": 950480.0,
+      "real_time_s": 25.384603023529053,
       "error_type": "AssertionError",
       "error_message": "transfer timed out: issued 5/24, acked 0"
     },
     {
       "name": "ca_is_six_bytes_and_decodes",
       "status": "failed",
-      "sim_time_ns": 150739.99999999988,
-      "real_time_s": 2.40134596824646,
+      "sim_time_ns": 150819.99999999988,
+      "real_time_s": 2.4630167484283447,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 1100626.6 ns: half period 9.0 ns\n  tCK @ 1100646.6 ns: half period 9.0 ns\n  tCK @ 1100666.6 ns: half period 9.0 ns\n  tCK @ 1100686.6 ns: half period 9.0 ns\n  tCK @ 1100706.6 ns: half period 9.0 ns\n  tCK @ 1100726.6 ns: half period 9.0 ns\n  tCK @ 1100746.6 ns: half period 9.0 ns\n  tCK @ 1100946.6 ns: half period 9.0 ns\n  tCK @ 1100966.6 ns: half period 9.0 ns\n  tCK @ 1100986.6 ns: half period 9.0 ns\n  tCK @ 1101006.6 ns: half period 9.0 ns\n  tCK @ 1101026.6 ns: half period 9.0 ns\n  tCK @ 1101046.6 ns: half period 9.0 ns\n  tCK @ 1101066.6 ns: half period 9.0 ns\n  tCK @ 1101086.6 ns: half period 9.0 ns\n  tCK @ 1101106.6 ns: half period 9.0 ns\n  tCK @ 1101126.6 ns: half period 9.0 ns\n  tCK @ 1101146.6 ns: half period 9.0 ns\n  tCK @ 1101166.6 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 1100666.6 ns: half period 9.0 ns\n  tCK @ 1100686.6 ns: half period 9.0 ns\n  tCK @ 1100706.6 ns: half period 9.0 ns\n  tCK @ 1100726.6 ns: half period 9.0 ns\n  tCK @ 1100746.6 ns: half period 9.0 ns\n  tCK @ 1100766.6 ns: half period 9.0 ns\n  tCK @ 1100786.6 ns: half period 9.0 ns\n  tCK @ 1100806.6 ns: half period 9.0 ns\n  tCK @ 1100826.6 ns: half period 9.0 ns\n  tCK @ 1101026.6 ns: half period 9.0 ns\n  tCK @ 1101046.6 ns: half period 9.0 ns\n  tCK @ 1101066.6 ns: half period 9.0 ns\n  tCK @ 1101086.6 ns: half period 9.0 ns\n  tCK @ 1101106.6 ns: half period 9.0 ns\n  tCK @ 1101126.6 ns: half period 9.0 ns\n  tCK @ 1101146.6 ns: half period 9.0 ns\n  tCK @ 1101166.6 ns: half period 9.0 ns\n  tCK @ 1101186.6 ns: half period 9.0 ns\n  tCK @ 1101206.6 ns: half period 9.0 ns\n  tCK @ 1101226.6 ns: half period 9.0 ns\n  tCK @ 1101246.6 ns: half period 9.0 ns\n  tCK @ 1101266.6 ns: half period 9.0 ns\n  tCK @ 1101286.6 ns: half period 9.0 ns"
     },
     {
       "name": "ca_address_bits_walk",
       "status": "failed",
-      "sim_time_ns": 151260.0,
-      "real_time_s": 2.456052541732788,
+      "sim_time_ns": 163800.0,
+      "real_time_s": 3.237100124359131,
       "error_type": "AssertionError",
-      "error_message": "bit 2: CA word address 0xc"
+      "error_message": "[Violation(param='tCK', t_ns=1251486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1251986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1252986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1253986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1254986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1255906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1256826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1257986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1258986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1259986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1260966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1261886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1262986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1263986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1264986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1265006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1265026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1265046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1265066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=1265086.6, detail='half period 9.0 ns')]"
     },
     {
       "name": "ca_register_space_bit",
       "status": "failed",
-      "sim_time_ns": 150760.0,
-      "real_time_s": 2.527850389480591,
+      "sim_time_ns": 150840.0,
+      "real_time_s": 2.56484317779541,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 1402626.6 ns: half period 9.0 ns\n  tCK @ 1402646.6 ns: half period 9.0 ns\n  tCK @ 1402666.6 ns: half period 9.0 ns\n  tCK @ 1402686.6 ns: half period 9.0 ns\n  tCK @ 1402706.6 ns: half period 9.0 ns\n  tCK @ 1402726.6 ns: half period 9.0 ns\n  tCK @ 1402746.6 ns: half period 9.0 ns\n  tCK @ 1402766.6 ns: half period 9.0 ns\n  tCK @ 1402786.6 ns: half period 9.0 ns\n  tCK @ 1402806.6 ns: half period 9.0 ns\n  tCK @ 1402986.6 ns: half period 9.0 ns\n  tCK @ 1403006.6 ns: half period 9.0 ns\n  tCK @ 1403026.6 ns: half period 9.0 ns\n  tCK @ 1403046.6 ns: half period 9.0 ns\n  tCK @ 1403066.6 ns: half period 9.0 ns\n  tCK @ 1403086.6 ns: half period 9.0 ns\n  tCK @ 1403106.6 ns: half period 9.0 ns\n  tCK @ 1403126.6 ns: half period 9.0 ns\n  tCK @ 1403146.6 ns: half period 9.0 ns\n  tCK @ 1403166.6 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 1415286.6 ns: half period 9.0 ns\n  tCK @ 1415306.6 ns: half period 9.0 ns\n  tCK @ 1415326.6 ns: half period 9.0 ns\n  tCK @ 1415346.6 ns: half period 9.0 ns\n  tCK @ 1415366.6 ns: half period 9.0 ns\n  tCK @ 1415386.6 ns: half period 9.0 ns\n  tCK @ 1415406.6 ns: half period 9.0 ns\n  tCK @ 1415426.6 ns: half period 9.0 ns\n  tCK @ 1415446.6 ns: half period 9.0 ns\n  tCK @ 1415466.6 ns: half period 9.0 ns\n  tCK @ 1415486.6 ns: half period 9.0 ns\n  tCK @ 1415506.6 ns: half period 9.0 ns\n  tCK @ 1415686.6 ns: half period 9.0 ns\n  tCK @ 1415706.6 ns: half period 9.0 ns\n  tCK @ 1415726.6 ns: half period 9.0 ns\n  tCK @ 1415746.6 ns: half period 9.0 ns\n  tCK @ 1415766.6 ns: half period 9.0 ns\n  tCK @ 1415786.6 ns: half period 9.0 ns\n  tCK @ 1415806.6 ns: half period 9.0 ns\n  tCK @ 1415826.6 ns: half period 9.0 ns\n  tCK @ 1415846.6 ns: half period 9.0 ns\n  tCK @ 1415866.6 ns: half period 9.0 ns\n  tCK @ 1415886.6 ns: half period 9.0 ns\n  tCK @ 1415906.6 ns: half period 9.0 ns"
     },
     {
       "name": "ca_spans_three_ck_cycles",
       "status": "failed",
       "sim_time_ns": 150260.0,
-      "real_time_s": 2.4183597564697266,
+      "real_time_s": 2.2656664848327637,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 1553386.6 ns: half period 9.0 ns\n  tCK @ 1553406.6 ns: half period 9.0 ns\n  tCK @ 1553426.6 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 1566126.6 ns: half period 9.0 ns\n  tCK @ 1566146.6 ns: half period 9.0 ns\n  tCK @ 1566166.6 ns: half period 9.0 ns"
     },
     {
       "name": "variable_latency_normal",
       "status": "failed",
-      "sim_time_ns": 150306.63000000012,
-      "real_time_s": 2.308424711227417,
+      "sim_time_ns": 150346.59700000007,
+      "real_time_s": 2.519892930984497,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "doubling_decision_at_the_pins",
       "status": "passed",
-      "sim_time_ns": 150820.0,
-      "real_time_s": 2.2877516746520996
+      "sim_time_ns": 150900.0,
+      "real_time_s": 2.5029547214508057
     },
     {
       "name": "variable_latency_doubled_by_rwds",
       "status": "failed",
-      "sim_time_ns": 152280.0,
-      "real_time_s": 2.354055881500244,
+      "sim_time_ns": 152800.0,
+      "real_time_s": 2.663543224334717,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "fixed_latency_configuration",
       "status": "failed",
-      "sim_time_ns": 152739.99999999977,
-      "real_time_s": 2.55668044090271,
+      "sim_time_ns": 153380.0,
+      "real_time_s": 2.8468129634857178,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "controller_latency_shorter_than_device_is_caught",
       "status": "passed",
-      "sim_time_ns": 150740.0,
-      "real_time_s": 2.451598644256592
+      "sim_time_ns": 151140.0,
+      "real_time_s": 2.7963504791259766
     },
     {
-      "name": "clamp_below_four",
+      "name": "clamp_outside_supported_range",
       "status": "failed",
-      "sim_time_ns": 150306.6299999999,
-      "real_time_s": 2.6149206161499023,
+      "sim_time_ns": 150326.59700000007,
+      "real_time_s": 2.550281047821045,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
+      "name": "first_data_and_cs_budget_50mhz",
+      "status": "failed",
+      "sim_time_ns": 150462.0,
+      "real_time_s": 2.6172587871551514,
+      "error_type": "AssertionError",
+      "error_message": "device-model violations:\n  tCK @ 2625279.8 ns: half period 9.0 ns\n  tCK @ 2625299.8 ns: half period 9.0 ns\n  tCK @ 2625319.8 ns: half period 9.0 ns"
+    },
+    {
+      "name": "first_data_and_cs_budget_25mhz",
+      "status": "failed",
+      "sim_time_ns": 301042.0,
+      "real_time_s": 2.446577548980713,
+      "error_type": "AssertionError",
+      "error_message": null
+    },
+    {
       "name": "linear_bursts_of_many_lengths",
       "status": "failed",
-      "sim_time_ns": 150800.0,
-      "real_time_s": 2.2812066078186035,
+      "sim_time_ns": 150880.0,
+      "real_time_s": 2.1214728355407715,
       "error_type": "AssertionError",
       "error_message": "read n=1"
     },
     {
       "name": "single_word_register_style_beat_at_odd_addresses",
       "status": "failed",
-      "sim_time_ns": 150740.0,
-      "real_time_s": 2.5116922855377197,
+      "sim_time_ns": 150820.0,
+      "real_time_s": 2.2952780723571777,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "burst_is_one_transaction_when_it_fits",
       "status": "failed",
-      "sim_time_ns": 150860.0,
-      "real_time_s": 2.42761492729187,
+      "sim_time_ns": 152220.0,
+      "real_time_s": 1.9706172943115234,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "every_byte_lane_pattern",
       "status": "failed",
-      "sim_time_ns": 150640.0,
-      "real_time_s": 2.402677536010742,
+      "sim_time_ns": 151180.0,
+      "real_time_s": 2.220364809036255,
       "error_type": "AssertionError",
-      "error_message": "sel 0x0: 0xb12233d4 != 0x11223344"
+      "error_message": null
     },
     {
       "name": "mask_inside_a_burst",
       "status": "failed",
-      "sim_time_ns": 151440.0,
-      "real_time_s": 2.5667531490325928,
+      "sim_time_ns": 151600.0,
+      "real_time_s": 2.126304864883423,
       "error_type": "AssertionError",
       "error_message": null
     },
@@ -137,91 +153,91 @@
       "name": "register_writes_are_not_masked",
       "status": "failed",
       "sim_time_ns": 150260.0,
-      "real_time_s": 2.5237631797790527,
+      "real_time_s": 2.1092185974121094,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 3365319.9 ns: half period 9.0 ns\n  tCK @ 3365339.9 ns: half period 9.0 ns\n  tCK @ 3365359.9 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 3833483.8 ns: half period 9.0 ns\n  tCK @ 3833503.8 ns: half period 9.0 ns\n  tCK @ 3833523.8 ns: half period 9.0 ns"
     },
     {
       "name": "read_id_and_config_registers",
       "status": "failed",
-      "sim_time_ns": 150400.0,
-      "real_time_s": 2.336984872817993,
+      "sim_time_ns": 150440.0,
+      "real_time_s": 2.083486557006836,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "write_then_read_back_register",
       "status": "failed",
-      "sim_time_ns": 150620.0,
-      "real_time_s": 2.6126906871795654,
+      "sim_time_ns": 150660.0,
+      "real_time_s": 2.2362754344940186,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "read_only_register_ignores_write",
       "status": "failed",
-      "sim_time_ns": 150620.0,
-      "real_time_s": 2.5927624702453613,
+      "sim_time_ns": 150660.0,
+      "real_time_s": 2.158992290496826,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "register_access_does_not_touch_memory",
       "status": "failed",
-      "sim_time_ns": 150800.0,
-      "real_time_s": 2.4648032188415527,
+      "sim_time_ns": 150840.0,
+      "real_time_s": 2.0605838298797607,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 3967219.9 ns: half period 9.0 ns\n  tCK @ 3967239.9 ns: half period 9.0 ns\n  tCK @ 3967259.9 ns: half period 9.0 ns\n  tCK @ 3967279.9 ns: half period 9.0 ns\n  tCK @ 3967299.9 ns: half period 9.0 ns\n  tCK @ 3967319.9 ns: half period 9.0 ns\n  tCK @ 3967339.9 ns: half period 9.0 ns\n  tCK @ 3967539.9 ns: half period 9.0 ns\n  tCK @ 3967559.9 ns: half period 9.0 ns\n  tCK @ 3967579.9 ns: half period 9.0 ns\n  tCK @ 3967759.9 ns: half period 9.0 ns\n  tCK @ 3967779.9 ns: half period 9.0 ns\n  tCK @ 3967799.9 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 4435503.8 ns: half period 9.0 ns\n  tCK @ 4435523.8 ns: half period 9.0 ns\n  tCK @ 4435543.8 ns: half period 9.0 ns\n  tCK @ 4435563.8 ns: half period 9.0 ns\n  tCK @ 4435583.8 ns: half period 9.0 ns\n  tCK @ 4435603.8 ns: half period 9.0 ns\n  tCK @ 4435623.8 ns: half period 9.0 ns\n  tCK @ 4435643.8 ns: half period 9.0 ns\n  tCK @ 4435663.8 ns: half period 9.0 ns\n  tCK @ 4435863.8 ns: half period 9.0 ns\n  tCK @ 4435883.8 ns: half period 9.0 ns\n  tCK @ 4435903.8 ns: half period 9.0 ns\n  tCK @ 4436083.8 ns: half period 9.0 ns\n  tCK @ 4436103.8 ns: half period 9.0 ns\n  tCK @ 4436123.8 ns: half period 9.0 ns"
     },
     {
       "name": "cr0_write_leaves_rwds_hi_z_50mhz",
       "status": "failed",
-      "sim_time_ns": 150700.0,
-      "real_time_s": 2.2782464027404785,
+      "sim_time_ns": 150740.0,
+      "real_time_s": 1.9544436931610107,
       "error_type": "AssertionError",
       "error_message": "period=20ns ca_rwds=0 val=0x8f17 sel=0xf: CR0 readback mismatch"
     },
     {
       "name": "cr0_write_leaves_rwds_hi_z_25mhz",
       "status": "passed",
-      "sim_time_ns": 1206079.9999999995,
-      "real_time_s": 9.711836099624634
+      "sim_time_ns": 1206400.0,
+      "real_time_s": 7.521385192871094
     },
     {
       "name": "reset_default_power_up_50mhz",
       "status": "failed",
-      "sim_time_ns": 150720.0,
-      "real_time_s": 2.051726818084717,
+      "sim_time_ns": 150800.0,
+      "real_time_s": 1.7841668128967285,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "reset_default_power_up_25mhz",
       "status": "passed",
-      "sim_time_ns": 301440.0,
-      "real_time_s": 2.165156841278076
+      "sim_time_ns": 301600.0,
+      "real_time_s": 1.6417765617370605
     },
     {
       "name": "interval_is_honoured_and_pads_quiet",
       "status": "failed",
-      "sim_time_ns": 150740.0,
-      "real_time_s": 2.2997329235076904,
+      "sim_time_ns": 150820.0,
+      "real_time_s": 1.9437284469604492,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "interval_is_a_register_with_floor",
       "status": "failed",
-      "sim_time_ns": 150300.0,
-      "real_time_s": 1.7720036506652832,
+      "sim_time_ns": 150340.0,
+      "real_time_s": 1.7374534606933594,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 6077679.9 ns: half period 9.0 ns\n  tCK @ 6077699.9 ns: half period 9.0 ns\n  tCK @ 6077719.9 ns: half period 9.0 ns\n  tCK @ 6077739.9 ns: half period 9.0 ns\n  tCK @ 6077759.9 ns: half period 9.0 ns\n  tCK @ 6077779.9 ns: half period 9.0 ns\n  tCK @ 6077799.9 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 6546683.8 ns: half period 9.0 ns\n  tCK @ 6546703.8 ns: half period 9.0 ns\n  tCK @ 6546723.8 ns: half period 9.0 ns\n  tCK @ 6546743.8 ns: half period 9.0 ns\n  tCK @ 6546763.8 ns: half period 9.0 ns\n  tCK @ 6546783.8 ns: half period 9.0 ns\n  tCK @ 6546803.8 ns: half period 9.0 ns\n  tCK @ 6546823.8 ns: half period 9.0 ns\n  tCK @ 6546843.8 ns: half period 9.0 ns"
     },
     {
       "name": "too_short_interval_is_flagged_by_the_model",
       "status": "failed",
-      "sim_time_ns": 150300.0,
-      "real_time_s": 1.7320852279663086,
+      "sim_time_ns": 150340.0,
+      "real_time_s": 1.7996854782104492,
       "error_type": "AssertionError",
       "error_message": null
     },
@@ -229,7 +245,7 @@
       "name": "reset_default_tcsm_50mhz",
       "status": "failed",
       "sim_time_ns": 153820.0,
-      "real_time_s": 2.03241229057312,
+      "real_time_s": 2.2317843437194824,
       "error_type": "AssertionError",
       "error_message": null
     },
@@ -237,79 +253,77 @@
       "name": "reset_default_tcsm_25mhz",
       "status": "failed",
       "sim_time_ns": 307640.0,
-      "real_time_s": 2.2554073333740234,
+      "real_time_s": 2.2169928550720215,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "long_bursts_are_split_and_never_exceed_tcsm",
       "status": "failed",
-      "sim_time_ns": 154180.0,
-      "real_time_s": 2.125371217727661,
+      "sim_time_ns": 164460.0,
+      "real_time_s": 3.060330629348755,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "margin_holds_across_tcsm_and_latency",
       "status": "failed",
-      "sim_time_ns": 150366.6299999999,
-      "real_time_s": 2.037022113800049,
+      "sim_time_ns": 150406.59700000007,
+      "real_time_s": 2.1932871341705322,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "margin_is_tight_not_loose",
       "status": "failed",
-      "sim_time_ns": 153280.0,
-      "real_time_s": 2.109682083129883,
+      "sim_time_ns": 160920.0,
+      "real_time_s": 2.811779499053955,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "negative_control_limit_disabled_is_flagged",
       "status": "failed",
-      "sim_time_ns": 154180.0,
-      "real_time_s": 2.4814016819000244,
+      "sim_time_ns": 164460.0,
+      "real_time_s": 3.0351643562316895,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "budget_too_small_sets_status_bit",
-      "status": "failed",
-      "sim_time_ns": 151102.0,
-      "real_time_s": 2.1466541290283203,
-      "error_type": "AssertionError",
-      "error_message": null
+      "status": "passed",
+      "sim_time_ns": 301782.0,
+      "real_time_s": 4.653979301452637
     },
     {
       "name": "doubles_only_when_rwds_high",
       "status": "failed",
-      "sim_time_ns": 150306.6299999999,
-      "real_time_s": 2.2248575687408447,
+      "sim_time_ns": 150346.59700000007,
+      "real_time_s": 2.4080238342285156,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "sampling_is_independent_of_rwds_skew_after_ck",
       "status": "failed",
-      "sim_time_ns": 150486.6299999999,
-      "real_time_s": 1.848163366317749,
+      "sim_time_ns": 150526.59700000007,
+      "real_time_s": 2.6425814628601074,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "doubled_latency_read_returns_correct_data",
       "status": "failed",
-      "sim_time_ns": 150326.6299999999,
-      "real_time_s": 1.8721377849578857,
+      "sim_time_ns": 150366.59699999914,
+      "real_time_s": 2.549490451812744,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
     {
       "name": "doubled_latency_write_is_correct",
       "status": "failed",
-      "sim_time_ns": 150426.6299999999,
-      "real_time_s": 1.9853706359863281,
+      "sim_time_ns": 150466.597000001,
+      "real_time_s": 2.331306219100952,
       "error_type": "AssertionError",
       "error_message": "DQ must be driven by the host on write data"
     },
@@ -317,27 +331,27 @@
       "name": "no_calibration_port_or_status_bit",
       "status": "passed",
       "sim_time_ns": 150256.0,
-      "real_time_s": 1.890906810760498
+      "real_time_s": 2.4421703815460205
     },
     {
       "name": "one_ack_per_accepted_beat_and_none_unasked",
       "status": "passed",
-      "sim_time_ns": 152440.0,
-      "real_time_s": 2.1188998222351074
+      "sim_time_ns": 154700.0,
+      "real_time_s": 2.4834554195404053
     },
     {
       "name": "stall_back_pressures_and_data_is_not_lost",
       "status": "failed",
-      "sim_time_ns": 152699.99999999907,
-      "real_time_s": 2.0180578231811523,
+      "sim_time_ns": 158700.0,
+      "real_time_s": 2.8261210918426514,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "pipelined_reads_overlap",
       "status": "failed",
-      "sim_time_ns": 151680.0,
-      "real_time_s": 1.888408899307251,
+      "sim_time_ns": 153200.0,
+      "real_time_s": 2.310310125350952,
       "error_type": "AssertionError",
       "error_message": "[0, 0, 0, 0]"
     },
@@ -345,47 +359,47 @@
       "name": "dropping_cyc_does_not_cancel_an_accepted_beat",
       "status": "failed",
       "sim_time_ns": 151360.0,
-      "real_time_s": 2.2113373279571533,
+      "real_time_s": 2.2914323806762695,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 8811551.1 ns: half period 9.0 ns\n  tCK @ 8811571.1 ns: half period 9.0 ns\n  tCK @ 8811591.1 ns: half period 9.0 ns\n  tCK @ 8811611.1 ns: half period 9.0 ns\n  tCK @ 8811631.1 ns: half period 9.0 ns\n  tCK @ 8811651.1 ns: half period 9.0 ns\n  tCK @ 8811671.1 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 9469494.8 ns: half period 9.0 ns\n  tCK @ 9469514.8 ns: half period 9.0 ns\n  tCK @ 9469534.8 ns: half period 9.0 ns\n  tCK @ 9469554.8 ns: half period 9.0 ns\n  tCK @ 9469574.8 ns: half period 9.0 ns\n  tCK @ 9469594.8 ns: half period 9.0 ns\n  tCK @ 9469614.8 ns: half period 9.0 ns\n  tCK @ 9469634.8 ns: half period 9.0 ns\n  tCK @ 9469654.8 ns: half period 9.0 ns"
     },
     {
       "name": "reads_see_earlier_writes_in_order",
       "status": "failed",
-      "sim_time_ns": 153320.0,
-      "real_time_s": 2.433748483657837,
+      "sim_time_ns": 154780.0,
+      "real_time_s": 2.3900020122528076,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "long_write_burst_with_random_host_gaps",
       "status": "failed",
-      "sim_time_ns": 158020.0,
-      "real_time_s": 2.74493670463562,
+      "sim_time_ns": 161960.0,
+      "real_time_s": 2.6095001697540283,
       "error_type": "AssertionError",
       "error_message": "rep 0 n 33"
     },
     {
       "name": "long_read_burst_with_random_host_gaps",
       "status": "failed",
-      "sim_time_ns": 168560.0,
-      "real_time_s": 3.2377285957336426,
+      "sim_time_ns": 202900.0,
+      "real_time_s": 4.867302894592285,
       "error_type": "AssertionError",
       "error_message": "burst at 0 n 40"
     },
     {
       "name": "burst_longer_than_cs_low_budget_loses_nothing",
       "status": "failed",
-      "sim_time_ns": 178520.0,
-      "real_time_s": 4.374679088592529,
+      "sim_time_ns": 218900.0,
+      "real_time_s": 6.074505090713501,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "non_sequential_beats_start_new_transactions",
       "status": "failed",
-      "sim_time_ns": 151020.0,
-      "real_time_s": 2.4849700927734375,
+      "sim_time_ns": 151140.0,
+      "real_time_s": 2.530035972595215,
       "error_type": "AssertionError",
       "error_message": null
     }
@@ -400,41 +414,41 @@
     "results_xml": {
       "path": "flow/.klt/functional-verification/results_icarus.xml",
       "scope": "repo",
-      "sha256": "sha256:2d6b55467e8004a80a46d9ebe0ca1d7eca2690e18ef25859262476c542a6b3e4"
+      "sha256": "sha256:c10ace0ae4850bfd9fd72b0dfbcda694e16d71b8e648cbb19ee16f550a867a3e"
     },
     "test_log": {
       "path": "flow/.klt/functional-verification/test_icarus.log",
       "scope": "repo",
-      "sha256": "sha256:55840a8ed1ba85f40f8a036eadf8d361a64bbdf69b234091ba860187ee6c18f7"
+      "sha256": "sha256:c27e6131e57e5da1440aa0e628f658f93f6e6444c53df8ea6bd91be93657ed6e"
     },
     "build_log": {
       "path": "flow/.klt/functional-verification/build_icarus.log",
       "scope": "repo",
       "sha256": "sha256:32d6de3225d3f08f0c91005c16e7243ed9d30ca69a886896b912472a4d51e5fb"
     },
-    "random_seed": 1798213624,
+    "random_seed": 1798530005,
     "source_defines": {},
     "env": {
       "HRBENCH_SAMPLE_NS": "0"
     },
     "initial_state": null,
     "sdf": {
-      "file": "/home/ubuntu/GitHub/sky130-hyperram-ctrl/.loom/worktrees/pr-263/layout/records/hyperram_ctrl.tt_025C_1v80.sdf",
+      "file": "/home/ubuntu/GitHub/sky130-hyperram-ctrl/.loom/worktrees/pr-264/layout/records/hyperram_ctrl.tt_025C_1v80.sdf",
       "corner": "typ",
       "entries": "all",
       "annotated": true,
       "partial": true,
       "dropped": {
         "timingcheck": {
-          "count": 503,
+          "count": 505,
           "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
         },
         "zero_delay_bus_port_source_interconnect": {
-          "count": 208,
+          "count": 209,
           "reason": "Icarus Verilog can fail to insert an intermodpath for an INTERCONNECT entry whose source is a bit-selected top-level input port -- such an entry fails with 'Could not find intermodpath!'. Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same source is left in place and still fails loudly"
         },
         "zero_delay_physical_only_interconnect": {
-          "count": 16,
+          "count": 10,
           "reason": "Icarus Verilog cannot insert an intermodpath for an INTERCONNECT entry that runs from a bit-selected top-level input port onto a pin of a physical-only instance (a router-inserted antenna diode, or a filler/tapcell whose model carries no timing) -- such an entry fails with 'Could not find intermodpath!'. The destination's elaborated model has no specify block and no output pin at all, so there is no modpath the entry could ever annotate and no logic that observes the pin; entries whose every min:typ:max delay value is zero are therefore removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same destination is left in place and still fails loudly"
         }
       },

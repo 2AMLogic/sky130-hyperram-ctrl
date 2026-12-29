@@ -51,8 +51,17 @@ timing across the set; that is item 5.
 
 ## Records (`layout/records/`)
 
-The summary below describes the committed #256 CR0 write fix route. Earlier
-runs are recorded here for comparison.
+The committed records are the #257 initial-latency route described in the
+first note below. Earlier runs are recorded after it for comparison.
+
+> Regenerated for #257 on a batch-fleet heavy instance (2026-12-29,
+> `scripts/fleet-regen-layout.sh`, job `rs-20261229T044825Z-22126b6c-s00`,
+> pinned klt 0.9.2, commit `22126b6`): netlist
+> `sha256:c7f796d9123a64998df713b34d4f85b607ac84142760184033b7b061cc254aab`
+> (2304 cells, 24 722.5 µm²), core 81 847.2 µm², setup slack 9.547 ns at
+> `tt_025C_1v80`, DRC clean, LVS match, ERC clean. The post-route STA, SDF,
+> SDF-annotated run and gate-level run were then regenerated from these records
+> on a dispatch worker.
 
 > Regenerated for #170 on a batch-fleet heavy instance (2026-11-21,
 > `scripts/fleet-regen-layout.sh`, pinned klt 0.9.2 + OpenROAD 26Q4-1310 +
