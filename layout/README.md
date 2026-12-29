@@ -17,6 +17,10 @@ ahead of its rebuild must commit `layout/STALE.json`, mark items 2, 3, 4 and 11
 stale in `docs/ROADMAP.md` and add the stale banner to the repo README; the
 exact format is in `scripts/check_layout_binding.py`. The rebuild deletes the
 marker and reverts those lines (CI fails on a marker left behind).
+While a valid marker is present, `characterization.json` records
+`layout_route_state: stale`, omits the synthesized-area figure and instance count
+(`synth-stat.json` then describes a different netlist) and lists the benches the
+routed SDF run predates. `area.json` stays as the older route wrote it.
 
 `make layout` needs OpenROAD and the sky130A PDK (`PDK=sky130A`, the default
 the Makefile exports). It reads the item-1 netlist
