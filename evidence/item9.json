@@ -31,7 +31,7 @@
         "role": "testbench",
         "path": "verification/README.md",
         "passed": true,
-        "content_hash": "sha256:e621d02ce385817792be4302db1c57f1f316391808aec82c5a68cfff130b5c98"
+        "content_hash": "sha256:15af0b269975c6fd5a81d6e196c9222613905a49b2731b5f256b7eaf64482f69"
       },
       {
         "check": "present",
