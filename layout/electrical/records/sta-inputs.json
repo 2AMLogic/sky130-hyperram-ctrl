@@ -1,0 +1,35 @@
+{
+  "geometry": {
+    "def": {
+      "path": "layout/records/hyperram_ctrl.def",
+      "sha256": "sha256:4e411f02ef1317f3b2f025a4ee8b0ae95c75e932f8d91f96e7e952e93a3d6e0f"
+    },
+    "spef": {
+      "path": "layout/records/hyperram_ctrl.spef",
+      "sha256": "sha256:01ff0233809e69a8ca8ebcd9d0a617d6223431e1372751a4b7eb2a350b7fa101"
+    },
+    "routed_netlist": {
+      "path": "layout/records/hyperram_ctrl.routed.v",
+      "sha256": "sha256:834aead7f49c29102228dbfa34a6cfb935632e85fca15ff13682b66f376dd056"
+    }
+  },
+  "files": {
+    "sta-response.json": "sha256:ee99d2218dbb66784c751d1ac7b6ad2e05132dce36b7f22e09eaf67edc6cb264",
+    "opensta-ff_100C_1v65.log": "sha256:048f66d56ec69577bd2923cf98acd017cbc64aa95aa894573a88a0edfc576258",
+    "opensta-ff_100C_1v95.log": "sha256:26b2dab57982072ee9f818bd4a42ae2dc0e0a3edeca8974a49f4a223a591ef24",
+    "opensta-ff_n40C_1v56.log": "sha256:e1ff9de938d609393aa5408d09c46fd04c9700214fa78f78402e9d776b9e30fa",
+    "opensta-ff_n40C_1v65.log": "sha256:6646f55885151649d00121eb023582f5414da721dcab695569df06025ba9f366",
+    "opensta-ff_n40C_1v76.log": "sha256:5c8cf31eb2047bd52dd6261e86bd76bb2f6b007d8f2986e95d6095866e78564d",
+    "opensta-ff_n40C_1v95.log": "sha256:56137b266863bc4b1f744ec6c638dbe6d61b83b7e28e6663cf05f730619dc7de",
+    "opensta-ss_100C_1v40.log": "sha256:6e87a2efe90895d8f7d369385ca62788b4c482c40cabb53ceabd54d2ebe866f0",
+    "opensta-ss_100C_1v60.log": "sha256:0a91ba9449878dd0c4c65629588920f4b9ab3f3c119229b2527db6bf1d286629",
+    "opensta-ss_n40C_1v28.log": "sha256:6c1e36f5f7cfb31bd0a0ae56fe1fe45668d8262007ec3164d919a67a63b54923",
+    "opensta-ss_n40C_1v35.log": "sha256:cdb0cd11d0b3ceb815eb7334ff71ced06866f25ff51796f699ba64d402b4f8e5",
+    "opensta-ss_n40C_1v40.log": "sha256:951ed6f8695a80a98536ad47a5577fa71861e8fd4c21396532e26b52b5208d3a",
+    "opensta-ss_n40C_1v44.log": "sha256:b4281587ab95d487cef1d7cfe6cf0b41950eb10c4f71f46dae118fb3fff227c2",
+    "opensta-ss_n40C_1v60.log": "sha256:4eec803725e8f335b7bc42669fb1b3ee6eb951c64b238a92d2275e49eb5540a5",
+    "opensta-ss_n40C_1v76.log": "sha256:e19c23aded30c6fa9bd58905fdecbd34d9672d9df3dc7d3630e34dab5203a3ad",
+    "opensta-tt_025C_1v80.log": "sha256:1b77dc7a7fa052d497226a6961034e75b584f039b644921769f169186e805348",
+    "opensta-tt_100C_1v80.log": "sha256:127d17e7da852bc92e7f134d189aced271aefb95c91590d55db731da16ee282f"
+  }
+}

@@ -290,6 +290,18 @@ fi
 export PDK="${PDK:-sky130A}"
 ensure_yowasp_yosys
 
+# Verify the staged main geometry, then measure it with the fleet OpenROAD
+# binary so the before and after SPEF reports use the same toolchain.
+log "checking the staged electrical baseline"
+bash layout/electrical/run.sh check
+netlist_checksum="$(sha256sum sim/hyperram/records/hyperram_ctrl.netlist.v)"
+log "baseline netlist: ${netlist_checksum}"
+log "measuring baseline DEF/SPEF"
+bash layout/electrical/run.sh
+bash layout/electrical/run.sh check
+rm -rf layout/electrical/baseline
+mv -T layout/electrical/records layout/electrical/baseline
+
 # Clean the outputs this run owns, so a partial failure surfaces as missing
 # declared outputs (job exit 3) instead of silently re-collecting stale files.
 # Runs after the toolchain checks above, so an early failure cannot leave the
@@ -312,6 +324,7 @@ step() { log "step $1 done in $(( $(date +%s) - STEP_T0 ))s"; STEP_T0=$(date +%s
 # the byte-compare check against a fresh synthesis itself.
 log "regenerating the netlist (pinned yowasp-yosys synthesis)"
 python3 flow/hyperram.py synth
+printf '%s\n' "${netlist_checksum}" | sha256sum --check -
 step synth
 log "re-timing the fresh netlist (klt sta, all shipped liberty corners)"
 python3 flow/hyperram.py sta
@@ -342,6 +355,8 @@ step attest-item1
 
 log "running make layout (klt place-and-route, ~25 min)"
 make layout
+# Keep the engine stdout keyed by invocation ID for the same-sweep pin counts.
+tar -czf pnr-engine-logs.tar.gz -C layout/.klt/place-and-route openroad-logs
 step layout
 log "running make drc"
 make drc
@@ -452,4 +467,24 @@ print(f"P&R: engine {r['engine']} {r.get('engine_version','')} "
       f"spef_worst_slack {r.get('spef_sta',{}).get('worst_slack_ns')}ns")
 PY
 
+log "measuring the constrained route at all 16 corners"
+bash layout/electrical/run.sh
+bash layout/electrical/run.sh check
+python3 -I layout/electrical/test_classify.py
+make hyperram-sta-postroute post-route-sdf
+make hyperram-sta-postroute-check
+python3 -I <<'PY_CHECK'
+import json
+from pathlib import Path
+
+area = json.loads(Path("layout/records/area.json").read_text())
+if area["within_row17_budget"] is not True:
+    raise SystemExit(f"Row 17 core area exceeded: {area['core_area_um2']} um2")
+
+signoff = json.loads(Path("manifests/sky130-hyperram-ctrl.signoff.json").read_text())
+met = {item["id"] for item in signoff["items"] if item["status"] == "met"}
+missing = {1, 2, 3, 4, 9, 10, 11} - met
+if missing:
+    raise SystemExit(f"Previously met signoff items now missing: {sorted(missing)}")
+PY_CHECK
 log "regen complete"
