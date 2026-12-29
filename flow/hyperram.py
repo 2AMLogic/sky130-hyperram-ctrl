@@ -870,7 +870,7 @@ def pr_findings(doc):
     return [(k[0], k[1], k[2], min(s for _, s in v), v) for k, v in sorted(agg.items())]
 
 
-def sta_postroute_note(doc, adoc, req, *, marker):
+def sta_postroute_note(doc, adoc, req, *, marker, route_engine=None):
     """The prose beside the records, in the form of STA.md, generated from the
     two responses and a verified provenance marker (never reading or hashing
     disk inputs itself) so note regeneration cannot mint provenance."""
@@ -879,6 +879,15 @@ def sta_postroute_note(doc, adoc, req, *, marker):
         sys.exit("FATAL: sta_postroute_note requires a valid sta-postroute-inputs marker")
     marker_line, (def_sha, spef_sha, _, _) = parsed
     prov = doc["provenance"]
+    sta_engine = f"{doc['engine']} {doc['engine_version']}"
+    engine_note = []
+    if route_engine and route_engine != sta_engine:
+        engine_note = [
+            f"- **OpenROAD builds.** The [place-and-route response](../../../{rel(RESPONSE)})"
+            f" records `{route_engine}` for the route. The standalone post-route STA used"
+            f" `{sta_engine}`. Corner-by-corner comparisons with earlier STA run on"
+            f" `{route_engine}` combine layout and timer changes.",
+        ]
     graded = [c for c in doc["corners"] if in_window(c["corner"])]
     ungraded = [c for c in doc["corners"] if not in_window(c["corner"])]
     sa = doc["corners"][0].get("spef_annotation") or {}
@@ -918,7 +927,7 @@ def sta_postroute_note(doc, adoc, req, *, marker):
         "",
         f"- DEF: `{rel(RDEF)}`, {def_sha}.",
         f"- SPEF: `{rel(RSPEF)}`, {spef_sha}.",
-        f"- Engine: {doc['engine']} {doc['engine_version']}; klt {prov['klt_version']};"
+        f"- Engine: {sta_engine}; klt {prov['klt_version']};"
         f" PDK {prov['pdk']['version']}.",
         f"- `{doc['hdl_toplevel']}`, status `{doc['status']}`, `geometry_source:"
         f" {doc['geometry_source']}`, `clock_mode: {doc['clock_mode']}`, and"
@@ -930,6 +939,7 @@ def sta_postroute_note(doc, adoc, req, *, marker):
         "",
         "Read out of the responses, not asserted here:",
         "",
+        *engine_note,
         f"- **Propagated clock** (`clock_mode: {json.dumps(doc['clock_mode'])}`) on both declared"
         " clocks: hold/removal includes the clock-tree insertion delay and skew the DEF carries,"
         " and, for the strobe, the `hr_tap_delay` chain it propagates through. The latency"
@@ -1152,6 +1162,16 @@ def parse_sta_postroute_marker(note_text):
     return m.group(0), m.groups()
 
 
+def place_and_route_engine(root=None):
+    """Read the published route's engine for the note, when available."""
+    response = RESPONSE if root is None else Path(root) / rel(RESPONSE)
+    try:
+        route = json.loads(response.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    return f"{route['engine']} {route['engine_version']}"
+
+
 def sta_postroute():
     """`klt sta` on the routed DEF + SPEF, both clocks declared, twice.
 
@@ -1189,11 +1209,13 @@ def sta_postroute():
             sys.exit(f"FATAL: {rel(req_file)} response provenance DEF hash {got_def!r}"
                      f" != {input_hashes[0]}")
     marker = format_sta_postroute_marker(*input_hashes)
+    note = sta_postroute_note(doc, adoc, req_doc, marker=marker,
+                              route_engine=place_and_route_engine())
 
     REC.mkdir(parents=True, exist_ok=True)
     STAPR_REC.write_bytes((json.dumps(doc, indent=2) + "\n").encode("utf-8"))
     STAPR_AREC.write_bytes((json.dumps(adoc, indent=2) + "\n").encode("utf-8"))
-    STAPR_NOTE.write_bytes(sta_postroute_note(doc, adoc, req_doc, marker=marker).encode("utf-8"))
+    STAPR_NOTE.write_bytes(note.encode("utf-8"))
 
     print(f"sta-postroute: {len(doc['corners'])} corners x 2 readings -> "
           f"{rel(STAPR_REC)}, {rel(STAPR_AREC)}, {rel(STAPR_NOTE)}")
@@ -1311,7 +1333,9 @@ def sta_postroute_note_cmd(root=None):
     """
     _, _, note_p, *_ = sta_postroute_paths(root)
     doc, adoc, req, marker = sta_postroute_verify(root)
-    note_p.write_bytes(sta_postroute_note(doc, adoc, req, marker=marker).encode("utf-8"))
+    note = sta_postroute_note(doc, adoc, req, marker=marker,
+                              route_engine=place_and_route_engine(root))
+    note_p.write_bytes(note.encode("utf-8"))
     print(f"sta-postroute-note: rewrote {rel(note_p, root)} from the committed responses")
 
 
@@ -1328,7 +1352,9 @@ def sta_postroute_check(root=None):
     """
     _, _, note_p, *_ = sta_postroute_paths(root)
     doc, adoc, req, marker = sta_postroute_verify(root)
-    if note_p.read_bytes() != sta_postroute_note(doc, adoc, req, marker=marker).encode("utf-8"):
+    note = sta_postroute_note(doc, adoc, req, marker=marker,
+                              route_engine=place_and_route_engine(root))
+    if note_p.read_bytes() != note.encode("utf-8"):
         print(f"STALE: {rel(note_p, root)} differs from a fresh render of the committed"
               " responses; run `python3 -I flow/hyperram.py sta-postroute-note`")
         sys.exit(3)

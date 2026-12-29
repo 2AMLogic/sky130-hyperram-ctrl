@@ -3,7 +3,8 @@
 A HyperBus-class memory controller and its pad-level I/O timing on the SkyWater
 sky130 open PDK, testing whether the open flow can close DDR read capture at the pins.
 
-Status as of 2026-11-23, `main` @ `ae25a3b`.
+Planning snapshot as of 2026-11-23, `main` @ `ae25a3b`. The verification status
+includes the #257 records.
 
 [`WORK_PLAN.md`](../WORK_PLAN.md) is the generated label-state view and
 [`WORK_LOG.md`](../WORK_LOG.md) the merge history; neither is restated here.
@@ -23,28 +24,24 @@ all graded against a **draft** spec, so every verdict is provisional.
 | 4 LVS clean | met | `layout/lvs/records/report.json` |
 | 5 Full corner verification vs a ratified spec | unmet | no ratified spec (#2); no corner-complete timing record for the current netlist |
 | 6 Monte Carlo for statistical claims | unmet | no evidence; whether the spec makes a statistical claim is #2's call |
-| 7 Post-layout verification | unmet, **probed** | the SDF-annotated run exists and fails: 39 of 43 benches on `hyperram_ctrl.routed.v` with the DEF+SPEF SDF at `tt_025C_1v80` fail — the bench samples on the annotated CK pin edge (#199), so the six CA bytes decode and the residuals are the ~9/11 ns annotated CK half-period vs the model's 20 ns placeholder (#2) and host acknowledgement under annotation — the register configuration-read settle race (#200) is fixed (#203, `no_calibration_port_or_status_bit` now passes); #187 traced the typ CK/CA pins and found no fault in the CK launch path or the ICG (`sim/hyperram/records/CK-TRACE.md`); report `sim/hyperram/records/functional-verification-ctrl-sdf.report.json` |
+| 7 Post-layout verification | unmet, **probed** | 13 of 55 controller tests passed and 42 failed on the #257 routed netlist with typ `tt_025C_1v80` SDF and CK-pin-edge sampling. The 25 MHz latency matrix passed. The 50 MHz matrix failed on a read-data mismatch. See the [SDF report](../sim/hyperram/records/functional-verification-ctrl-sdf.report.json). |
 | 8 Characterization report | unmet | no report; needs items 5 and 7 |
-| 9 Testbenches shipped | met | `verification/ctrl/` (43 cocotb tests, one module per CT row, plus random traffic), `verification/pin_edge_sample/` (the bench's pin-edge pad sample, #205), `verification/hyperram_model/`, `evidence/item9.json` |
+| 9 Testbenches shipped | met | `verification/ctrl/` (55 cocotb tests, one module per CT row, plus random traffic), `verification/pin_edge_sample/` (the bench's pin-edge pad sample, #205), `verification/hyperram_model/`, `evidence/item9.json` |
 | 10 Repo hygiene | met | `evidence/item10.json`, re-checked by `npm run check:ci` |
 | 11 Power delivery (structural) | met | `layout/records/erc.report.json` |
 
 Also in the tree, outside the tier record:
 
-- The same 43 tests pass on the gate-level netlist with the PDK's cell models,
-  zero delay (`make -C verification/ctrl GL=1`, #59, PR #60).
+- All 55 controller tests pass on the #257 gate-level netlist with the PDK's
+  zero-delay cell models (`make -C verification/ctrl GL=1`).
 - The SDF-annotated post-route run exists (#171): `klt sta` on the committed
   DEF + SPEF wrote `layout/records/hyperram_ctrl.tt_025C_1v80.sdf`, and the
-  same benches with that SDF back-annotated on the routed netlist fail 39/43
-  (`make -C verification/ctrl sdf`; the bench samples on the annotated CK
-  pin edge — #199 fixed the +5 ns stand-in offset double-counting the tap
-  delay, so the six CA bytes now decode and the probe transactions deliver
-  `60 00 01 00 00 00` (CR0 write) and `a0 00 00 55 00 02` (array read) to
-  the model; `environment.sdf.annotated: true` — partial, though:
-  `environment.sdf.partial: true`, 732 entries dropped in that report, 504
-  `timingcheck` plus 208 + 20 zero-delay interconnect; see Next item 7).
-  #187 traced the annotated pins at the typ corner
-  (`sim/hyperram/records/CK-TRACE.md`, `make ck-trace`) and refuted the
+  #257 suite with that SDF back-annotated on the routed netlist passed 13/55
+  (`make -C verification/ctrl sdf`). The report records
+  `environment.sdf.annotated: true` and `environment.sdf.partial: true`, with
+  505 timing checks and 226 zero-delay interconnect entries dropped.
+  In the earlier CK/CA investigation, #187 traced the annotated pins at the
+  typ corner (`sim/hyperram/records/CK-TRACE.md`, `make ck-trace`) and refuted the
   ICG / tap-chain cause: the first CK edge rises with CA byte 0 already
   driven, every observed edge sits inside its byte window, and the single
   early CK pulse seen at zero delay is not present when annotated; the
@@ -150,10 +147,9 @@ As of the header sha above; live label state is
   setup and hold margin at the capturing flop against the row-12 figure.
 - **Item 7, post-layout verification.** The probe landed (#171): the SDF from
   the committed DEF + SPEF exists in `layout/records/` with its producing STA
-  response, and the annotated bench run is recorded — it fails 39/43 now
-  that the bench samples on the annotated CK pin edge (#199) instead of
-  double-counting the tap-3 CK delay, so item 7 stays `unmet` with the
-  failing report cited. #187 traced the typ CK/CA pins
+  response. The item stays `unmet` with 42 failures in the #257 run cited
+  above. The bench samples on the annotated CK pin edge (#199).
+  #187 traced the typ CK/CA pins
   (`sim/hyperram/records/CK-TRACE.md`) and found no fault in the CK launch
   path or the ICG. What remains is the CK-duty interpretation and model
   limit (#2; the annotated half-periods measure ~8.9/9.0 ns against the 20 ns
@@ -164,9 +160,9 @@ As of the header sha above; live label state is
   a re-run of `make post-route-verify` passes (or its remainders are
   re-triaged narrower).
   A `met` grade from that run carries a named assumption: Icarus drops every
-  SDF TIMINGCHECK (504 entries in the landed report,
-  `sim/hyperram/records/functional-verification-ctrl-sdf.report.json`, PR
-  #188), so the run proves IOPATH/INTERCONNECT-annotated function only —
+  SDF TIMINGCHECK (505 entries in the current report,
+  `sim/hyperram/records/functional-verification-ctrl-sdf.report.json`),
+  so the run measures IOPATH/INTERCONNECT-annotated function only —
   `$setup`/`$hold` run against the cell library's placeholder timing, not
   the SDF's characterised limits. Setup/hold margin is the item-5 STA
   record's claim (#172), not this run's.
