@@ -15,8 +15,10 @@ make layout-check             # cheap: request inputs vs the committed response,
 the committed response was routed from. An RTL fix that changes the netlist
 ahead of its rebuild must commit `layout/STALE.json`, mark items 2, 3, 4 and 11
 stale in `docs/ROADMAP.md` and add the stale banner to the repo README; the
-exact format is in `scripts/check_layout_binding.py`. The rebuild deletes the
-marker and reverts those lines (CI fails on a marker left behind).
+exact format is in `scripts/check_layout_binding.py`. The marker must name
+an open rebuild issue that will stay open when the netlist PR merges.
+The rebuild removes the marker and updates those lines. CI rejects a marker
+left behind after the route matches the netlist.
 While a valid marker is present, `characterization.json` records
 `layout_route_state: stale`, omits the synthesized-area figure and instance count
 (`synth-stat.json` then describes a different netlist) and lists the benches the

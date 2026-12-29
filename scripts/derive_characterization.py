@@ -2715,6 +2715,7 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         marker_path.write_text(json.dumps({"netlist_hash": sha256_file(netlist_path), "issue": "#1"}))
         stale_area = extract_area(marker_root)
         assert stale_area["route_state"]["status"] == "stale"
+        assert stale_area["route_state"]["rebuild_issue"] == "#1"
         assert stale_area["route_state"]["committed_netlist_sha256"] == sha256_file(netlist_path)
         assert "synthesized_stdcell_area" not in {f["area_type"] for f in stale_area["figures"]}
         assert "synth_instance_count" not in stale_area["pnr_power_and_electrical_context"]

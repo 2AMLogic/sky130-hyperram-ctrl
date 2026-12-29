@@ -93,8 +93,9 @@ is #2's call. Results are model-relative until #2 lands.
 | 16 | `test_row16_host_bursts` | long bursts with random host gaps lose nothing, split bursts |
 | - | `test_random_traffic` | 120 random ops against a reference memory (seed printed, `RANDOM_SEED` / `RANDOM_OPS`). Device RWDS extra latency is randomized on reads as well as writes; the run asserts it really carried extra-latency read data (19 such reads at the default seed) |
 
-Row 9 relation, as verified: `cfg_tcsm = floor(tCSM / T) - 3` clocks keeps CS#
-low within tCSM at 50 MHz for tCSM 30..64 clocks and latency 4..10. The
+The TCSM register excludes the three CA clocks. Programming
+`cfg_tcsm = floor(tCSM / T) - 3` keeps CS# low within tCSM in the row 9
+tests at 50 MHz for limits of 30..64 clocks and latency 4..10. The
 row 4 pin tests also enforce the 1.00 µs limit at 25 and 50 MHz with the
 programmed budgets of 22 and 47 clocks, including doubled latency.
 Three standalone row 4 tests exercise the routed boundaries even when a
@@ -161,11 +162,16 @@ real cell functions. Zero delay: no timing claim (SDF re-run is item 7).
   earliest a read-only sample allows.
 - **Initial latency.** Count from CA[23:16] on the second falling CK edge.
   With the first rise numbered 1 and an effective latency of L clocks, the
-  first data byte uses rising edge `5 + 2L`. Variable latency uses one base
+  first data byte uses rising edge `5 + 2L`. LAT stores a five-bit base
+  count, clamped to 3..16 for timing. Variable latency uses one base
   count when CA RWDS is low and two when it is high. Fixed mode always uses
   two counts. Register writes transfer their first byte on edge 7.
 - **RWDS after CA.** The model drops RWDS low after CA when it signalled extra
   latency (public interface definition). The capture ring starts accepting
   words at the first read-data clock. It stays enabled through the quiet
   tail and freezes at deselect while the core retires complete beats.
+  The core-clocked `capture_en` must meet setup and hold at the falling
+  delayed RWDS edge so the ring write, binary pointer and Gray pointer
+  advance together. This core-to-strobe timing assumption still needs
+  verification on the rebuilt route.
 - Wrapped bursts, the CR0 latency-field encoding and tIS/tIH are not modelled.

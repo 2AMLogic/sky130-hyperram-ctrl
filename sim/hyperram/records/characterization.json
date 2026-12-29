@@ -2613,7 +2613,7 @@
       "route_state": {
         "status": "stale",
         "declared_by": "layout/STALE.json",
-        "rebuild_issue": "#257",
+        "rebuild_issue": "#288",
         "routed_from_netlist_sha256": "sha256:04b1c2c48fb28524ac87c5674d550268643a7cdf6aa75c891fa01e85b95af679",
         "committed_netlist_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
         "note": "Layout-derived evidence (post-route STA, post-route SDF, routed area, DRC, LVS, ERC) describes the netlist the route was built from, not the committed netlist."
@@ -7630,7 +7630,7 @@
       "pad_wrapper_evidence": [],
       "unresolved_items": [
         "spec/target-spec.md is DRAFT and unratified (#2)",
-        "The routed area is stale (layout/STALE.json): it predates the committed netlist; rebuild tracked in #257.",
+        "The routed area is stale (layout/STALE.json): it predates the committed netlist; rebuild tracked in #288.",
         "ratification of the proposed core area budget (#2)",
         "re-check if layout regenerates for #173/#184/#185 fixes"
       ]
@@ -8279,7 +8279,7 @@
   "layout_route_state": {
     "status": "stale",
     "declared_by": "layout/STALE.json",
-    "rebuild_issue": "#257",
+    "rebuild_issue": "#288",
     "routed_from_netlist_sha256": "sha256:04b1c2c48fb28524ac87c5674d550268643a7cdf6aa75c891fa01e85b95af679",
     "committed_netlist_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
     "note": "Layout-derived evidence (post-route STA, post-route SDF, routed area, DRC, LVS, ERC) describes the netlist the route was built from, not the committed netlist."
