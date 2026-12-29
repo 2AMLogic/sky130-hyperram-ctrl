@@ -19,20 +19,20 @@ all graded against a **draft** spec, so every verdict is provisional.
 | Item | State | Evidence, or what is missing |
 |---|---|---|
 | 1 Design sources | met | `rtl/hyperram_ctrl/`, `sim/hyperram/records/hyperram_ctrl.netlist.v`, re-minted under the pinned Yosys (#81, PR #87) |
-| 2 Layout | met | `layout/records/hyperram_ctrl.gds`, routed from the committed netlist (bound by hash in `npm run check:ci`, #274) |
-| 3 DRC clean | met | `layout/records/drc.report.json` |
-| 4 LVS clean | met | `layout/lvs/records/report.json` |
+| 2 Layout | **stale** | The GDS predates the #257 read-completion repair. [Layout rebuild record](../layout/STALE.json). |
+| 3 DRC clean | **stale** | `layout/records/drc.report.json` |
+| 4 LVS clean | **stale** | `layout/lvs/records/report.json` |
 | 5 Full corner verification vs a ratified spec | unmet | no ratified spec (#2); no corner-complete timing record for the current netlist |
 | 6 Monte Carlo for statistical claims | unmet | no evidence; whether the spec makes a statistical claim is #2's call |
-| 7 Post-layout verification | unmet, **probed** | 13 of 55 controller tests passed and 42 failed on the #257 routed netlist with typ `tt_025C_1v80` SDF and CK-pin-edge sampling. The 25 MHz latency matrix passed. The 50 MHz matrix failed on a read-data mismatch. See the [SDF report](../sim/hyperram/records/functional-verification-ctrl-sdf.report.json). |
+| 7 Post-layout verification | unmet, **probed** | 13 of 55 controller tests passed and 42 failed on the #257 route preceding the read-completion repair with typ `tt_025C_1v80` SDF and CK-pin-edge sampling. The 25 MHz latency matrix passed. The 50 MHz matrix failed on a read-data mismatch. See the [SDF report](../sim/hyperram/records/functional-verification-ctrl-sdf.report.json). |
 | 8 Characterization report | unmet | no report; needs items 5 and 7 |
-| 9 Testbenches shipped | met | `verification/ctrl/` (55 cocotb tests, one module per CT row, plus random traffic), `verification/pin_edge_sample/` (the bench's pin-edge pad sample, #205), `verification/hyperram_model/`, `evidence/item9.json` |
+| 9 Testbenches shipped | met | `verification/ctrl/` (57 cocotb tests, one module per CT row, plus random traffic), `verification/pin_edge_sample/` (the bench's pin-edge pad sample, #205), `verification/hyperram_model/`, `evidence/item9.json` |
 | 10 Repo hygiene | met | `evidence/item10.json`, re-checked by `npm run check:ci` |
-| 11 Power delivery (structural) | met | `layout/records/erc.report.json` |
+| 11 Power delivery (structural) | **stale** | `layout/records/erc.report.json` |
 
 Also in the tree, outside the tier record:
 
-- All 55 controller tests pass on the #257 gate-level netlist with the PDK's
+- All 57 controller tests pass on the #257 gate-level netlist with the PDK's
   zero-delay cell models (`make -C verification/ctrl GL=1`).
 - The SDF-annotated post-route run exists (#171): `klt sta` on the committed
   DEF + SPEF wrote `layout/records/hyperram_ctrl.tt_025C_1v80.sdf`, and the

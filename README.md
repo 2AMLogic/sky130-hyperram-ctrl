@@ -8,7 +8,7 @@ including the I/O timing at the pads, designed by AI agents driving
 open-source flow: cocotb + Icarus, Yosys and OpenROAD for the controller,
 xschem + ngspice for the I/O timing path.
 
-**Status: controller synthesized, placed and routed; spec still DRAFT.** The
+**Status: controller synthesized, layout rebuild pending, spec still DRAFT.** The
 controller RTL (`rtl/hyperram_ctrl/`), its synthesized netlist and a routed
 GDS exist. The klayout-tools tier record
 ([`manifests/sky130-hyperram-ctrl.signoff.json`](manifests/sky130-hyperram-ctrl.signoff.json))
@@ -16,13 +16,11 @@ grades **7 of 11** T1 items: items 1–4, 9, 10 and 11 are `met`, against a
 **draft** spec (issue #2), not a ratified one; the verdicts are provisional.
 Items 5–8 (including pin-level timing across corners) are not met.
 
-**Layout-dependent items are graded from records regenerated for the current
-netlist.** Items 2, 3, 4 and 11 are graded `met` from layout records built
-from `sim/hyperram/records/hyperram_ctrl.netlist.v` as it stands, so
-`make layout-check` reports them fresh; the netlist hash and regeneration
-date are quoted once, in the Records banner of
-[`layout/README.md`](layout/README.md), and deliberately not repeated here —
-a hash in this README would go stale at every regeneration.
+**Layout STALE** (layout/STALE.json): items 2, 3, 4 and 11 are not current.
+
+The routed GDS, physical checks and post-route timing describe the earlier
+#257 netlist. The read-completion repair has fresh RTL, synthesis and
+pre-layout timing records. Its route and SDF verification are pending.
 
 **Built agent-native.** Every specification, decision record, testbench, and
 line of documentation here is produced by AI agents working from a ratified
@@ -90,7 +88,7 @@ Any source-synchronous DDR interface on sky130 meets the same seam.
 Maturity ladder: spec ratified → controller verified against the device
 model → pin-level timing closed across corners, pads included → layout
 DRC/LVS-clean → shuttle seat → measured silicon. **Current position:
-controller synthesized and routed, DRC/LVS/ERC clean at the tool's coverage,
+controller synthesized, with clean DRC/LVS/ERC on the preceding route,
 against a draft (not yet ratified) spec; the controller is verified against
 the behavioural device model at placeholder parameters (testbenches shipped,
 not full corner verification against a ratified spec), and pin-level timing
