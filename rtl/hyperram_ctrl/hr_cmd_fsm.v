@@ -28,8 +28,9 @@
 `default_nettype none
 
 module hr_cmd_fsm #(
-    parameter HOLD = 2,
-    parameter TAIL = 2
+    parameter        HOLD   = 2,
+    parameter        TAIL   = 2,
+    parameter [15:0] PU_MIN = 16'd7500
 ) (
     input  wire        clk,
     input  wire        rst_n,
@@ -102,6 +103,7 @@ module hr_cmd_fsm #(
     wire [4:0] lat_eff = (cfg_lat < 5'd3) ? 5'd3 :
                          (cfg_lat > 5'd16) ? 5'd16 : cfg_lat;
     wire [3:0] gap_eff = (cfg_cs_hi < 4'd4) ? 4'd4 : cfg_cs_hi;
+    wire [15:0] pu_eff  = (cfg_pu < PU_MIN) ? PU_MIN : cfg_pu;
 
     // 16-bit word address of the transaction base and the 48-bit CA word.
     wire [31:0] w_addr = {1'b0, t_adr, 1'b0};
@@ -175,7 +177,7 @@ module hr_cmd_fsm #(
                     b0 = hold_dat[15:8];  b1 = hold_dat[7:0];
                     r0 = ~hold_sel[1];    r1 = ~hold_sel[0];
                 end else if (wr_can) begin
-                    ck_en = 1'b1;  dq_oe_d = 1'b1;  rwds_oe_d = 1'b1;
+                    ck_en = 1'b1;  dq_oe_d = 1'b1;  rwds_oe_d = ~t_reg;
                     b0 = rq_dat[15:8];  b1 = rq_dat[7:0];
                     r0 = t_reg ? 1'b0 : ~rq_sel[1];
                     r1 = t_reg ? 1'b0 : ~rq_sel[0];
@@ -239,7 +241,7 @@ module hr_cmd_fsm #(
 
             case (st)
                 ST_PU: begin
-                    if (pu_cnt >= cfg_pu) st <= ST_IDLE;
+                    if (pu_cnt >= pu_eff) st <= ST_IDLE;
                     else                  pu_cnt <= pu_cnt + 16'd1;
                 end
                 ST_IDLE: begin

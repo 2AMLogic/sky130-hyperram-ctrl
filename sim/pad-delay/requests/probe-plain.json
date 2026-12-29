@@ -1,0 +1,15 @@
+{
+ "backend": "local",
+ "models": {
+  "pdk": "sky130A"
+ },
+ "decks": [
+  {
+   "id": "plain",
+   "deck": "../probes/probe-plain.sp"
+  }
+ ],
+ "options": {
+  "timeout_s": 900
+ }
+}

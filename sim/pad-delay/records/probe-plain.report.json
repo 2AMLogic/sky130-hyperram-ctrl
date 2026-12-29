@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "mode": "decks",
+  "backend": "local",
+  "engine": "ngspice",
+  "status": "pass",
+  "unit_count": 1,
+  "passed": 1,
+  "errored": 0,
+  "timed_out": 0,
+  "units": [
+    {
+      "id": "plain",
+      "status": "pass",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 156.271,
+      "engine_version": "47",
+      "deck": "probe-plain.sp",
+      "deck_sha256": "aee0fe91bc3b839ab2652e3c0d017f62ad38d252a47467725a7c62f34a120f81",
+      "stdout": "plain/stdout.bin",
+      "stderr": "plain/stderr.bin",
+      "outputs": [],
+      "missing_outputs": [],
+      "host_resolved": [
+        "$PDK_ROOT/sky130A/libs.ref/sky130_fd_io/spice/sky130_fd_io.spice",
+        "$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice"
+      ],
+      "diagnostics": []
+    }
+  ],
+  "outdir": "/home/ubuntu/GitHub/sky130-hyperram-ctrl/.loom/worktrees/issue-275/sim/pad-delay/requests/.klt/sim",
+  "environment": {
+    "engine": "ngspice",
+    "engine_version": "47",
+    "ngspice_binary": "/home/ubuntu/.local/bin/ngspice",
+    "klt_version": "0.9.2",
+    "max_workers": 1,
+    "engine_host": "local"
+  }
+}

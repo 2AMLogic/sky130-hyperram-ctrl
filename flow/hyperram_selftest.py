@@ -8,6 +8,7 @@ Behaviour is unchanged; the tests exercise flow/hyperram.py by copying it
 
   hyperram_selftest.py sta-check            # the sta-note / sta-check suite (#208, #215)
   hyperram_selftest.py sta-postroute-check  # the sta-postroute-note / -check suite (#215)
+  hyperram_selftest.py layout-publish       # the `layout` publish() suite (#265)
 
 `hyperram.py sta-check --self-test` and `hyperram.py sta-postroute-check
 --self-test` dispatch here, so both spellings run the same code.
@@ -24,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hyperram import (  # noqa: E402
     format_sta_postroute_marker, parse_sta_postroute_marker, sha256, sta_check,
-    STA_REQ, STAPR_MARKER_RE, sta_note, sta_note_cmd, sta_note_paths, sta_postroute_check,
+    STA_REQ, STAPR_MARKER_RE, ROUTED, sta_note, sta_note_cmd, sta_note_paths, sta_postroute_check,
     sta_postroute_note, sta_postroute_note_cmd, sta_postroute_paths,
 )
 
@@ -685,8 +686,87 @@ def sta_postroute_self_test():
     print(f"sta-postroute-check self-test: {passed}/{passed} cases passed")
 
 
+def publish_self_test():
+    """Offline regression suite for `publish()`, the tail of `layout` (issue #265).
+
+    Runs the copied runner's `publish()` over a temp repo root with a stub
+    routed response and the scratch artifacts klt would have written. A
+    response that is not a routed result with power.pdn and
+    power.tapcell_master must still be refused before anything is written; a
+    routed result must reach its final status line, exit 0, and print the core
+    area that area.json carries. No klt, no OpenROAD and no PDK."""
+    ok_line = "layout ok: core 80287 um2 (0.0803 mm2) -> layout/records/\n"
+    fatal = "FATAL: response is not a routed result with power.pdn and power.tapcell_master"
+    driver = (
+        "import json, sys\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "import hyperram\n"
+        "assert hyperram.REPO == Path(sys.argv[1]).resolve().parent, hyperram.__file__\n"
+        "hyperram.publish(json.loads(sys.argv[2]))\n"
+    )
+
+    def make_fixture(tmp):
+        root = Path(tmp)
+        (root / "flow").mkdir()
+        copy_runner(root)
+        scratch = root / "layout/.klt/place-and-route"
+        scratch.mkdir(parents=True)
+        for name in ROUTED:
+            (scratch / name).write_bytes(f"routed {name}\n".encode())
+        for d in ("evidence", "sim/hyperram/records"):
+            (root / d).mkdir(parents=True)
+        (root / "sim/hyperram/records/synth-stat.json").write_text('{"area_um2": 24228.2368}\n')
+        return root
+
+    def run_publish(root, doc):
+        return subprocess.run([sys.executable, "-I", "-c", driver, str(root / "flow"), json.dumps(doc)],
+                              capture_output=True, text=True)
+
+    passed = 0
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = make_fixture(tmp)
+        doc = {
+            "engine": "openroad", "engine_version": "test", "hdl_toplevel": "hyperram_ctrl",
+            "status": "ok", "stage_reached": "route",
+            "core_area_um2": 80287, "die_area_um2": 86544.4, "utilization_pct": 32.7718,
+            "gds_path": {"path": "layout/.klt/place-and-route/hyperram_ctrl.gds", "scope": "repo"},
+            "engine_logs": [{"invocation_id": "test", "script_name": "pnr_hyperram_ctrl_route.tcl",
+                             "script_path": "/scratch/pnr_hyperram_ctrl_route.tcl", "outcome": "exited"}],
+            "power": {"pdn": True, "tapcell_master": "sky130_fd_sc_hd__tapvpwrvgnd_1"},
+            "provenance": {"klt_version": "0.9.2", "pdk": {"version": "open_pdks test"},
+                           "input": {"content_hash": "sha256:" + "0" * 64, "role": "netlist"}},
+        }
+
+        for label, bad in (
+            ("status", {**doc, "status": "error"}),
+            ("stage", {**doc, "stage_reached": "place"}),
+            ("pdn", {**doc, "power": {**doc["power"], "pdn": False}}),
+            ("tapcell", {**doc, "power": {k: v for k, v in doc["power"].items() if k != "tapcell_master"}}),
+        ):
+            proc = run_publish(root, bad)
+            assert proc.returncode == 1 and fatal in proc.stderr and not proc.stdout, \
+                f"a response that is not a routed result ({label}) was not refused: " \
+                f"rc={proc.returncode}: {proc.stdout!r}{proc.stderr!r}"
+            assert not (root / "layout/records").exists() and not (root / "evidence/item2.json").exists(), \
+                f"publish() wrote records before refusing a response that is not routed ({label})"
+            passed += 1
+
+        proc = run_publish(root, doc)
+        assert proc.returncode == 0 and proc.stdout == ok_line, \
+            f"publish() did not end on its status line (rc={proc.returncode}): {proc.stdout!r}{proc.stderr!r}"
+        area = json.loads((root / "layout/records/area.json").read_text())
+        assert area["core_area_um2"] == 80287, \
+            f"area.json carries a different core area than the status line printed: {area}"
+        passed += 1
+
+    print(f"layout-publish self-test: {passed}/{passed} cases passed")
+
+
 SELF_TESTS = {"sta-check": sta_check_self_test,
-              "sta-postroute-check": sta_postroute_self_test}
+              "sta-postroute-check": sta_postroute_self_test,
+              "layout-publish": publish_self_test}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in SELF_TESTS:

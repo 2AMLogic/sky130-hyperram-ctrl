@@ -3,6 +3,48 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Guide triage role; entries are append-only.
 
+## Entries
+
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
+### 2026-12-26
+
+- **PR #283**: sim(pad-delay): probe the cross-check discrepancy, withhold the campaign (#275)
+- **Issue #275** (closed): Characterize min/max delay of the foundry GPIO pad in ngspice over the row 12 corners
+
+### 2026-12-25
+
+- **PR #282**: sim(pad-delay): foundry pad bench and two-point cross-check (part of #275)
+- **PR #263**: fix(rtl): set HyperRAM reset defaults for 150 us power-up and 1.00 us tCSM
+- **PR #280**: chore(flow): drop unused EXPECTED_MEASUREMENTS and two dead imports
+- **PR #281**: Remove the unused check subcommand from flow/post_route.py
+- **PR #278**: CI gate: fail check:ci when the layout was not built from the committed netlist
+- **Issue #255** (closed): Correct HyperRAM reset defaults for power-up and maximum CS#-low time
+- **Issue #276** (closed): Remove unused EXPECTED_MEASUREMENTS constant and two dead imports
+- **Issue #279** (closed): Remove the unused check subcommand from flow/post_route.py
+- **Issue #274** (closed): CI gate: fail check:ci when the committed layout was not built from the committed netlist
+
+### 2026-12-19
+
+- **Issue #234** (closed): File the upstream Loom gap: EPHEMERAL_PATTERNS should cover .loom/account-ranking.*
+
+### 2026-12-17
+
+- **PR #269**: Bump Repo Skills 0.26.1 -> 0.29.20
+
+### 2026-12-13
+
+- **PR #267**: fix(flow): print the layout status line from the computed area
+- **PR #266**: fix(rtl): keep hb_rwds_oe low during zero-latency CR0 writes
+- **PR #262**: fix(characterization): validate report counts and spec bindings
+- **PR #260**: feat: derive traceable characterization table from controller records
+- **Issue #265** (closed): flow/hyperram.py: publish() raises NameError on undefined 'core' after commit a51e8db
+- **Issue #261** (closed): Harden derive_characterization.py: reconcile report header counts with test tallies, fail on unparsed sibling commit
+- **Issue #259** (closed): T1 item 8 — derive a traceable characterization table from the controller records
+- **Issue #256** (closed): RTL drives RWDS during zero-latency CR0 writes
+
 ### 2026-11-30
 
 - **PR #250**: refactor: drop klt reason-inventory gate from signoff reason checker
@@ -229,23 +271,3 @@ Maintained by the Guide triage role; entries are append-only.
 - **PR #20**: feat: attest T1 item 10 repo hygiene via klt signoff --attest (klt 0.8.0)
 - **Issue #18** (closed): T1 item 10 (Repo hygiene): attest README, LICENSE and CI with klt signoff --attest 10
 
-### 2026-10-22
-
-- **PR #7**: ci: add CI gate script, graded klt signoff record, README reproduce section
-- **Issue #4** (closed): Repo hygiene and CI (T1 item 10): real CI checks, a graded klt signoff manifest, README spec-issue fix
-
-### 2026-10-21
-
-- **PR #10**: Bump Repo Skills 0.24.3 -> 0.24.7
-- **Issue #11** (closed): Replace no-op package.json check/test/lint stubs that exit 0 with the real smoke gate
-
-### 2026-10-20
-
-- **PR #9**: test: record three-corner STA and tool versions for smoke flow
-- **PR #6**: feat: add pinned RTL toolchain setup and smoke flow
-- **Issue #3** (closed): Toolchain bring-up and RTL flow skeleton: pin sky130 + sky130_fd_sc_hd, lint, cocotb sim, synthesis and STA on a smoke module
-
-### 2026-10-17
-
-- **PR #8**: docs(spec): draft target spec, interface tables and decision records
-- **PR #1**: chore(loom): Install Loom 0.19.1180

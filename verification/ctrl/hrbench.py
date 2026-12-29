@@ -104,6 +104,7 @@ class Bench:
         self.dut = dut
         self.period_ns = period_ns
         self.params = params
+        self.period_ns = period_ns
         self.model = HyperRamModel(params, MEM_BYTES)
         self.ca_rwds_skew_ns = ca_rwds_skew_ns
         self.cs_low = False

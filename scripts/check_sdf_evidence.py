@@ -31,8 +31,6 @@ because nothing else stands between a stale SDF run and a green CI.
 import hashlib
 import io
 import json
-import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path

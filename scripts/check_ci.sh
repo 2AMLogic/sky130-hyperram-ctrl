@@ -24,6 +24,8 @@
 #       SDF vs its producing klt sta response) is fresh -- no simulator needed
 #   6c. the post-route STA records match the current requests, DEF and SPEF
 #       (self-tested first so `sta-postroute-note` cannot re-stamp stale inputs)
+#   6e. the committed layout was built from the committed netlist, by hash,
+#       or layout/STALE.json declares it stale (self-tested first; issue #274)
 #   7. the committed pre-layout STA note equals a fresh render of the
 #       committed record it sits beside (self-tested first; only the
 #       note<->record binding -- the record's own binding to the netlist
@@ -35,7 +37,8 @@
 #       byte-compare alone; issues #212, #214)
 #   (the --help assertion for the two shell drivers runs as step 2b, beside
 #    the other tool-free gates; the delay-chain derivation unit check runs as
-#    step 3b; the tap-decode structural check runs as step 3c, self-tested
+#    step 3b, the pad-delay one as
+#    step 3b2; the tap-decode structural check runs as step 3c, self-tested
 #    first; the fleet PDK_ROOT runtime guard fixture runs as step 3d; the
 #    item-9 testbench attestation is checked as step 4b, and
 #    step 4c asserts that attestation declares every controller bench present
@@ -112,6 +115,14 @@ echo "== 3b/8 delay-chain derivation unit check =="
 # here, against fixed report fixtures, including a deliberately non-monotonic
 # one (issue #117). Needs no ngspice, no klt and no PDK.
 python3 -I scripts/check_delay_chain_derive.py
+
+echo "== 3b2/8 pad-delay derivation check =="
+# flow/pad_delay.py's derive turns the pad campaign's reports into the committed
+# record and is pure; the ngspice runs are local_only. Checks the decks and
+# requests against corners.json, the negative controls (missing corner,
+# non-crossing output) and the committed record against the committed reports
+# (issue #275). Needs no ngspice, no klt and no PDK.
+python3 -I scripts/check_pad_delay_derive.py
 
 echo "== 3c/8 tap-decode structural check =="
 # The controller benches cannot cover the tap arithmetic of hr_tap_delay: the
@@ -217,6 +228,16 @@ echo "== 6d/8 characterization table is fresh =="
 python3 -I scripts/derive_characterization.py --self-test
 python3 -I scripts/derive_characterization.py --check
 
+echo "== 6e/8 layout was built from the committed netlist =="
+# Items 2, 3, 4 and 11 once stayed `met` on a stale layout: item-2 evidence
+# binds only the GDS hash (issue #274). Compares the netlist with the
+# place-and-route response's input hash, and the GDS with evidence/item2.json.
+# An RTL fix may land ahead of its rebuild only with layout/STALE.json; see the
+# script's docstring, which also states what this chain does not prove. Needs
+# no klt, no yosys and no PDK.
+python3 -I scripts/check_layout_binding.py --self-test
+python3 -I scripts/check_layout_binding.py
+
 echo "== 7/8 pre-layout STA note is fresh =="
 # The pre-layout STA itself is local_only (needs OpenROAD + PDK; `make
 # hyperram-sta`); this step checks only the note<->record binding: the
@@ -228,6 +249,9 @@ echo "== 7/8 pre-layout STA note is fresh =="
 # post-route twin.
 python3 -I flow/hyperram_selftest.py sta-check
 python3 -I flow/hyperram.py sta-check
+
+echo "== 7b/8 layout publish() ends on its status line (no place-and-route) =="
+python3 -I flow/hyperram_selftest.py layout-publish
 
 echo "== 8/8 klt signoff record is fresh =="
 fresh="$(mktemp)"
