@@ -23,8 +23,9 @@ cross-bind. What it checks, and why each check exists:
 
 --self-test builds throwaway fixture trees carrying exactly the mutations the
 gate exists to catch (netlist edit, SDF edit, report edit, STA digest alone,
-DEF edit with the SDF and STA response left self-consistent, unannotated
-report, remap broken) and asserts each one fails with the right file named,
+DEF edit with the SDF and STA response left self-consistent, a new fleet SDF
+with the previous bench record, unannotated report, remap broken) and
+asserts each one fails with the right file named,
 because nothing else stands between a stale SDF run and a green CI.
 """
 
@@ -205,6 +206,15 @@ def self_test():
         p = root / SDF_NAME
         p.write_bytes(p.read_bytes() + b";\n")
 
+    def collect_new_sdf(root):
+        # The fleet publishes both files. The bench checksums still describe
+        # the previous run until post-route-verify runs on the collected SDF.
+        flip_sdf(root)
+        response = root / STA_REC.relative_to(REPO)
+        sta = json.loads(response.read_text())
+        sta["sdf"]["content_hash"] = digest(root / SDF_NAME)
+        response.write_text(json.dumps(sta))
+
     def flip_report(root):
         p = root / "sim/hyperram/records/f.report.json"
         doc = json.loads(p.read_text())
@@ -251,13 +261,15 @@ def self_test():
         ok += 1
     expect_fail("routed-netlist drift", flip_netlist, "hyperram_ctrl.routed.v drifted")
     expect_fail("sdf drift", flip_sdf, "tt_025C_1v80.sdf drifted")
+    expect_fail("fleet SDF collected before bench run", collect_new_sdf,
+                "tt_025C_1v80.sdf drifted")
     expect_fail("report drift", flip_report, "f.report.json drifted")
     expect_fail("sta digest alone", flip_sta_digest, "does not hash to the producing STA")
     expect_fail("def drift, SDF/STA self-consistent", flip_def,
                 "was produced from a different DEF")
     expect_fail("string \"true\" annotation", unannotate, "not SDF-annotated")
     expect_fail("scratch-path remap lost", break_remap, "sdf.path is")
-    print(f"check_sdf_evidence.py self-test: {ok}/8 cases behaved")
+    print(f"check_sdf_evidence.py self-test: {ok}/9 cases behaved")
 
 
 if __name__ == "__main__":
