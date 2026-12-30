@@ -1717,13 +1717,13 @@
     },
     "sta_prelayout": {
       "source_path": "sim/hyperram/records/sta.json",
-      "source_sha256": "sha256:c87faa4423a07ba181a9a879b3e4f7838ce211c6144e7ecac82f2a27d1c904c7",
+      "source_sha256": "sha256:1ec92e5f776b9f73fd07afff8a939cfa9f67dc1b98655de97624c79f19a57266",
       "request_path": "flow/sta-hyperram.json",
       "request_sha256": "sha256:0d22fc8e3c563bc9742524248cad79565a6cd6e5fa69c3a5e9c25cb5719cdddb",
       "scope": "controller_core_only_synthesized",
       "geometry_source": "netlist_estimate",
       "engine": "openroad",
-      "engine_version": "26Q2-1164-g08f67ee5ec",
+      "engine_version": "26Q3-1510-g6cb3f2b704",
       "clock_assumption": {
         "clock_mode": "ideal",
         "clocks": [
@@ -1738,7 +1738,7 @@
       },
       "netlist_or_layout_identity": {
         "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-        "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+        "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
         "verilog_digest_verified_against_disk": true,
         "def_path": null,
         "spef_path": null,
@@ -1757,12 +1757,12 @@
         ],
         "corner_count": 8,
         "min_fmax_mhz": {
-          "value": 133.85,
+          "value": 130.42,
           "unit": "MHz",
           "corner": "ss_n40C_1v76"
         },
         "max_estimated_power_mw": {
-          "value": 2.9533,
+          "value": 2.8825,
           "unit": "mW",
           "corner": "ff_100C_1v95",
           "power_basis": {
@@ -1818,12 +1818,12 @@
           "source_entry": "corners[0]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 271.794,
+            "value": 255.183,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 2.0275,
+            "value": 1.9798,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -1862,12 +1862,12 @@
           "source_entry": "corners[1]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 349.688,
+            "value": 325.394,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 2.9533,
+            "value": 2.8825,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -1906,12 +1906,12 @@
           "source_entry": "corners[2]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 225.359,
+            "value": 218.558,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 1.6929,
+            "value": 1.6491,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -1950,12 +1950,12 @@
           "source_entry": "corners[3]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 259.517,
+            "value": 251.29,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 1.9074,
+            "value": 1.8579,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -1994,12 +1994,12 @@
           "source_entry": "corners[4]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 300.213,
+            "value": 290.363,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 2.18,
+            "value": 2.1273,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2038,12 +2038,12 @@
           "source_entry": "corners[5]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 365.767,
+            "value": 351.556,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 2.7233,
+            "value": 2.6582,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2082,12 +2082,12 @@
           "source_entry": "corners[6]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 71.5377,
+            "value": 67.7632,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 1.3833,
+            "value": 1.3496,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2098,7 +2098,7 @@
             }
           },
           "worst_setup_slack": {
-            "value": 6.02136,
+            "value": 5.24272,
             "unit": "ns",
             "source_field": "worst_slack_ns"
           },
@@ -2126,12 +2126,12 @@
           "source_entry": "corners[7]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 104.565,
+            "value": 98.5092,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 1.8996,
+            "value": 1.8552,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2170,12 +2170,12 @@
           "source_entry": "corners[8]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 30.244,
+            "value": 27.7695,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 0.9198,
+            "value": 0.8925,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2186,7 +2186,7 @@
             }
           },
           "worst_setup_slack": {
-            "value": -13.0644,
+            "value": -16.0108,
             "unit": "ns",
             "source_field": "worst_slack_ns"
           },
@@ -2195,9 +2195,9 @@
             "unit": "ns",
             "source_field": "worst_hold_slack_ns"
           },
-          "setup_violation_count": 233,
+          "setup_violation_count": 184,
           "hold_violation_count": 0,
-          "total_negative_slack_ns": -1254,
+          "total_negative_slack_ns": -735.824,
           "total_negative_hold_slack_ns": 0,
           "electrical_checks": {
             "max_transition_violation_count": null,
@@ -2214,12 +2214,12 @@
           "source_entry": "corners[9]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 43.7853,
+            "value": 40.8367,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 1.0919,
+            "value": 1.0616,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2230,7 +2230,7 @@
             }
           },
           "worst_setup_slack": {
-            "value": -2.83871,
+            "value": -4.48778,
             "unit": "ns",
             "source_field": "worst_slack_ns"
           },
@@ -2239,9 +2239,9 @@
             "unit": "ns",
             "source_field": "worst_hold_slack_ns"
           },
-          "setup_violation_count": 30,
+          "setup_violation_count": 17,
           "hold_violation_count": 0,
-          "total_negative_slack_ns": -36.7837,
+          "total_negative_slack_ns": -32.6003,
           "total_negative_hold_slack_ns": 0,
           "electrical_checks": {
             "max_transition_violation_count": null,
@@ -2258,12 +2258,12 @@
           "source_entry": "corners[10]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 53.7504,
+            "value": 50.7417,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 1.2398,
+            "value": 1.2069,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2274,7 +2274,7 @@
             }
           },
           "worst_setup_slack": {
-            "value": 1.39548,
+            "value": 0.29233,
             "unit": "ns",
             "source_field": "worst_slack_ns"
           },
@@ -2302,12 +2302,12 @@
           "source_entry": "corners[11]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 61.9862,
+            "value": 58.9232,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 1.3686,
+            "value": 1.3335,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2318,7 +2318,7 @@
             }
           },
           "worst_setup_slack": {
-            "value": 3.86738,
+            "value": 3.02876,
             "unit": "ns",
             "source_field": "worst_slack_ns"
           },
@@ -2346,12 +2346,12 @@
           "source_entry": "corners[12]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 97.2551,
+            "value": 94.3073,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 1.8009,
+            "value": 1.757,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2390,12 +2390,12 @@
           "source_entry": "corners[13]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 133.85,
+            "value": 130.42,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 2.2127,
+            "value": 2.1592,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2434,12 +2434,12 @@
           "source_entry": "corners[14]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 216.929,
+            "value": 208.528,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 2.375,
+            "value": 2.318,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2478,12 +2478,12 @@
           "source_entry": "corners[15]",
           "timing_status": "constrained",
           "fmax": {
-            "value": 214.181,
+            "value": 201.695,
             "unit": "MHz",
             "source_field": "fmax_mhz"
           },
           "estimated_power": {
-            "value": 2.4655,
+            "value": 2.4011,
             "unit": "mW",
             "source_field": "estimated_power_mw",
             "power_basis": {
@@ -2615,7 +2615,7 @@
         "declared_by": "layout/STALE.json",
         "rebuild_issue": "#288",
         "routed_from_netlist_sha256": "sha256:04b1c2c48fb28524ac87c5674d550268643a7cdf6aa75c891fa01e85b95af679",
-        "committed_netlist_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+        "committed_netlist_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
         "note": "Layout-derived evidence (post-route STA, post-route SDF, routed area, DRC, LVS, ERC) describes the netlist the route was built from, not the committed netlist."
       }
     },
@@ -3422,12 +3422,12 @@
         "run_id": "pre_layout_gl_zero_delay",
         "scope": "controller_core_only_synthesized_zero_delay",
         "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-        "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+        "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
         "request_path": "flow/functional-verification-ctrl-gl.json",
         "verdict": "pass",
         "counts": {
-          "test_count": 57,
-          "passed_count": 57,
+          "test_count": 59,
+          "passed_count": 59,
           "failed_count": 0,
           "skipped_count": 0
         },
@@ -3457,7 +3457,7 @@
         },
         "netlist_or_layout_identity": {
           "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-          "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+          "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
           "pdk_models": {
             "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
             "files": {
@@ -4314,7 +4314,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "verilog_digest_verified_against_disk": true,
             "def_path": null,
             "spef_path": null,
@@ -4333,12 +4333,12 @@
             ],
             "corner_count": 8,
             "min_fmax_mhz": {
-              "value": 133.85,
+              "value": 130.42,
               "unit": "MHz",
               "corner": "ss_n40C_1v76"
             },
             "max_estimated_power_mw": {
-              "value": 2.9533,
+              "value": 2.8825,
               "unit": "mW",
               "corner": "ff_100C_1v95",
               "power_basis": {
@@ -4658,7 +4658,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row03_command_address.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -4671,7 +4671,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -4928,7 +4928,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row04_latency.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -4941,7 +4941,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -5308,7 +5308,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row05_bursts.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -5321,7 +5321,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -5389,7 +5389,7 @@
       "declared_corners": "functional",
       "spec_ratified": false,
       "verdict": "fail",
-      "verdict_basis": "Post-route SDF functional check fails 3/3 tests at tt_025C_1v80 (partial SDF annotation; separate pre-layout zero-delay GL passes 3/3 with placeholder model params).",
+      "verdict_basis": "Post-route SDF functional check fails 3/3 tests at tt_025C_1v80 (partial SDF annotation; separate pre-layout zero-delay GL passes 5/5 with placeholder model params).",
       "controller_only_evidence": [
         {
           "kind": "functional_post_route_sdf",
@@ -5480,7 +5480,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row06_write_mask.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -5493,7 +5493,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -5503,10 +5503,10 @@
             }
           },
           "values": {
-            "passed_count": 3,
+            "passed_count": 5,
             "failed_count": 0,
             "skipped_count": 0,
-            "test_count": 3,
+            "test_count": 5,
             "units": "tests"
           },
           "tests": [
@@ -5539,6 +5539,26 @@
               "source_entry": "tests[21]",
               "clock_period_ns": 20.0,
               "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 22,
+              "name": "rwds_preamble_after_device_release_50mhz",
+              "status": "passed",
+              "sim_time_ns": 1810700.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[22]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 23,
+              "name": "rwds_preamble_after_device_release_25mhz",
+              "status": "passed",
+              "sim_time_ns": 3621400.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[23]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
             }
           ]
         }
@@ -5548,7 +5568,8 @@
         "spec/target-spec.md is DRAFT and unratified (#2)",
         "post-route SDF functional failures (3/3 failed in sim/hyperram/records/functional-verification-ctrl-sdf.report.json)",
         "SDF annotation is partial; see the functional report's environment.sdf",
-        "device model uses PLACEHOLDER timing parameters pending #2"
+        "device model uses PLACEHOLDER timing parameters pending #2",
+        "not run post-route SDF (added after the stale route, see layout/STALE.json): rwds_preamble_after_device_release_50mhz, rwds_preamble_after_device_release_25mhz"
       ]
     },
     {
@@ -5690,7 +5711,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row07_register_space.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -5703,7 +5724,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -5721,30 +5742,10 @@
           },
           "tests": [
             {
-              "test_index": 22,
+              "test_index": 24,
               "name": "read_id_and_config_registers",
               "status": "passed",
               "sim_time_ns": 150860.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[22]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 23,
-              "name": "write_then_read_back_register",
-              "status": "passed",
-              "sim_time_ns": 150900.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[23]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 24,
-              "name": "read_only_register_ignores_write",
-              "status": "passed",
-              "sim_time_ns": 150680.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[24]",
               "clock_period_ns": 20.0,
@@ -5752,9 +5753,9 @@
             },
             {
               "test_index": 25,
-              "name": "register_access_does_not_touch_memory",
+              "name": "write_then_read_back_register",
               "status": "passed",
-              "sim_time_ns": 150860.0,
+              "sim_time_ns": 150900.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[25]",
               "clock_period_ns": 20.0,
@@ -5762,9 +5763,9 @@
             },
             {
               "test_index": 26,
-              "name": "cr0_write_leaves_rwds_hi_z_50mhz",
+              "name": "read_only_register_ignores_write",
               "status": "passed",
-              "sim_time_ns": 603380.0,
+              "sim_time_ns": 150680.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[26]",
               "clock_period_ns": 20.0,
@@ -5772,11 +5773,31 @@
             },
             {
               "test_index": 27,
+              "name": "register_access_does_not_touch_memory",
+              "status": "passed",
+              "sim_time_ns": 150860.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[27]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 28,
+              "name": "cr0_write_leaves_rwds_hi_z_50mhz",
+              "status": "passed",
+              "sim_time_ns": 603380.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[28]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 29,
               "name": "cr0_write_leaves_rwds_hi_z_25mhz",
               "status": "passed",
               "sim_time_ns": 1206600.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[27]",
+              "source_entry": "tests[29]",
               "clock_period_ns": 40.0,
               "clock_frequency_mhz": 25.0
             }
@@ -5916,7 +5937,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row08_power_up.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -5929,7 +5950,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -5947,30 +5968,10 @@
           },
           "tests": [
             {
-              "test_index": 28,
+              "test_index": 30,
               "name": "reset_default_power_up_50mhz",
               "status": "passed",
               "sim_time_ns": 150820.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[28]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 29,
-              "name": "reset_default_power_up_25mhz",
-              "status": "passed",
-              "sim_time_ns": 301600.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[29]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 30,
-              "name": "interval_is_honoured_and_pads_quiet",
-              "status": "passed",
-              "sim_time_ns": 150840.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[30]",
               "clock_period_ns": 20.0,
@@ -5978,9 +5979,9 @@
             },
             {
               "test_index": 31,
-              "name": "interval_is_a_register_with_floor",
+              "name": "reset_default_power_up_25mhz",
               "status": "passed",
-              "sim_time_ns": 453040.0,
+              "sim_time_ns": 301600.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[31]",
               "clock_period_ns": 20.0,
@@ -5988,11 +5989,31 @@
             },
             {
               "test_index": 32,
+              "name": "interval_is_honoured_and_pads_quiet",
+              "status": "passed",
+              "sim_time_ns": 150840.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[32]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 33,
+              "name": "interval_is_a_register_with_floor",
+              "status": "passed",
+              "sim_time_ns": 453040.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[33]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 34,
               "name": "too_short_interval_is_flagged_by_the_model",
               "status": "passed",
               "sim_time_ns": 150360.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[32]",
+              "source_entry": "tests[34]",
               "clock_period_ns": 20.0,
               "clock_frequency_mhz": 50.0
             }
@@ -6167,7 +6188,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row09_max_cs_low.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -6180,7 +6201,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -6198,30 +6219,10 @@
           },
           "tests": [
             {
-              "test_index": 33,
+              "test_index": 35,
               "name": "reset_default_tcsm_50mhz",
               "status": "passed",
               "sim_time_ns": 157340.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[33]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 34,
-              "name": "reset_default_tcsm_25mhz",
-              "status": "passed",
-              "sim_time_ns": 314640.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[34]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 35,
-              "name": "long_bursts_are_split_and_never_exceed_tcsm",
-              "status": "passed",
-              "sim_time_ns": 155400.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[35]",
               "clock_period_ns": 20.0,
@@ -6229,9 +6230,9 @@
             },
             {
               "test_index": 36,
-              "name": "margin_holds_across_tcsm_and_latency",
+              "name": "reset_default_tcsm_25mhz",
               "status": "passed",
-              "sim_time_ns": 1854180.0,
+              "sim_time_ns": 314640.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[36]",
               "clock_period_ns": 20.0,
@@ -6239,9 +6240,9 @@
             },
             {
               "test_index": 37,
-              "name": "margin_is_tight_not_loose",
+              "name": "long_bursts_are_split_and_never_exceed_tcsm",
               "status": "passed",
-              "sim_time_ns": 461820.0,
+              "sim_time_ns": 155400.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[37]",
               "clock_period_ns": 20.0,
@@ -6249,9 +6250,9 @@
             },
             {
               "test_index": 38,
-              "name": "negative_control_limit_disabled_is_flagged",
+              "name": "margin_holds_across_tcsm_and_latency",
               "status": "passed",
-              "sim_time_ns": 154080.0,
+              "sim_time_ns": 1854180.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[38]",
               "clock_period_ns": 20.0,
@@ -6259,9 +6260,9 @@
             },
             {
               "test_index": 39,
-              "name": "budget_too_small_sets_status_bit",
+              "name": "margin_is_tight_not_loose",
               "status": "passed",
-              "sim_time_ns": 301862.0,
+              "sim_time_ns": 461820.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[39]",
               "clock_period_ns": 20.0,
@@ -6269,9 +6270,9 @@
             },
             {
               "test_index": 40,
-              "name": "incomplete_read_reissues_without_acking_partial_word",
+              "name": "negative_control_limit_disabled_is_flagged",
               "status": "passed",
-              "sim_time_ns": 303242.0,
+              "sim_time_ns": 154080.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[40]",
               "clock_period_ns": 20.0,
@@ -6279,9 +6280,9 @@
             },
             {
               "test_index": 41,
-              "name": "split_read_ignores_deselected_strobe",
+              "name": "budget_too_small_sets_status_bit",
               "status": "passed",
-              "sim_time_ns": 156842.0,
+              "sim_time_ns": 301862.00000000186,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[41]",
               "clock_period_ns": 20.0,
@@ -6289,11 +6290,31 @@
             },
             {
               "test_index": 42,
+              "name": "incomplete_read_reissues_without_acking_partial_word",
+              "status": "passed",
+              "sim_time_ns": 303242.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[42]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 43,
+              "name": "split_read_ignores_deselected_strobe",
+              "status": "passed",
+              "sim_time_ns": 156842.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[43]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 44,
               "name": "restart_waits_for_budget_boundary_read",
               "status": "passed",
               "sim_time_ns": 1203482.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[42]",
+              "source_entry": "tests[44]",
               "clock_period_ns": 20.0,
               "clock_frequency_mhz": 50.0
             }
@@ -6425,7 +6446,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row10_rwds_extra_latency.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -6438,7 +6459,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -6456,30 +6477,10 @@
           },
           "tests": [
             {
-              "test_index": 43,
+              "test_index": 45,
               "name": "doubles_only_when_rwds_high",
               "status": "passed",
               "sim_time_ns": 155020.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[43]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 44,
-              "name": "sampling_is_independent_of_rwds_skew_after_ck",
-              "status": "passed",
-              "sim_time_ns": 451760.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[44]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 45,
-              "name": "doubled_latency_read_returns_correct_data",
-              "status": "passed",
-              "sim_time_ns": 151100.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[45]",
               "clock_period_ns": 20.0,
@@ -6487,11 +6488,31 @@
             },
             {
               "test_index": 46,
+              "name": "sampling_is_independent_of_rwds_skew_after_ck",
+              "status": "passed",
+              "sim_time_ns": 451760.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[46]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 47,
+              "name": "doubled_latency_read_returns_correct_data",
+              "status": "passed",
+              "sim_time_ns": 151100.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[47]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 48,
               "name": "doubled_latency_write_is_correct",
               "status": "passed",
               "sim_time_ns": 150620.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[46]",
+              "source_entry": "tests[48]",
               "clock_period_ns": 20.0,
               "clock_frequency_mhz": 50.0
             }
@@ -6962,7 +6983,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row13_no_calibration.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -6975,7 +6996,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -6993,12 +7014,12 @@
           },
           "tests": [
             {
-              "test_index": 47,
+              "test_index": 49,
               "name": "no_calibration_port_or_status_bit",
               "status": "passed",
               "sim_time_ns": 150426.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[47]",
+              "source_entry": "tests[49]",
               "clock_period_ns": 20.0,
               "clock_frequency_mhz": 50.0
             }
@@ -7253,7 +7274,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row15_host_interface.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -7266,7 +7287,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -7284,30 +7305,10 @@
           },
           "tests": [
             {
-              "test_index": 48,
+              "test_index": 50,
               "name": "one_ack_per_accepted_beat_and_none_unasked",
               "status": "passed",
               "sim_time_ns": 151960.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[48]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 49,
-              "name": "stall_back_pressures_and_data_is_not_lost",
-              "status": "passed",
-              "sim_time_ns": 153460.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[49]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 50,
-              "name": "pipelined_reads_overlap",
-              "status": "passed",
-              "sim_time_ns": 151180.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[50]",
               "clock_period_ns": 20.0,
@@ -7315,9 +7316,9 @@
             },
             {
               "test_index": 51,
-              "name": "dropping_cyc_does_not_cancel_an_accepted_beat",
+              "name": "stall_back_pressures_and_data_is_not_lost",
               "status": "passed",
-              "sim_time_ns": 151420.0,
+              "sim_time_ns": 153460.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[51]",
               "clock_period_ns": 20.0,
@@ -7325,11 +7326,31 @@
             },
             {
               "test_index": 52,
+              "name": "pipelined_reads_overlap",
+              "status": "passed",
+              "sim_time_ns": 151180.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[52]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 53,
+              "name": "dropping_cyc_does_not_cancel_an_accepted_beat",
+              "status": "passed",
+              "sim_time_ns": 151420.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[53]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 54,
               "name": "reads_see_earlier_writes_in_order",
               "status": "passed",
               "sim_time_ns": 153860.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[52]",
+              "source_entry": "tests[54]",
               "clock_period_ns": 20.0,
               "clock_frequency_mhz": 50.0
             }
@@ -7459,7 +7480,7 @@
           "scope": "controller_core_only_synthesized_zero_delay",
           "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
           "source_entry": "tests",
-          "report_sha256": "sha256:49d95eb02b4b3f4dc663bc83bbbcfedf3af297a09dca285266a698998fdbbaec",
+          "report_sha256": "sha256:bb4d36b7638aa7270471822acb76d27651f78bbe3ca1a907c723c51479e8f050",
           "bench_module": "verification/ctrl/test_row16_host_bursts.py",
           "condition_or_corner": "zero_delay_functional",
           "clock_assumption": "Cocotb core clock configured per test with zero-delay FUNCTIONAL cell models",
@@ -7472,7 +7493,7 @@
           },
           "netlist_or_layout_identity": {
             "verilog_path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-            "verilog_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+            "verilog_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
             "pdk_models": {
               "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
               "files": {
@@ -7490,30 +7511,10 @@
           },
           "tests": [
             {
-              "test_index": 53,
+              "test_index": 55,
               "name": "long_write_burst_with_random_host_gaps",
               "status": "passed",
               "sim_time_ns": 176340.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[53]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 54,
-              "name": "long_read_burst_with_random_host_gaps",
-              "status": "passed",
-              "sim_time_ns": 165480.0,
-              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[54]",
-              "clock_period_ns": 20.0,
-              "clock_frequency_mhz": 50.0
-            },
-            {
-              "test_index": 55,
-              "name": "burst_longer_than_cs_low_budget_loses_nothing",
-              "status": "passed",
-              "sim_time_ns": 160720.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
               "source_entry": "tests[55]",
               "clock_period_ns": 20.0,
@@ -7521,11 +7522,31 @@
             },
             {
               "test_index": 56,
+              "name": "long_read_burst_with_random_host_gaps",
+              "status": "passed",
+              "sim_time_ns": 165480.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[56]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 57,
+              "name": "burst_longer_than_cs_low_budget_loses_nothing",
+              "status": "passed",
+              "sim_time_ns": 160720.0,
+              "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
+              "source_entry": "tests[57]",
+              "clock_period_ns": 20.0,
+              "clock_frequency_mhz": 50.0
+            },
+            {
+              "test_index": 58,
               "name": "non_sequential_beats_start_new_transactions",
               "status": "passed",
               "sim_time_ns": 151220.0,
               "source_path": "sim/hyperram/records/functional-verification-ctrl-gl.report.json",
-              "source_entry": "tests[56]",
+              "source_entry": "tests[58]",
               "clock_period_ns": 20.0,
               "clock_frequency_mhz": 50.0
             }
@@ -8281,7 +8302,7 @@
     "declared_by": "layout/STALE.json",
     "rebuild_issue": "#288",
     "routed_from_netlist_sha256": "sha256:04b1c2c48fb28524ac87c5674d550268643a7cdf6aa75c891fa01e85b95af679",
-    "committed_netlist_sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d",
+    "committed_netlist_sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c",
     "note": "Layout-derived evidence (post-route STA, post-route SDF, routed area, DRC, LVS, ERC) describes the netlist the route was built from, not the committed netlist."
   }
 }

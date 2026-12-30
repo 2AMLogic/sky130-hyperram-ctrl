@@ -27,6 +27,10 @@ ASSUMPTIONS stated here because the bench output depends on them:
     delayed drives keep their edge-relative times.
   * Read strobe: the model's RWDS is placed ``RWDS_EYE_NS`` after its DQ so
     the zero-delay capture chain sees RWDS mid-eye. Same caveat.
+  * RWDS release on a memory write: the device holds its CA indication through
+    the final CA falling edge and releases RWDS ``RWDS_RELEASE_NS`` later
+    (tDSZ max, spec/device-model-params.md). ``rwds_oe_log`` records when the
+    device side drives RWDS; a released pin is parked at 0.
   * Model timing values are PLACEHOLDERS: the spec/device-model-params.md rows
     are sourced (PR #94), so this set is a deliberate functional-coverage
     stand-in that does not match them yet, left for #2. The device values are
@@ -59,6 +63,7 @@ PERIOD_NS = 20
 # selects it per run; flow/functional-verification-ctrl-sdf.json sets "0".
 SAMPLE_NS = float(os.environ.get("HRBENCH_SAMPLE_NS", PERIOD_NS // 4))
 RWDS_EYE_NS = 5.0
+RWDS_RELEASE_NS = 6.0        # final CA falling edge to device RWDS release
 TCSM_MARGIN_CLK = 3          # cfg_tcsm = floor(tCSM / T) - this; see test_row09
 MEM_BYTES = 1 << 24          # 16 MiB: host word addresses < 0x400000
 
@@ -110,6 +115,9 @@ class Bench:
         self.cs_events: List[Tuple[str, float]] = []
         self.acks: List[Tuple[float, int]] = []
         self.ck_edges = 0
+        self.cs_edge = 0                 # CK edges in the current CS# pulse
+        self.rwds_releases = 0
+        self.rwds_oe_log: List[Tuple[int, bool]] = []   # (ps, device drives)
 
     # ------------------------------------------------------------ bring-up
     async def start(self, reset: bool = True, cfg: Optional[dict] = None):
@@ -193,6 +201,7 @@ class Bench:
             t = now_ns()
             if int(v) == 0:
                 self.cs_low = True
+                self.cs_edge = 0
                 self.cs_events.append(("fall", t))
                 self.model.cs_fall(t)
             elif self.cs_low:
@@ -201,6 +210,7 @@ class Bench:
                 self.model.cs_rise(t)
                 self.dut.hb_dq_i.value = 0
                 self.dut.hb_rwds_i.value = 0
+                self._log_rwds_oe(False)
 
     async def _ck_mon(self):
         d = self.dut
@@ -211,6 +221,8 @@ class Bench:
             t = now_ns()
             ck = int(d.hb_ck.value)
             self.ck_edges += 1
+            self.cs_edge += 1
+            edge = self.cs_edge
             if SAMPLE_NS:
                 await Timer(SAMPLE_NS, unit="ns")
             else:
@@ -220,18 +232,40 @@ class Bench:
             out = self.model.clock(t, ck, dq, rw)
             extra = 0.0 if out.dq is not None else self.ca_rwds_skew_ns
             cocotb.start_soon(self._drive(d.hb_dq_i, out.dq, out.dq_delay_ns))
-            cocotb.start_soon(self._drive(d.hb_rwds_i, out.rwds, out.rwds_delay_ns + extra))
+            txn = self.model.transactions[-1] if edge >= 6 else None
+            if edge == 6 and not txn.is_read and not txn.is_register:
+                cocotb.start_soon(self._release_rwds(RWDS_RELEASE_NS - SAMPLE_NS))
+            else:
+                cocotb.start_soon(self._drive(d.hb_rwds_i, out.rwds, out.rwds_delay_ns + extra))
+
+    def _log_rwds_oe(self, driving: bool):
+        if driving != (self.rwds_oe_log[-1][1] if self.rwds_oe_log else False):
+            self.rwds_oe_log.append((round(get_sim_time("ps")), driving))
+
+    async def _release_rwds(self, delay_ns):
+        """Device stops driving RWDS; delayed drives still pending from the CA
+        edges must not take the pin back."""
+        assert delay_ns > 0, "RWDS release must follow the pad sample"
+        await Timer(delay_ns, unit="ns")
+        self.rwds_releases += 1
+        self.dut.hb_rwds_i.value = 0
+        self._log_rwds_oe(False)
 
     async def _drive(self, sig, val, delay_ns):
         """Drive a device output ``delay_ns`` after its CK edge; a pin the device
         does not drive is parked at 0 (one timestep after the edge when the
         sample was taken in the read-only phase, the earliest write it allows)."""
+        releases = self.rwds_releases
         wait = 0.0 if val is None else delay_ns - SAMPLE_NS
         assert wait >= 0, "tCKD/tCKDS placeholder must be >= the sample offset"
         if wait == 0 and SAMPLE_NS == 0:
             await Timer(1, unit="step")
         if wait:
             await Timer(wait, unit="ns")
+        if sig is self.dut.hb_rwds_i:
+            if releases != self.rwds_releases:
+                return
+            self._log_rwds_oe(val is not None)
         sig.value = 0 if val is None else val
 
     # ------------------------------------------------------- configuration

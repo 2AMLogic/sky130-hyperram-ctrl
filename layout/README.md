@@ -70,7 +70,7 @@ netlist `sha256:04b1c2c48fb28524ac87c5674d550268643a7cdf6aa75c891fa01e85b95af679
 The [synthesis record for that route](https://github.com/2AMLogic/sky130-hyperram-ctrl/blob/308686a7de74c46bda2f8c95d9077ed6904262fc/sim/hyperram/records/synth-stat.json) reports 2339
 cells and 24 455.9552 µm² of synthesized cell area. The [area record](records/area.json)
 reports a core area of 80 677.4 µm². DRC and ERC are clean, and LVS matches.
-The read-completion repair is awaiting a fleet rebuild, tracked in [STALE.json](STALE.json).
+The read-completion repair and the #258 write preamble are awaiting a fleet rebuild, tracked in [STALE.json](STALE.json).
 
 The standalone post-route STA was run on a dispatch worker with OpenROAD
 `26Q3-1510-g6cb3f2b704`. At `tt_025C_1v80`, worst setup slack is −1.65987 ns
