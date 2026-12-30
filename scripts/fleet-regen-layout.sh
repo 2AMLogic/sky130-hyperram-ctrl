@@ -5,36 +5,41 @@
 #
 #   scripts/fleet-regen-layout.sh probe   report the image's toolchain facts and
 #                                         exit 0 (writes fleet-probe.txt)
-#   scripts/fleet-regen-layout.sh         regenerate the netlist, the STA
-#                                         records, evidence/item1.json, then
-#                                         layout/records/,
-#                                         layout/lvs/records/, evidence/item2.json
-#                                         and the cited-evidence pins in
-#                                         manifests/, re-render the signoff
-#                                         record, then verify freshness, then
-#                                         the post-route STA (both clock
-#                                         readings) and the typ SDF from the
-#                                         new route (writes fleet-regen.log).
-#                                         The SDF bench (`make
-#                                         post-route-verify`) needs Icarus >= 13
-#                                         and is run afterwards, outside the job.
+#   scripts/fleet-regen-layout.sh         rebuild and check the layout records
+#                                         (writes fleet-regen.log)
+#
+# The job regenerates the netlist, pre-layout STA and item 1, then routes the
+# netlist, checks DRC/LVS/ERC, updates the manifest pins for those records and
+# renders signoff. It times the new route with related and asynchronous clocks
+# and writes the typical-corner SDF.
+#
+# After collection, a changed SDF still has the previous bench report and
+# checksums, so CI's check_sdf_evidence.py rejects the combination. Run
+# `make post-route-verify` with Icarus >= 13 against the collected files,
+# re-pin the item 7 report in the manifest and re-render signoff.
 #
 # Why this script exists: `make layout` (~25 min place-and-route) and the
 # synthesis/freshness half of the flow must not run on the shared dispatch
-# worker (operator ruling on issue #52, 2026-11-03). It is submitted with
-# infra/aws/repo-script-submit.py (2AMLogic/2am):
+# worker (operator ruling on issue #52, 2026-11-03). For regeneration use
+# heavylong, which runs the heavy image and permits jobs longer than two hours.
+# The four-hour budget allows the original two hours for synthesis, route and
+# checks, ~25 min for each of the two post-route STA requests, and the rest
+# for typical-corner SDF generation and runtime variation. Submit from the
+# 2AMLogic/2am checkout.
 #
 #   infra/aws/repo-script-submit.py --source-dir <checkout> --commit <sha> \
-#     --repo 2AMLogic/sky130-hyperram-ctrl --issue <n> --image-profile heavy \
-#     --timeout 7200 --wait-for-capacity 600 \
+#     --repo 2AMLogic/sky130-hyperram-ctrl --issue <n> --image-profile heavylong \
+#     --timeout 14400 --wait 16200 --wait-for-capacity 600 \
 #     --pip klayout-tools==0.9.2 --pip ciel==2.6.1 \
-#     --script scripts/fleet-regen-layout.sh [--shard probe] \
+#     --script scripts/fleet-regen-layout.sh \
 #     --output sim/hyperram/records --output evidence/item1.json \
 #     --output layout/records --output layout/lvs/records \
 #     --output evidence/item2.json \
 #     --output manifests/sky130-hyperram-ctrl.json \
 #     --output manifests/sky130-hyperram-ctrl.signoff.json \
 #     --shard-output 0:fleet-regen.log --out <dir>
+#
+# For the toolchain probe, use --shard probe and collect only --output fleet-probe.txt.
 #
 # It deliberately does NOT call scripts/setup-env.sh: that script hard-fails on
 # missing iverilog/verilator/ngspice, which the layout flow never runs, and the

@@ -31,15 +31,20 @@ the Makefile exports). It reads the item-1 netlist
 changed. After a re-run commit `layout/records/` and `evidence/item2.json`,
 re-pin `manifests/sky130-hyperram-ctrl.json` (items 2, 3, 4 and 11) to the new
 evidence and re-render the signoff record in the same PR.
-`scripts/fleet-regen-layout.sh` runs the whole sequence — netlist
+
+[`scripts/fleet-regen-layout.sh`](../scripts/fleet-regen-layout.sh) runs netlist
 regeneration first (pinned yowasp-yosys synthesis, STA re-run, the
 32-chain-cell structural check, the item-1 attestation, whose freshness
 command runs the byte-compare check), then place-and-route and its
-dependents, checks, manifest re-pin, signoff re-render — as one batch-fleet
-`repo-script` job
-(heavy image), which is where these ~25-minute runs belong; the shared
-dispatch worker is not a place-and-route host. Placement is never edited by
+dependents, checks, manifest re-pin and signoff re-render. The same heavy-image
+fleet job runs post-route STA for both the related and asynchronous clock
+interpretations and writes the typical-corner SDF. Placement is never edited by
 hand.
+
+After collecting the job outputs, run `make post-route-verify` with Icarus
+13 or later to bind the controller bench report and checksums to the new routed
+netlist and SDF. Re-pin item 7 in the manifest and re-render signoff using
+the [manifest instructions](../manifests/README.md).
 
 ## Request
 
