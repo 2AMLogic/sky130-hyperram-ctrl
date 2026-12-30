@@ -57,6 +57,8 @@ ROUTED_GDS = "layout/records/hyperram_ctrl.gds"
 ROUTED_SDF = "layout/records/hyperram_ctrl.tt_025C_1v80.sdf"
 STA_SDF_REC = "layout/records/sta-sdf.response.json"
 
+STALE_MARKER = "layout/STALE.json"  # see scripts/check_layout_binding.py
+
 SDF_CHECKSUMS = "sim/hyperram/records/functional-verification-ctrl-sdf.checksums.json"
 SDF_REPORT = "sim/hyperram/records/functional-verification-ctrl-sdf.report.json"
 SDF_REQ = "flow/functional-verification-ctrl-sdf.json"
@@ -773,6 +775,36 @@ def extract_gl_functional(root: Path) -> dict:
     }
 
 
+def declared_stale_route(root: Path, routed_from: str | None) -> dict | None:
+    """The route state layout/STALE.json declares, or None when there is no marker to honour.
+
+    A marker is honoured only while the route's input differs from the committed
+    netlist and the marker names that netlist. check_layout_binding.py (step 6e)
+    additionally enforces the README/ROADMAP banners and rejects a lingering marker.
+    """
+    current = sha256_file(root / SYNTH_NETLIST)
+    if routed_from == current or not (root / STALE_MARKER).is_file():
+        return None
+    marker = load_json(root, STALE_MARKER)
+    if not isinstance(marker, dict) or marker.get("netlist_hash") != current or not marker.get("issue"):
+        raise CharacterizationError(
+            f"{STALE_MARKER} must name the committed netlist {current} and a tracking issue"
+        )
+    if not routed_from:
+        raise CharacterizationError(f"{PNR_REC} does not identify its input netlist")
+    return {
+        "status": "stale",
+        "declared_by": STALE_MARKER,
+        "rebuild_issue": marker["issue"],
+        "routed_from_netlist_sha256": routed_from,
+        "committed_netlist_sha256": current,
+        "note": (
+            "Layout-derived evidence (post-route STA, post-route SDF, routed area, DRC, LVS, ERC) "
+            "describes the netlist the route was built from, not the committed netlist."
+        ),
+    }
+
+
 def extract_area(root: Path) -> dict:
     area = load_json(root, AREA_REC)
     pnr = load_json(root, PNR_REC)
@@ -782,6 +814,12 @@ def extract_area(root: Path) -> dict:
         expected = area_measurements(pnr, synth)
     except (KeyError, TypeError) as exc:
         raise CharacterizationError(f"{PNR_REC} or {SYNTH_STAT_REC} has incomplete area measurements: {exc}") from exc
+    pnr_input_hash = ((pnr.get("provenance") or {}).get("input") or {}).get("content_hash")
+    route_state = declared_stale_route(root, pnr_input_hash)
+    if route_state:
+        # synth-stat.json describes the committed netlist, so it cannot check
+        # (or accompany) the synthesized area recorded by the older route run.
+        del expected["synth_stdcell_area_um2"]
     for field, want in expected.items():
         actual = area.get(field)
         expected_types = (bool,) if isinstance(want, bool) else (int, float)
@@ -797,9 +835,8 @@ def extract_area(root: Path) -> dict:
         if pnr.get(key) != {"path": rel, "scope": "repo"}:
             raise CharacterizationError(f"{PNR_REC} {key} does not identify repo artifact {rel}")
 
-    pnr_input_hash = ((pnr.get("provenance") or {}).get("input") or {}).get("content_hash")
     actual_synth_net = sha256_file(root / SYNTH_NETLIST)
-    if pnr_input_hash != actual_synth_net:
+    if pnr_input_hash != actual_synth_net and not route_state:
         raise CharacterizationError(
             f"{SYNTH_NETLIST} digest {actual_synth_net} disagrees with {PNR_REC} provenance {pnr_input_hash}"
         )
@@ -808,7 +845,7 @@ def extract_area(root: Path) -> dict:
     gds_sha = sha256_file(root / ROUTED_GDS)
     routed_v_sha = sha256_file(root / ROUTED_NETLIST)
 
-    return {
+    result = {
         "source_path": AREA_REC,
         "source_sha256": sha256_file(root / AREA_REC),
         "cross_checked_sources": [PNR_REC, SYNTH_STAT_REC],
@@ -908,6 +945,13 @@ def extract_area(root: Path) -> dict:
             "synth_instance_count": synth.get("instance_count"),
         },
     }
+    if route_state:
+        result["route_state"] = route_state
+        result["cross_checked_sources"] = [PNR_REC]
+        result["netlist_or_layout_identity"]["input_synthesized_netlist_path"] = None
+        result["figures"] = [f for f in result["figures"] if f["area_type"] != "synthesized_stdcell_area"]
+        del result["pnr_power_and_electrical_context"]["synth_instance_count"]
+    return result
 
 
 def extract_delay_chain(root: Path) -> dict:
@@ -1384,7 +1428,9 @@ def build_spec_row_entries(
         if rid in row_to_tests:
             mod_info = row_to_tests[rid]
             t_names = mod_info["tests"]
-            sdf_entries = [sdf_by_name[n] for n in t_names]
+            # Only a declared-stale route can lack a test (checked by the caller).
+            sdf_entries = [sdf_by_name[n] for n in t_names if n in sdf_by_name]
+            sdf_not_run = [n for n in t_names if n not in sdf_by_name]
             gl_entries = [gl_by_name[n] for n in t_names]
             sdf_skipped = [e for e in sdf_entries if functional_status_bucket(e["status"]) == "skipped"]
             sdf_failed = [e for e in sdf_entries if functional_status_bucket(e["status"]) == "failed"]
@@ -1477,6 +1523,11 @@ def build_spec_row_entries(
             if annotation_partial:
                 unresolved.append("SDF annotation is partial; see the functional report's environment.sdf")
             unresolved.append("device model uses PLACEHOLDER timing parameters pending #2")
+            if sdf_not_run:
+                unresolved.append(
+                    f"not run post-route SDF (added after the stale route, see {STALE_MARKER}): "
+                    + ", ".join(sdf_not_run)
+                )
 
             if rid == "4":
                 ctrl_ev.append(sta_summary_evidence("sta_postroute_related", sta_rel))
@@ -1670,6 +1721,7 @@ def build_spec_row_entries(
             )
 
         elif rid == "17":
+            route_state = area.get("route_state")
             ctrl_ev.append(
                 {
                     "kind": "physical_and_synthesis_area",
@@ -1680,7 +1732,7 @@ def build_spec_row_entries(
                         "core_area_mm2",
                         "die_area_um2",
                         "utilization_pct",
-                        "synth_stdcell_area_um2",
+                        *([] if route_state else ["synth_stdcell_area_um2"]),
                         "within_row17_budget",
                     ],
                     "condition_or_corner": area["condition_or_corner"],
@@ -1696,6 +1748,11 @@ def build_spec_row_entries(
                 "The area record compares the routed controller core to the proposed row 17 budget. "
                 "The core excludes the I/O pad ring, and budget ratification is pending (#2)."
             )
+            if route_state:
+                unresolved.append(
+                    f"The routed area is stale ({STALE_MARKER}): it predates the committed netlist; "
+                    f"rebuild tracked in {route_state['rebuild_issue']}."
+                )
             unresolved.extend(
                 [
                     "ratification of the proposed core area budget (#2)",
@@ -1912,7 +1969,11 @@ def derive_characterization(root: Path) -> dict:
         discovered_names.update(info["tests"])
     for info in cross_row_tests.values():
         discovered_names.update(info["tests"])
-    if discovered_names != set(sdf_fv["_by_name"]) or discovered_names != set(gl_fv["_by_name"]):
+    # A declared-stale route's SDF run may predate benches added since; it may
+    # not name a test the tree no longer has. Gate level must still match exactly.
+    sdf_names = set(sdf_fv["_by_name"])
+    sdf_names_ok = sdf_names <= discovered_names if "route_state" in area else sdf_names == discovered_names
+    if not sdf_names_ok or discovered_names != set(gl_fv["_by_name"]):
         raise CharacterizationError(
             "discovered verification/ctrl tests disagree with committed SDF/GL functional reports"
         )
@@ -1942,7 +2003,7 @@ def derive_characterization(root: Path) -> dict:
     sdf_public = {k: v for k, v in sdf_fv.items() if not k.startswith("_")}
     gl_public = {k: v for k, v in gl_fv.items() if not k.startswith("_")}
 
-    return {
+    doc = {
         "schema": "sky130-hyperram-ctrl.characterization/1",
         "block": manifest.get("block"),
         "kind": manifest.get("kind"),
@@ -2041,6 +2102,9 @@ def derive_characterization(root: Path) -> dict:
             },
         ],
     }
+    if "route_state" in area:
+        doc["layout_route_state"] = area["route_state"]
+    return doc
 
 
 def render_json(doc: dict) -> bytes:
@@ -2062,6 +2126,7 @@ def _stage_fixture(src_root: Path, dst_root: Path) -> None:
         STA_PR_NOTE,
         STA_PRE_REQ,
         STA_PRE_REC,
+        STALE_MARKER,
         AREA_REC,
         PNR_REC,
         SYNTH_STAT_REC,
@@ -2198,8 +2263,8 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         traced = sdf_report_raw["tests"][sb["test_index"]]
         assert traced["name"] == "random_traffic_scoreboard"
         assert traced["status"] == "failed"
-        assert "issued 5/24, acked 0" in traced["error_message"]
-        assert sb["error_message_summary"] == "transfer timed out: issued 5/24, acked 0"
+        assert traced["error_message"].startswith("op 1: read 24 at 0x3018: ")
+        assert sb["error_message_summary"] == traced["error_message"].splitlines()[0]
         assert sb["report_sha256"] == sdf_checksums_raw["report"]["sha256"]
         assert sha256_file(baseline_root / SDF_REPORT) == sb["report_sha256"]
         sdf_blk = baseline_doc["controller_only"]["functional_verification"]["post_route_sdf"]
@@ -2621,6 +2686,39 @@ def run_self_test(repo_root: Path, require_git_2ff11a6: bool = False) -> None:
         passed += 1
 
         assert render_json(derive_characterization(baseline_root)) == baseline_bytes
+        passed += 1
+
+        # A route older than the netlist is accepted only when declared by the marker.
+        marker_root = tmp_path / "stale-route"
+        _stage_fixture(repo_root, marker_root)
+        marker_path = marker_root / STALE_MARKER
+        marker_path.unlink(missing_ok=True)
+        netlist_path = marker_root / SYNTH_NETLIST
+        netlist_path.write_bytes(netlist_path.read_bytes() + b"// newer than the route\n")
+        # Pin the synthesized area to the route's record, so only the netlist differs.
+        synth_doc = load_json(marker_root, SYNTH_STAT_REC)
+        synth_doc["area_um2"] = load_json(marker_root, AREA_REC)["synth_stdcell_area_um2"]
+        (marker_root / SYNTH_STAT_REC).write_text(json.dumps(synth_doc), encoding="utf-8")
+
+        def area_error(*needles: str) -> None:
+            try:
+                extract_area(marker_root)
+            except CharacterizationError as exc:
+                assert all(needle in str(exc) for needle in needles), str(exc)
+                return
+            raise AssertionError(f"extract_area accepted a stale route: {needles}")
+
+        area_error(SYNTH_NETLIST, PNR_REC)
+        marker_path.parent.mkdir(parents=True, exist_ok=True)
+        marker_path.write_text(json.dumps({"netlist_hash": "sha256:" + "0" * 64, "issue": "#1"}))
+        area_error(STALE_MARKER)
+        marker_path.write_text(json.dumps({"netlist_hash": sha256_file(netlist_path), "issue": "#1"}))
+        stale_area = extract_area(marker_root)
+        assert stale_area["route_state"]["status"] == "stale"
+        assert stale_area["route_state"]["rebuild_issue"] == "#1"
+        assert stale_area["route_state"]["committed_netlist_sha256"] == sha256_file(netlist_path)
+        assert "synthesized_stdcell_area" not in {f["area_type"] for f in stale_area["figures"]}
+        assert "synth_instance_count" not in stale_area["pnr_power_and_electrical_context"]
         passed += 1
 
     print(

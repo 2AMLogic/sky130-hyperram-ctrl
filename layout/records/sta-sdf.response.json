@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine": "openroad",
-  "engine_version": "26Q4-1310-g98c6045c72",
+  "engine_version": "26Q3-1510-g6cb3f2b704",
   "hdl_toplevel": null,
   "status": "ok",
   "def_path": {
@@ -30,11 +30,11 @@
     "path": "layout/records/hyperram_ctrl.spef",
     "scope": "repo"
   },
-  "worst_slack_ns": 9.54045,
+  "worst_slack_ns": 9.54015,
   "total_negative_slack_ns": 0,
-  "worst_hold_slack_ns": 0.34169,
+  "worst_hold_slack_ns": 0.34141,
   "total_negative_hold_slack_ns": 0,
-  "fmax_mhz": 189.268,
+  "fmax_mhz": 196.722,
   "timing_status": "constrained",
   "constraint_completeness": {
     "status": "incomplete",
@@ -104,7 +104,7 @@
     "engine_check_role": "setup",
     "startpoint": "u_out/_45_/Q",
     "endpoint": "u_out/_25_/D",
-    "slack_ns": 9.54045,
+    "slack_ns": 9.54015,
     "consistent_with_aggregate": true,
     "reason": null
   },
@@ -114,7 +114,7 @@
     "engine_check_role": "hold",
     "startpoint": "u_cap/_939_/Q",
     "endpoint": "u_cap/_943_/D",
-    "slack_ns": 0.34169,
+    "slack_ns": 0.34141,
     "consistent_with_aggregate": true,
     "reason": null
   },
@@ -127,7 +127,7 @@
         "engine_check_role": "setup",
         "startpoint": "u_out/_45_/Q",
         "endpoint": "u_out/_25_/D",
-        "slack_ns": 9.54045
+        "slack_ns": 9.54015
       }
     ],
     "hold": [
@@ -136,12 +136,12 @@
         "engine_check_role": "hold",
         "startpoint": "u_cap/_939_/Q",
         "endpoint": "u_cap/_943_/D",
-        "slack_ns": 0.34169
+        "slack_ns": 0.34141
       }
     ]
   },
-  "clock_skew_ns": 0.40976,
-  "estimated_power_mw": 1.7122,
+  "clock_skew_ns": 0.4168,
+  "estimated_power_mw": 3.2499,
   "power_basis": {
     "activity_source": "engine_default",
     "activity": null,
@@ -168,46 +168,46 @@
       }
     },
     "input": {
-      "content_hash": "sha256:4e411f02ef1317f3b2f025a4ee8b0ae95c75e932f8d91f96e7e952e93a3d6e0f",
+      "content_hash": "sha256:189b98f03543f8dccfcc1019df2e8664f4fe81ada1fb175c08d30b2c46ad64f9",
       "role": "layout"
     }
   },
   "spef_annotation": {
-    "nets_annotated": 2440,
-    "nets_total": 2440,
-    "design_nets_annotated": 2440,
-    "design_nets_total": 2458,
+    "nets_annotated": 2423,
+    "nets_total": 2423,
+    "design_nets_annotated": 2423,
+    "design_nets_total": 2441,
     "design_nets_missing_sample": [
       "VDD",
-      "u_fsm/_1017_",
-      "u_fsm/_1018_",
-      "u_fsm/_1019_",
-      "u_fsm/_1020_",
-      "u_fsm/_1021_",
-      "u_fsm/_1022_",
-      "u_fsm/_1023_",
-      "u_fsm/_1024_",
-      "u_fsm/_1025_",
-      "u_fsm/_1026_",
-      "u_fsm/_1027_",
-      "u_fsm/_1028_",
-      "u_fsm/_1029_",
-      "u_fsm/_1030_",
-      "u_fsm/_1031_",
-      "u_fsm/_1032_",
-      "u_fsm/_1033_"
+      "u_fsm/_1001_",
+      "u_fsm/_1002_",
+      "u_fsm/_1003_",
+      "u_fsm/_1004_",
+      "u_fsm/_1005_",
+      "u_fsm/_1006_",
+      "u_fsm/_1007_",
+      "u_fsm/_1008_",
+      "u_fsm/_1009_",
+      "u_fsm/_1010_",
+      "u_fsm/_1011_",
+      "u_fsm/_1012_",
+      "u_fsm/_1013_",
+      "u_fsm/_1014_",
+      "u_fsm/_1015_",
+      "u_fsm/_1016_",
+      "u_fsm/_1017_"
     ],
-    "reader_warning_count": 966,
+    "reader_warning_count": 1022,
     "reader_warning_sample": [
-      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 406, net clknet_0_u_out\\/u_ck_dly\\/dly\\[10\\] not found.",
-      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 407, net clknet_0_u_out\\/u_ck_dly\\/dly\\[12\\] not found.",
-      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 408, net clknet_0_u_out\\/u_ck_dly\\/dly\\[14\\] not found.",
-      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 409, net clknet_0_u_out\\/u_ck_dly\\/dly\\[2\\] not found.",
-      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 410, net clknet_0_u_out\\/u_ck_dly\\/dly\\[6\\] not found."
+      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 415, net clknet_0_u_out\\/u_ck_dly\\/dly\\[10\\] not found.",
+      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 416, net clknet_0_u_out\\/u_ck_dly\\/dly\\[12\\] not found.",
+      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 417, net clknet_0_u_out\\/u_ck_dly\\/dly\\[14\\] not found.",
+      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 418, net clknet_0_u_out\\/u_ck_dly\\/dly\\[2\\] not found.",
+      "[WARNING STA-1650] layout/records/hyperram_ctrl.spef line 419, net clknet_0_u_out\\/u_ck_dly\\/dly\\[4\\] not found."
     ],
-    "unannotated_driver_count": 236,
+    "unannotated_driver_count": 237,
     "partially_unannotated_driver_count": 7,
-    "floating_driver_count": 87,
+    "floating_driver_count": 88,
     "floating_driver_sample": [
       "clkload0/X",
       "clkload1/Y",
@@ -372,13 +372,13 @@
     ],
     "delay_changed": true,
     "annotation_complete": false,
-    "annotation_warning": "only 2440 of 2458 nets in the linked design are named by this SPEF (if this SPEF came from `klt extract`, re-run it with `--def-net-names` and `--def-pins <routed.def>` so net names match the linked design); read_spef discarded annotation for 966 SPEF record(s) it could not resolve against the linked design (OpenSTA STA-1650/STA-1648 'not found' warnings); report_parasitic_annotation found 149 driver(s) with no parasitics attached after read_spef (first: clkbuf_0_u_out\\/u_ck_dly\\/dly[10]/X, net_with_other_pins) -- the worst_slack_ns/etc. fields above are NOT a real-parasitics measurement to the extent annotation is missing."
+    "annotation_warning": "only 2423 of 2441 nets in the linked design are named by this SPEF (if this SPEF came from `klt extract`, re-run it with `--def-net-names` and `--def-pins <routed.def>` so net names match the linked design); read_spef discarded annotation for 1022 SPEF record(s) it could not resolve against the linked design (OpenSTA STA-1650/STA-1648 'not found' warnings); report_parasitic_annotation found 149 driver(s) with no parasitics attached after read_spef (first: clkbuf_0_u_out\\/u_ck_dly\\/dly[10]/X, net_with_other_pins) -- the worst_slack_ns/etc. fields above are NOT a real-parasitics measurement to the extent annotation is missing."
   },
   "clock_propagation": null,
   "sdf": {
     "path": "layout/records/hyperram_ctrl.tt_025C_1v80.sdf",
     "scope": "repo",
-    "content_hash": "sha256:a18452084012285008a4db48542c6f10f7b55ba37ced36a47bbb11a1d087e16f"
+    "content_hash": "sha256:daef9dfa61161aac241983a7c444209ec8605175d52ac7cb9f5be5f276f9b77e"
   },
   "electrical_checks": {
     "parasitics_source": "spef",
@@ -386,19 +386,19 @@
       "coverage": "checked",
       "limit_source": "liberty",
       "unit": "ns",
-      "violation_count": 59,
-      "net_count": 2,
-      "worst_excess": 0.06171,
-      "worst_pin": "fanout12/X"
+      "violation_count": 32,
+      "net_count": 1,
+      "worst_excess": 0.15888,
+      "worst_pin": "fanout11/X"
     },
     "max_capacitance": {
       "coverage": "checked",
       "limit_source": "liberty",
       "unit": "pF",
-      "violation_count": 2,
-      "net_count": 2,
-      "worst_excess": 0.00662,
-      "worst_pin": "fanout12/X"
+      "violation_count": 1,
+      "net_count": 1,
+      "worst_excess": 0.01688,
+      "worst_pin": "fanout11/X"
     },
     "min_pulse_width": {
       "coverage": "checked",
@@ -418,13 +418,13 @@
     }
   },
   "engine_log": {
-    "invocation_id": "2224fc91eb12445b8698663ad86b3a97",
+    "invocation_id": "95c3f3bb13d1486bbc64359f29e91f4c",
     "script_name": "sta_hyperram_ctrl.tcl",
     "script_path": {
       "path": "flow/.klt/sta/sta_hyperram_ctrl.tcl",
       "scope": "repo"
     },
-    "script_sha256": "5e7ae170e17e7fdca381d1aa1d5be149e5fdde7b586b68c2755ce34c08ce6354",
+    "script_sha256": "00aec995ee1624f6b43105fa29ed5c2983dcef8070afd193312f7eaf5ec9537e",
     "metrics_path": {
       "path": "flow/.klt/sta/hyperram_ctrl_metrics.json",
       "scope": "repo"
@@ -432,19 +432,19 @@
     "outcome": "exited",
     "returncode": 0,
     "directory": {
-      "path": "flow/.klt/sta/openroad-logs/2224fc91eb12445b8698663ad86b3a97",
+      "path": "flow/.klt/sta/openroad-logs/95c3f3bb13d1486bbc64359f29e91f4c",
       "scope": "repo"
     },
     "stdout_path": {
-      "path": "flow/.klt/sta/openroad-logs/2224fc91eb12445b8698663ad86b3a97/stdout.log",
+      "path": "flow/.klt/sta/openroad-logs/95c3f3bb13d1486bbc64359f29e91f4c/stdout.log",
       "scope": "repo"
     },
     "stderr_path": {
-      "path": "flow/.klt/sta/openroad-logs/2224fc91eb12445b8698663ad86b3a97/stderr.log",
+      "path": "flow/.klt/sta/openroad-logs/95c3f3bb13d1486bbc64359f29e91f4c/stderr.log",
       "scope": "repo"
     },
     "metadata_path": {
-      "path": "flow/.klt/sta/openroad-logs/2224fc91eb12445b8698663ad86b3a97/invocation.json",
+      "path": "flow/.klt/sta/openroad-logs/95c3f3bb13d1486bbc64359f29e91f4c/invocation.json",
       "scope": "repo"
     },
     "retention_errors": []

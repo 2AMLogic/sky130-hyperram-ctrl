@@ -14,7 +14,7 @@ from hrbench import CFG_STATUS, Bench
 # and reads back 0; TAPS reads {9'd0, ck_tap, 1'b0, rd_tap}, so bit 3 is a
 # hardwired zero between the two tap fields; STATUS is read-only [2:0];
 # address 7 is unmapped and reads 0.
-CFG_FIELD_MASK = (0x0001, 0x000F, 0xFFFF, 0xFFFF, 0x000F, 0x0077, 0x0007, 0x0000)
+CFG_FIELD_MASK = (0x0001, 0x001F, 0xFFFF, 0xFFFF, 0x000F, 0x0077, 0x0007, 0x0000)
 
 
 @cocotb.test()

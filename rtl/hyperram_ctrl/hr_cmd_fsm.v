@@ -10,8 +10,8 @@
 //    first byte of a word on the bus is its upper byte.
 //  * CA[47] = 1 for read, CA[46] = 1 for register space, CA[45] = 1 (linear),
 //    CA[44:16] = word_addr[31:3], CA[2:0] = word_addr[2:0].
-//  * Latency is counted in core clocks from the first CA clock, CA included.
-//    cfg_lat is clamped to >= 4 so the RWDS sample fits inside the wait.
+//  * Latency starts at capture of CA[23:16], the second falling CK edge.
+//    The third CA word consumes the first of the effective latency clocks.
 //  * RWDS is sampled (core clock, never the delayed strobe) on the cycle the
 //    last CA pin cycle but one has completed; high selects 2 x cfg_lat.
 //  * Register writes have no latency and a single word; register reads use
@@ -21,10 +21,10 @@
 //    host requests are outstanding (plus HOLD cycles), so the capture ring
 //    never wraps over unread data.
 //  * CS#-low budget: bud is loaded with cfg_tcsm at CS# assertion and counts
-//    every CS#-low cycle. A burst ends when it cannot fit another dword (write)
-//    or reaches TAIL (read), after at least one dword of progress; the
-//    remainder re-issues as a new transaction. tcsm_small is set when the
-//    budget was too small for even that one dword.
+//    CS#-low cycles except the three CA clocks reserved when programming
+//    cfg_tcsm. Writes split if the next beat cannot fit. Reads stop CK
+//    before the limit and can retire captured beats during the CS#-high
+//    gap. tcsm_small flags a budget that cannot accommodate the first beat.
 `default_nettype none
 
 module hr_cmd_fsm #(
@@ -36,7 +36,7 @@ module hr_cmd_fsm #(
     input  wire        rst_n,
     // configuration
     input  wire        cfg_fixed_lat,
-    input  wire [3:0]  cfg_lat,
+    input  wire [4:0]  cfg_lat,
     input  wire [15:0] cfg_tcsm,
     input  wire [15:0] cfg_pu,
     input  wire [3:0]  cfg_cs_hi,
@@ -53,6 +53,7 @@ module hr_cmd_fsm #(
     output reg         rd_ack,
     output reg  [31:0] rd_dat,
     // capture ring
+    output reg         rd_capture_en,
     output reg         rd_flush,
     output reg         rd_pop1,
     output reg         rd_pop2,
@@ -75,11 +76,14 @@ module hr_cmd_fsm #(
     output wire        busy,
     output reg         tcsm_small
 );
-    localparam [2:0] ST_PU = 3'd0, ST_IDLE = 3'd1, ST_CSL = 3'd2, ST_CA = 3'd3,
-                     ST_LAT = 3'd4, ST_WR = 3'd5, ST_RD = 3'd6, ST_END = 3'd7;
+    localparam [3:0] ST_PU = 4'd0, ST_IDLE = 4'd1, ST_CSL = 4'd2, ST_CA = 4'd3,
+                     ST_LAT = 4'd4, ST_WR = 4'd5, ST_RD = 4'd6, ST_END = 4'd7,
+                     ST_RD_HOLD = 4'd8;
+    // From the last read launch reserve the quiet CK and a pin-delay margin.
+    localparam RD_TAIL = (TAIL < 2) ? 2 : TAIL;
 
-    reg [2:0]  st;
-    reg [4:0]  cnt;
+    reg [3:0]  st;
+    reg [5:0]  cnt;
     reg [15:0] pu_cnt;
     reg [3:0]  gap;
     reg [15:0] bud;
@@ -89,8 +93,7 @@ module hr_cmd_fsm #(
     reg [29:0] exp_adr;
     reg [29:0] pop_adr;
     reg [2:0]  outst;
-    reg        lat_first;
-    reg        dw_ph;
+    reg        word_started;  // high write word pending, or first read CK launched
     reg [15:0] hold_dat;
     reg [1:0]  hold_sel;
     reg [3:0]  hold_cnt;
@@ -101,8 +104,9 @@ module hr_cmd_fsm #(
     assign ready = (st != ST_PU);
     assign busy  = (st != ST_PU) && (st != ST_IDLE);
 
-    wire [3:0]  lat_eff = (cfg_lat < 4'd4) ? 4'd4 : cfg_lat;
-    wire [3:0]  gap_eff = (cfg_cs_hi < 4'd4) ? 4'd4 : cfg_cs_hi;
+    wire [4:0] lat_eff = (cfg_lat < 5'd3) ? 5'd3 :
+                         (cfg_lat > 5'd16) ? 5'd16 : cfg_lat;
+    wire [3:0] gap_eff = (cfg_cs_hi < 4'd4) ? 4'd4 : cfg_cs_hi;
     wire [15:0] pu_eff  = (cfg_pu < PU_MIN) ? PU_MIN : cfg_pu;
 
     // 16-bit word address of the transaction base and the 48-bit CA word.
@@ -114,13 +118,23 @@ module hr_cmd_fsm #(
 
     wire rd_active = (st == ST_CSL) || (st == ST_CA) || (st == ST_LAT) || (st == ST_RD);
     wire rd_match  = rq_valid && !rq_we && !rq_reg && !t_we && !t_reg && (rq_adr == exp_adr);
-    wire rd_cont   = rd_active && rd_match && (outst < 3'd4);
+    wire rd_cont   = rd_active && rd_match && !restart_pend && (outst < 3'd4);
     wire rd_have   = (outst != 3'd0) && (t_reg ? (rd_avail >= 4'd1) : (rd_avail >= 4'd2));
-    wire rd_do_pop = (st == ST_RD) && rd_have;
+    // The second data CK completes a memory beat. Stop CK near the budget,
+    // hold CS# for a full idle clock for the returning DQ and delayed RWDS,
+    // then retire complete beats through the usual synchronized pointer.
+    wire rd_budget_end = (bud <= RD_TAIL + 1) && (t_reg || word_started);
+    // Allow the CDC result to arrive during the existing CS#-high gap.
+    // ST_IDLE reissues any unserved requests at pop_adr.
+    wire rd_draining = !t_we && (st == ST_RD_HOLD || st == ST_END ||
+                                 (st == ST_IDLE && gap != 4'd0));
+    wire rd_do_pop = rd_have && (st == ST_RD || rd_draining);
 
     wire wr_match  = rq_valid && rq_we && (rq_reg == t_reg) && (t_reg || (rq_adr == exp_adr));
-    wire wr_fits   = (bud >= 16'd4) || !progress;
-    wire wr_can    = (st == ST_WR) && !dw_ph && wr_match && (t_reg || wr_fits);
+    // Reserve the data CK(s), the stop cycle for memory writes, and one
+    // clock of margin for unequal rising/falling CS# propagation delays.
+    wire wr_fits   = bud >= (t_reg ? 16'd2 : 16'd4);
+    wire wr_can    = (st == ST_WR) && !word_started && wr_match && (!progress || wr_fits);
 
     wire [2:0] outst_n = outst + {2'b00, (rd_cont || idle_rd_take)} - {2'b00, rd_do_pop};
 
@@ -136,11 +150,11 @@ module hr_cmd_fsm #(
         r1        = 1'b0;
         rq_take   = 1'b0;
         wr_ack    = 1'b0;
-        rd_ack    = 1'b0;
-        rd_dat    = {rd_w1, rd_w0};
+        rd_ack    = rd_do_pop;
+        rd_dat    = t_reg ? {16'h0000, rd_w0} : {rd_w1, rd_w0};
         rd_flush  = 1'b0;
-        rd_pop1   = 1'b0;
-        rd_pop2   = 1'b0;
+        rd_pop1   = rd_do_pop && t_reg;
+        rd_pop2   = rd_do_pop && !t_reg;
         case (st)
             ST_CSL: begin
                 cs_n_d   = 1'b0;
@@ -159,14 +173,10 @@ module hr_cmd_fsm #(
             ST_LAT: begin
                 cs_n_d   = 1'b0;
                 ck_en    = 1'b1;
-                // With extra or fixed latency the device drops RWDS low after
-                // CA; that falling edge is captured as a junk word. Keep
-                // flushing through the latency wait so it is discarded.
-                rd_flush = 1'b1;
             end
             ST_WR: begin
                 cs_n_d = 1'b0;
-                if (dw_ph) begin
+                if (word_started) begin
                     ck_en = 1'b1;  dq_oe_d = 1'b1;  rwds_oe_d = 1'b1;
                     b0 = hold_dat[15:8];  b1 = hold_dat[7:0];
                     r0 = ~hold_sel[1];    r1 = ~hold_sel[0];
@@ -182,26 +192,22 @@ module hr_cmd_fsm #(
             ST_RD: begin
                 cs_n_d  = 1'b0;
                 ck_en   = 1'b1;
-                rd_ack  = rd_do_pop;
-                rd_pop1 = rd_do_pop && t_reg;
-                rd_pop2 = rd_do_pop && !t_reg;
-                rd_dat  = t_reg ? {16'h0000, rd_w0} : {rd_w1, rd_w0};
             end
+            ST_RD_HOLD: cs_n_d = 1'b0;
             default: ;
         endcase
         if (rd_cont || idle_rd_take) rq_take = 1'b1;
     end
 
     // ---- sequential --------------------------------------------------------
-    // total clocks from first CA clock to first data clock, minus the 4 spent
-    // on the three CA states and this first wait cycle.
-    wire [4:0] n_total = (cfg_fixed_lat || rwds_s) ? {lat_eff, 1'b0} : {1'b0, lat_eff};
-    wire [4:0] rem_after = n_total - 5'd4;
+    // CA2 and the first ST_LAT clock have elapsed when cnt is loaded.
+    // The shortest effective latency is three, so at least one clock remains.
+    wire [5:0] n_total = (cfg_fixed_lat || rwds_s) ? {lat_eff, 1'b0} : {1'b0, lat_eff};
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             st           <= ST_PU;
-            cnt          <= 5'd0;
+            cnt          <= 6'd0;
             pu_cnt       <= 16'd0;
             gap          <= 4'd0;
             bud          <= 16'd0;
@@ -211,17 +217,20 @@ module hr_cmd_fsm #(
             exp_adr      <= 30'd0;
             pop_adr      <= 30'd0;
             outst        <= 3'd0;
-            lat_first    <= 1'b0;
-            dw_ph        <= 1'b0;
+            word_started <= 1'b0;
             hold_dat     <= 16'd0;
             hold_sel     <= 2'd0;
             hold_cnt     <= 4'd0;
             progress     <= 1'b0;
             restart_pend <= 1'b0;
+            rd_capture_en <= 1'b0;
             rwds_s       <= 1'b0;
             hb_reset_n   <= 1'b0;
             tcsm_small   <= 1'b0;
         end else begin
+            // Register the window on the same launch edge as CK and CS#.
+            // Include the quiet tail for the last returning delayed strobe.
+            rd_capture_en <= (st == ST_RD) || (st == ST_RD_HOLD);
             rwds_s     <= rwds_in;
             hb_reset_n <= 1'b1;
             outst      <= outst_n;
@@ -231,7 +240,7 @@ module hr_cmd_fsm #(
                 pop_adr  <= pop_adr + 30'd1;
                 progress <= 1'b1;
             end
-            if (st != ST_PU && st != ST_IDLE) begin
+            if (st != ST_PU && st != ST_IDLE && st != ST_CA) begin
                 if (bud != 16'd0) bud <= bud - 16'd1;
             end
 
@@ -241,15 +250,16 @@ module hr_cmd_fsm #(
                     else                  pu_cnt <= pu_cnt + 16'd1;
                 end
                 ST_IDLE: begin
-                    if (restart_pend) begin
+                    // Drain or reissue accepted reads before entering power-up.
+                    if (restart_pend && outst == 3'd0) begin
                         restart_pend <= 1'b0;
                         pu_cnt       <= 16'd0;
-                        outst        <= 3'd0;
                         st           <= ST_PU;
                     end else if (gap != 4'd0) begin
                         gap <= gap - 4'd1;
                     end else if (outst != 3'd0) begin
-                        // read remainder after a CS#-low split
+                        // Reissue each unacknowledged read from its first word.
+                        if (!progress) tcsm_small <= 1'b1;
                         t_adr    <= pop_adr;
                         bud      <= cfg_tcsm;
                         progress <= 1'b0;
@@ -267,43 +277,36 @@ module hr_cmd_fsm #(
                     end
                 end
                 ST_CSL: begin
-                    cnt      <= 5'd0;
+                    cnt      <= 6'd0;
                     hold_cnt <= 4'd0;
                     st       <= ST_CA;
                 end
                 ST_CA: begin
                     if (cnt[1:0] == 2'd2) begin
-                        cnt       <= 5'd0;
-                        lat_first <= 1'b1;
+                        cnt <= 6'd0;
                         if (t_we && t_reg) begin
-                            dw_ph <= 1'b0;
+                            word_started <= 1'b0;
                             st    <= ST_WR;
                         end else begin
                             st <= ST_LAT;
                         end
                     end else begin
-                        cnt <= cnt + 5'd1;
+                        cnt <= cnt + 6'd1;
                     end
                 end
                 ST_LAT: begin
-                    if (lat_first) begin
-                        lat_first <= 1'b0;
-                        if (rem_after == 5'd0) begin
-                            dw_ph <= 1'b0;
-                            st    <= t_we ? ST_WR : ST_RD;
-                        end else begin
-                            cnt <= rem_after;
-                        end
-                    end else if (cnt == 5'd1) begin
-                        dw_ph <= 1'b0;
+                    if (cnt == 6'd0) begin
+                        cnt <= n_total - 6'd2;
+                    end else if (cnt == 6'd1) begin
+                        word_started <= 1'b0;
                         st    <= t_we ? ST_WR : ST_RD;
                     end else begin
-                        cnt <= cnt - 5'd1;
+                        cnt <= cnt - 6'd1;
                     end
                 end
                 ST_WR: begin
-                    if (dw_ph) begin
-                        dw_ph <= 1'b0;
+                    if (word_started) begin
+                        word_started <= 1'b0;
                     end else if (wr_can) begin
                         progress <= 1'b1;
                         if (!wr_fits) tcsm_small <= 1'b1;
@@ -313,22 +316,24 @@ module hr_cmd_fsm #(
                             exp_adr  <= exp_adr + 30'd1;
                             hold_dat <= rq_dat[31:16];
                             hold_sel <= rq_sel[3:2];
-                            dw_ph    <= 1'b1;
+                            word_started <= 1'b1;
                         end
                     end else begin
                         st <= ST_END;
                     end
                 end
                 ST_RD: begin
+                    word_started <= 1'b1;
                     if (rd_cont) hold_cnt <= 4'd0;
                     else if (outst_n == 3'd0 && hold_cnt != 4'hF) hold_cnt <= hold_cnt + 4'd1;
-                    if ((t_reg && rd_do_pop) ||
-                        (!t_reg && outst_n == 3'd0 && !rd_cont && hold_cnt >= HOLD) ||
-                        (bud <= TAIL && (progress || rd_do_pop)))
+                    if (rd_budget_end) begin
+                        if (bud < 16'd3) tcsm_small <= 1'b1;
+                        st <= ST_RD_HOLD;
+                    end else if ((t_reg && rd_do_pop) ||
+                                 (!t_reg && outst_n == 3'd0 && !rd_cont && hold_cnt >= HOLD))
                         st <= ST_END;
-                    else if (bud <= TAIL)
-                        tcsm_small <= 1'b1;
                 end
+                ST_RD_HOLD: st <= ST_END;
                 ST_END: begin
                     gap <= gap_eff;
                     st  <= ST_IDLE;

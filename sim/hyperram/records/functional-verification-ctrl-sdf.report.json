@@ -4,390 +4,424 @@
   "hdl_toplevel": "hyperram_ctrl",
   "testbench": "test_all",
   "status": "fail",
-  "test_count": 49,
-  "passed_count": 6,
-  "failed_count": 43,
+  "test_count": 55,
+  "passed_count": 13,
+  "failed_count": 42,
   "skipped_count": 0,
   "tests": [
     {
       "name": "random_traffic_scoreboard",
       "status": "failed",
-      "sim_time_ns": 950440.0,
-      "real_time_s": 17.502508878707886,
+      "sim_time_ns": 154120.0,
+      "real_time_s": 10.369480609893799,
       "error_type": "AssertionError",
-      "error_message": "transfer timed out: issued 5/24, acked 0"
+      "error_message": "op 1: read 24 at 0x3018: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4194304] != [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
     },
     {
       "name": "ca_is_six_bytes_and_decodes",
       "status": "failed",
-      "sim_time_ns": 150739.99999999988,
-      "real_time_s": 2.40134596824646,
+      "sim_time_ns": 150840.0,
+      "real_time_s": 4.925762176513672,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 1100626.6 ns: half period 9.0 ns\n  tCK @ 1100646.6 ns: half period 9.0 ns\n  tCK @ 1100666.6 ns: half period 9.0 ns\n  tCK @ 1100686.6 ns: half period 9.0 ns\n  tCK @ 1100706.6 ns: half period 9.0 ns\n  tCK @ 1100726.6 ns: half period 9.0 ns\n  tCK @ 1100746.6 ns: half period 9.0 ns\n  tCK @ 1100946.6 ns: half period 9.0 ns\n  tCK @ 1100966.6 ns: half period 9.0 ns\n  tCK @ 1100986.6 ns: half period 9.0 ns\n  tCK @ 1101006.6 ns: half period 9.0 ns\n  tCK @ 1101026.6 ns: half period 9.0 ns\n  tCK @ 1101046.6 ns: half period 9.0 ns\n  tCK @ 1101066.6 ns: half period 9.0 ns\n  tCK @ 1101086.6 ns: half period 9.0 ns\n  tCK @ 1101106.6 ns: half period 9.0 ns\n  tCK @ 1101126.6 ns: half period 9.0 ns\n  tCK @ 1101146.6 ns: half period 9.0 ns\n  tCK @ 1101166.6 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 304326.6 ns: half period 9.0 ns\n  tCK @ 304346.6 ns: half period 9.0 ns\n  tCK @ 304366.6 ns: half period 9.0 ns\n  tCK @ 304386.6 ns: half period 9.0 ns\n  tCK @ 304406.6 ns: half period 9.0 ns\n  tCK @ 304426.6 ns: half period 9.0 ns\n  tCK @ 304446.6 ns: half period 9.0 ns\n  tCK @ 304466.6 ns: half period 9.0 ns\n  tCK @ 304486.6 ns: half period 9.0 ns\n  tCK @ 304686.6 ns: half period 9.0 ns\n  tCK @ 304706.6 ns: half period 9.0 ns\n  tCK @ 304726.6 ns: half period 9.0 ns\n  tCK @ 304746.6 ns: half period 9.0 ns\n  tCK @ 304766.6 ns: half period 9.0 ns\n  tCK @ 304786.6 ns: half period 9.0 ns\n  tCK @ 304806.6 ns: half period 9.0 ns\n  tCK @ 304826.6 ns: half period 9.0 ns\n  tCK @ 304846.6 ns: half period 9.0 ns\n  tCK @ 304866.6 ns: half period 9.0 ns\n  tCK @ 304886.6 ns: half period 9.0 ns\n  tCK @ 304906.6 ns: half period 9.0 ns\n  tCK @ 304926.6 ns: half period 9.0 ns\n  tCK @ 304946.6 ns: half period 9.0 ns"
     },
     {
       "name": "ca_address_bits_walk",
       "status": "failed",
-      "sim_time_ns": 151260.0,
-      "real_time_s": 2.456052541732788,
+      "sim_time_ns": 163820.0,
+      "real_time_s": 4.740142583847046,
       "error_type": "AssertionError",
-      "error_message": "bit 2: CA word address 0xc"
+      "error_message": "[Violation(param='tCK', t_ns=455166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=455906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=456826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=457986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=458986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=459986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=460966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=461886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=462986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=463986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=464986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465966.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=465986.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466006.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466026.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466426.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466446.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466466.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466486.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466886.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466906.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466926.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=466946.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467346.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467366.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467386.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467406.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467766.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467786.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467806.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467826.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467846.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=467866.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468046.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468066.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468086.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468106.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468126.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468146.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468166.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468186.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468206.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468226.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468246.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468266.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468286.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468306.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468326.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468506.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468526.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468546.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468566.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468586.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468606.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468626.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468646.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468666.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468686.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468706.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468726.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468746.6, detail='half period 9.0 ns'), Violation(param='tCK', t_ns=468766.6, detail='half period 9.0 ns')]"
     },
     {
       "name": "ca_register_space_bit",
       "status": "failed",
-      "sim_time_ns": 150760.0,
-      "real_time_s": 2.527850389480591,
+      "sim_time_ns": 150860.0,
+      "real_time_s": 3.0980825424194336,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 1402626.6 ns: half period 9.0 ns\n  tCK @ 1402646.6 ns: half period 9.0 ns\n  tCK @ 1402666.6 ns: half period 9.0 ns\n  tCK @ 1402686.6 ns: half period 9.0 ns\n  tCK @ 1402706.6 ns: half period 9.0 ns\n  tCK @ 1402726.6 ns: half period 9.0 ns\n  tCK @ 1402746.6 ns: half period 9.0 ns\n  tCK @ 1402766.6 ns: half period 9.0 ns\n  tCK @ 1402786.6 ns: half period 9.0 ns\n  tCK @ 1402806.6 ns: half period 9.0 ns\n  tCK @ 1402986.6 ns: half period 9.0 ns\n  tCK @ 1403006.6 ns: half period 9.0 ns\n  tCK @ 1403026.6 ns: half period 9.0 ns\n  tCK @ 1403046.6 ns: half period 9.0 ns\n  tCK @ 1403066.6 ns: half period 9.0 ns\n  tCK @ 1403086.6 ns: half period 9.0 ns\n  tCK @ 1403106.6 ns: half period 9.0 ns\n  tCK @ 1403126.6 ns: half period 9.0 ns\n  tCK @ 1403146.6 ns: half period 9.0 ns\n  tCK @ 1403166.6 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 618986.6 ns: half period 9.0 ns\n  tCK @ 619006.6 ns: half period 9.0 ns\n  tCK @ 619026.6 ns: half period 9.0 ns\n  tCK @ 619046.6 ns: half period 9.0 ns\n  tCK @ 619066.6 ns: half period 9.0 ns\n  tCK @ 619086.6 ns: half period 9.0 ns\n  tCK @ 619106.6 ns: half period 9.0 ns\n  tCK @ 619126.6 ns: half period 9.0 ns\n  tCK @ 619146.6 ns: half period 9.0 ns\n  tCK @ 619166.6 ns: half period 9.0 ns\n  tCK @ 619186.6 ns: half period 9.0 ns\n  tCK @ 619206.6 ns: half period 9.0 ns\n  tCK @ 619386.6 ns: half period 9.0 ns\n  tCK @ 619406.6 ns: half period 9.0 ns\n  tCK @ 619426.6 ns: half period 9.0 ns\n  tCK @ 619446.6 ns: half period 9.0 ns\n  tCK @ 619466.6 ns: half period 9.0 ns\n  tCK @ 619486.6 ns: half period 9.0 ns\n  tCK @ 619506.6 ns: half period 9.0 ns\n  tCK @ 619526.6 ns: half period 9.0 ns\n  tCK @ 619546.6 ns: half period 9.0 ns\n  tCK @ 619566.6 ns: half period 9.0 ns\n  tCK @ 619586.6 ns: half period 9.0 ns\n  tCK @ 619606.6 ns: half period 9.0 ns"
     },
     {
       "name": "ca_spans_three_ck_cycles",
       "status": "failed",
-      "sim_time_ns": 150260.0,
-      "real_time_s": 2.4183597564697266,
+      "sim_time_ns": 150280.0,
+      "real_time_s": 4.7680041790008545,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 1553386.6 ns: half period 9.0 ns\n  tCK @ 1553406.6 ns: half period 9.0 ns\n  tCK @ 1553426.6 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 769846.6 ns: half period 9.0 ns\n  tCK @ 769866.6 ns: half period 9.0 ns\n  tCK @ 769886.6 ns: half period 9.0 ns"
     },
     {
       "name": "variable_latency_normal",
       "status": "failed",
-      "sim_time_ns": 150306.63000000012,
-      "real_time_s": 2.308424711227417,
+      "sim_time_ns": 151040.0,
+      "real_time_s": 3.868454933166504,
       "error_type": "AssertionError",
-      "error_message": "DQ must be driven by the host on write data"
+      "error_message": "lat 4"
     },
     {
       "name": "doubling_decision_at_the_pins",
       "status": "passed",
-      "sim_time_ns": 150820.0,
-      "real_time_s": 2.2877516746520996
+      "sim_time_ns": 150980.0,
+      "real_time_s": 3.3991520404815674
     },
     {
       "name": "variable_latency_doubled_by_rwds",
       "status": "failed",
-      "sim_time_ns": 152280.0,
-      "real_time_s": 2.354055881500244,
+      "sim_time_ns": 151240.0,
+      "real_time_s": 4.274806976318359,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "fixed_latency_configuration",
       "status": "failed",
-      "sim_time_ns": 152739.99999999977,
-      "real_time_s": 2.55668044090271,
+      "sim_time_ns": 151580.0,
+      "real_time_s": 3.573850393295288,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "controller_latency_shorter_than_device_is_caught",
       "status": "passed",
-      "sim_time_ns": 150740.0,
-      "real_time_s": 2.451598644256592
+      "sim_time_ns": 150540.0,
+      "real_time_s": 3.659085988998413
     },
     {
-      "name": "clamp_below_four",
+      "name": "clamp_outside_supported_range",
       "status": "failed",
-      "sim_time_ns": 150306.6299999999,
-      "real_time_s": 2.6149206161499023,
+      "sim_time_ns": 151000.0,
+      "real_time_s": 6.664017200469971,
       "error_type": "AssertionError",
-      "error_message": "DQ must be driven by the host on write data"
+      "error_message": null
+    },
+    {
+      "name": "first_data_and_cs_budget_50mhz",
+      "status": "failed",
+      "sim_time_ns": 151340.0,
+      "real_time_s": 4.5664167404174805,
+      "error_type": "AssertionError",
+      "error_message": null
+    },
+    {
+      "name": "first_data_and_cs_budget_25mhz",
+      "status": "passed",
+      "sim_time_ns": 599562.0,
+      "real_time_s": 21.4418728351593
+    },
+    {
+      "name": "doubled_base9_one_read_pin_budget_25mhz",
+      "status": "passed",
+      "sim_time_ns": 302082.0,
+      "real_time_s": 4.057456970214844
+    },
+    {
+      "name": "doubled_base9_matched_dq_rwds_pin_budget_25mhz",
+      "status": "passed",
+      "sim_time_ns": 302042.0,
+      "real_time_s": 3.9987246990203857
+    },
+    {
+      "name": "doubled_base16_write_reissue_pin_budget_50mhz",
+      "status": "passed",
+      "sim_time_ns": 156662.0,
+      "real_time_s": 5.451183795928955
     },
     {
       "name": "linear_bursts_of_many_lengths",
       "status": "failed",
-      "sim_time_ns": 150800.0,
-      "real_time_s": 2.2812066078186035,
+      "sim_time_ns": 150960.0,
+      "real_time_s": 5.093175411224365,
       "error_type": "AssertionError",
       "error_message": "read n=1"
     },
     {
       "name": "single_word_register_style_beat_at_odd_addresses",
       "status": "failed",
-      "sim_time_ns": 150740.0,
-      "real_time_s": 2.5116922855377197,
+      "sim_time_ns": 150840.0,
+      "real_time_s": 4.208644151687622,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "burst_is_one_transaction_when_it_fits",
       "status": "failed",
-      "sim_time_ns": 150860.0,
-      "real_time_s": 2.42761492729187,
+      "sim_time_ns": 151360.0,
+      "real_time_s": 4.584725856781006,
       "error_type": "AssertionError",
-      "error_message": null
+      "error_message": "device-model violations:\n  tCK @ 3640114.6 ns: half period 9.0 ns\n  tCK @ 3640134.6 ns: half period 9.0 ns\n  tCK @ 3640154.6 ns: half period 9.0 ns\n  tCK @ 3640174.6 ns: half period 9.0 ns\n  tCK @ 3640194.6 ns: half period 9.0 ns\n  tCK @ 3640214.6 ns: half period 9.0 ns\n  tCK @ 3640234.6 ns: half period 9.0 ns\n  tCK @ 3640254.6 ns: half period 9.0 ns\n  tCK @ 3640274.6 ns: half period 9.0 ns\n  tCK @ 3640294.6 ns: half period 9.0 ns\n  tCK @ 3640314.6 ns: half period 9.0 ns\n  tCK @ 3640334.6 ns: half period 9.0 ns\n  tCK @ 3640354.6 ns: half period 9.0 ns\n  tCK @ 3640374.6 ns: half period 9.0 ns\n  tCK @ 3640394.6 ns: half period 9.0 ns\n  tCK @ 3640414.6 ns: half period 9.0 ns\n  tCK @ 3640434.6 ns: half period 9.0 ns\n  tCK @ 3640454.6 ns: half period 9.0 ns\n  tCK @ 3640474.6 ns: half period 9.0 ns\n  tCK @ 3640674.6 ns: half period 9.0 ns\n  tCK @ 3640694.6 ns: half period 9.0 ns\n  tCK @ 3640714.6 ns: half period 9.0 ns\n  tCK @ 3640734.6 ns: half period 9.0 ns\n  tCK @ 3640754.6 ns: half period 9.0 ns\n  tCK @ 3640774.6 ns: half period 9.0 ns\n  tCK @ 3640794.6 ns: half period 9.0 ns\n  tCK @ 3640814.6 ns: half period 9.0 ns\n  tCK @ 3640834.6 ns: half period 9.0 ns\n  tCK @ 3640854.6 ns: half period 9.0 ns\n  tCK @ 3640874.6 ns: half period 9.0 ns\n  tCK @ 3640894.6 ns: half period 9.0 ns\n  tCK @ 3640914.6 ns: half period 9.0 ns\n  tCK @ 3640934.6 ns: half period 9.0 ns\n  tCK @ 3640954.6 ns: half period 9.0 ns\n  tCK @ 3640974.6 ns: half period 9.0 ns\n  tCK @ 3640994.6 ns: half period 9.0 ns\n  tCK @ 3641014.6 ns: half period 9.0 ns\n  tCK @ 3641034.6 ns: half period 9.0 ns\n  tCK @ 3641054.6 ns: half period 9.0 ns\n  tCK @ 3641074.6 ns: half period 9.0 ns\n  tCK @ 3641094.6 ns: half period 9.0 ns\n  tCK @ 3641114.6 ns: half period 9.0 ns\n  tCK @ 3641134.6 ns: half period 9.0 ns"
     },
     {
       "name": "every_byte_lane_pattern",
       "status": "failed",
-      "sim_time_ns": 150640.0,
-      "real_time_s": 2.402677536010742,
-      "error_type": "AssertionError",
-      "error_message": "sel 0x0: 0xb12233d4 != 0x11223344"
-    },
-    {
-      "name": "mask_inside_a_burst",
-      "status": "failed",
-      "sim_time_ns": 151440.0,
-      "real_time_s": 2.5667531490325928,
+      "sim_time_ns": 151200.0,
+      "real_time_s": 4.147268295288086,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
+      "name": "mask_inside_a_burst",
+      "status": "failed",
+      "sim_time_ns": 150980.0,
+      "real_time_s": 4.379821062088013,
+      "error_type": "AssertionError",
+      "error_message": "device-model violations:\n  tCK @ 3942554.6 ns: half period 9.0 ns\n  tCK @ 3942574.6 ns: half period 9.0 ns\n  tCK @ 3942594.6 ns: half period 9.0 ns\n  tCK @ 3942614.6 ns: half period 9.0 ns\n  tCK @ 3942634.6 ns: half period 9.0 ns\n  tCK @ 3942654.6 ns: half period 9.0 ns\n  tCK @ 3942674.6 ns: half period 9.0 ns\n  tCK @ 3942694.6 ns: half period 9.0 ns\n  tCK @ 3942714.6 ns: half period 9.0 ns\n  tCK @ 3942734.6 ns: half period 9.0 ns\n  tCK @ 3942754.6 ns: half period 9.0 ns\n  tCK @ 3942774.6 ns: half period 9.0 ns\n  tCK @ 3942794.6 ns: half period 9.0 ns\n  tCK @ 3942814.6 ns: half period 9.0 ns\n  tCK @ 3942834.6 ns: half period 9.0 ns\n  tCK @ 3943034.6 ns: half period 9.0 ns\n  tCK @ 3943054.6 ns: half period 9.0 ns\n  tCK @ 3943074.6 ns: half period 9.0 ns\n  tCK @ 3943094.6 ns: half period 9.0 ns\n  tCK @ 3943114.6 ns: half period 9.0 ns\n  tCK @ 3943134.6 ns: half period 9.0 ns\n  tCK @ 3943154.6 ns: half period 9.0 ns\n  tCK @ 3943174.6 ns: half period 9.0 ns\n  tCK @ 3943194.6 ns: half period 9.0 ns\n  tCK @ 3943214.6 ns: half period 9.0 ns\n  tCK @ 3943234.6 ns: half period 9.0 ns\n  tCK @ 3943254.6 ns: half period 9.0 ns\n  tCK @ 3943274.6 ns: half period 9.0 ns\n  tCK @ 3943294.6 ns: half period 9.0 ns\n  tCK @ 3943314.6 ns: half period 9.0 ns"
+    },
+    {
       "name": "register_writes_are_not_masked",
       "status": "failed",
-      "sim_time_ns": 150260.0,
-      "real_time_s": 2.5237631797790527,
+      "sim_time_ns": 150280.0,
+      "real_time_s": 4.201741695404053,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 3365319.9 ns: half period 9.0 ns\n  tCK @ 3365339.9 ns: half period 9.0 ns\n  tCK @ 3365359.9 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 4093534.6 ns: half period 9.0 ns\n  tCK @ 4093554.6 ns: half period 9.0 ns\n  tCK @ 4093574.6 ns: half period 9.0 ns"
     },
     {
       "name": "read_id_and_config_registers",
       "status": "failed",
-      "sim_time_ns": 150400.0,
-      "real_time_s": 2.336984872817993,
+      "sim_time_ns": 150460.0,
+      "real_time_s": 3.806675434112549,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "write_then_read_back_register",
       "status": "failed",
-      "sim_time_ns": 150620.0,
-      "real_time_s": 2.6126906871795654,
+      "sim_time_ns": 150680.0,
+      "real_time_s": 4.820105314254761,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "read_only_register_ignores_write",
       "status": "failed",
-      "sim_time_ns": 150620.0,
-      "real_time_s": 2.5927624702453613,
+      "sim_time_ns": 150680.0,
+      "real_time_s": 4.486633777618408,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "register_access_does_not_touch_memory",
       "status": "failed",
-      "sim_time_ns": 150800.0,
-      "real_time_s": 2.4648032188415527,
+      "sim_time_ns": 150860.0,
+      "real_time_s": 5.814546585083008,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 3967219.9 ns: half period 9.0 ns\n  tCK @ 3967239.9 ns: half period 9.0 ns\n  tCK @ 3967259.9 ns: half period 9.0 ns\n  tCK @ 3967279.9 ns: half period 9.0 ns\n  tCK @ 3967299.9 ns: half period 9.0 ns\n  tCK @ 3967319.9 ns: half period 9.0 ns\n  tCK @ 3967339.9 ns: half period 9.0 ns\n  tCK @ 3967539.9 ns: half period 9.0 ns\n  tCK @ 3967559.9 ns: half period 9.0 ns\n  tCK @ 3967579.9 ns: half period 9.0 ns\n  tCK @ 3967759.9 ns: half period 9.0 ns\n  tCK @ 3967779.9 ns: half period 9.0 ns\n  tCK @ 3967799.9 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 4695634.6 ns: half period 9.0 ns\n  tCK @ 4695654.6 ns: half period 9.0 ns\n  tCK @ 4695674.6 ns: half period 9.0 ns\n  tCK @ 4695694.6 ns: half period 9.0 ns\n  tCK @ 4695714.6 ns: half period 9.0 ns\n  tCK @ 4695734.6 ns: half period 9.0 ns\n  tCK @ 4695754.6 ns: half period 9.0 ns\n  tCK @ 4695774.6 ns: half period 9.0 ns\n  tCK @ 4695794.6 ns: half period 9.0 ns\n  tCK @ 4695994.6 ns: half period 9.0 ns\n  tCK @ 4696014.6 ns: half period 9.0 ns\n  tCK @ 4696034.6 ns: half period 9.0 ns\n  tCK @ 4696214.6 ns: half period 9.0 ns\n  tCK @ 4696234.6 ns: half period 9.0 ns\n  tCK @ 4696254.6 ns: half period 9.0 ns"
     },
     {
       "name": "cr0_write_leaves_rwds_hi_z_50mhz",
       "status": "failed",
-      "sim_time_ns": 150700.0,
-      "real_time_s": 2.2782464027404785,
+      "sim_time_ns": 150800.0,
+      "real_time_s": 6.650710821151733,
       "error_type": "AssertionError",
       "error_message": "period=20ns ca_rwds=0 val=0x8f17 sel=0xf: CR0 readback mismatch"
     },
     {
       "name": "cr0_write_leaves_rwds_hi_z_25mhz",
       "status": "passed",
-      "sim_time_ns": 1206079.9999999995,
-      "real_time_s": 9.711836099624634
+      "sim_time_ns": 1206760.0,
+      "real_time_s": 23.10229253768921
     },
     {
       "name": "reset_default_power_up_50mhz",
       "status": "failed",
-      "sim_time_ns": 150720.0,
-      "real_time_s": 2.051726818084717,
+      "sim_time_ns": 150820.0,
+      "real_time_s": 3.6203231811523438,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "reset_default_power_up_25mhz",
       "status": "passed",
-      "sim_time_ns": 301440.0,
-      "real_time_s": 2.165156841278076
+      "sim_time_ns": 301640.0,
+      "real_time_s": 3.6160519123077393
     },
     {
       "name": "interval_is_honoured_and_pads_quiet",
       "status": "failed",
-      "sim_time_ns": 150740.0,
-      "real_time_s": 2.2997329235076904,
+      "sim_time_ns": 150840.0,
+      "real_time_s": 5.100908517837524,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "interval_is_a_register_with_floor",
       "status": "failed",
-      "sim_time_ns": 150300.0,
-      "real_time_s": 1.7720036506652832,
+      "sim_time_ns": 150360.0,
+      "real_time_s": 3.5637571811676025,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 6077679.9 ns: half period 9.0 ns\n  tCK @ 6077699.9 ns: half period 9.0 ns\n  tCK @ 6077719.9 ns: half period 9.0 ns\n  tCK @ 6077739.9 ns: half period 9.0 ns\n  tCK @ 6077759.9 ns: half period 9.0 ns\n  tCK @ 6077779.9 ns: half period 9.0 ns\n  tCK @ 6077799.9 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 6807334.6 ns: half period 9.0 ns\n  tCK @ 6807354.6 ns: half period 9.0 ns\n  tCK @ 6807374.6 ns: half period 9.0 ns\n  tCK @ 6807394.6 ns: half period 9.0 ns\n  tCK @ 6807414.6 ns: half period 9.0 ns\n  tCK @ 6807434.6 ns: half period 9.0 ns\n  tCK @ 6807454.6 ns: half period 9.0 ns\n  tCK @ 6807474.6 ns: half period 9.0 ns\n  tCK @ 6807494.6 ns: half period 9.0 ns"
     },
     {
       "name": "too_short_interval_is_flagged_by_the_model",
       "status": "failed",
-      "sim_time_ns": 150300.0,
-      "real_time_s": 1.7320852279663086,
+      "sim_time_ns": 150360.0,
+      "real_time_s": 3.6890978813171387,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "reset_default_tcsm_50mhz",
       "status": "failed",
-      "sim_time_ns": 153820.0,
-      "real_time_s": 2.03241229057312,
+      "sim_time_ns": 157140.0,
+      "real_time_s": 5.199147462844849,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "reset_default_tcsm_25mhz",
-      "status": "failed",
-      "sim_time_ns": 307640.0,
-      "real_time_s": 2.2554073333740234,
-      "error_type": "AssertionError",
-      "error_message": null
+      "status": "passed",
+      "sim_time_ns": 314680.0,
+      "real_time_s": 6.880595922470093
     },
     {
       "name": "long_bursts_are_split_and_never_exceed_tcsm",
       "status": "failed",
-      "sim_time_ns": 154180.0,
-      "real_time_s": 2.125371217727661,
+      "sim_time_ns": 155400.0,
+      "real_time_s": 8.643357992172241,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "margin_holds_across_tcsm_and_latency",
       "status": "failed",
-      "sim_time_ns": 150366.6299999999,
-      "real_time_s": 2.037022113800049,
+      "sim_time_ns": 154420.0,
+      "real_time_s": 4.425298690795898,
       "error_type": "AssertionError",
-      "error_message": "DQ must be driven by the host on write data"
+      "error_message": null
     },
     {
       "name": "margin_is_tight_not_loose",
       "status": "failed",
-      "sim_time_ns": 153280.0,
-      "real_time_s": 2.109682083129883,
+      "sim_time_ns": 154000.0,
+      "real_time_s": 4.6749866008758545,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "negative_control_limit_disabled_is_flagged",
       "status": "failed",
-      "sim_time_ns": 154180.0,
-      "real_time_s": 2.4814016819000244,
+      "sim_time_ns": 154080.0,
+      "real_time_s": 4.405816555023193,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "budget_too_small_sets_status_bit",
-      "status": "failed",
-      "sim_time_ns": 151102.0,
-      "real_time_s": 2.1466541290283203,
-      "error_type": "AssertionError",
-      "error_message": null
+      "status": "passed",
+      "sim_time_ns": 301862.0,
+      "real_time_s": 6.1058409214019775
+    },
+    {
+      "name": "incomplete_read_reissues_without_acking_partial_word",
+      "status": "passed",
+      "sim_time_ns": 303281.99999999907,
+      "real_time_s": 4.132547616958618
     },
     {
       "name": "doubles_only_when_rwds_high",
       "status": "failed",
-      "sim_time_ns": 150306.6299999999,
-      "real_time_s": 2.2248575687408447,
+      "sim_time_ns": 151580.0,
+      "real_time_s": 3.799952507019043,
       "error_type": "AssertionError",
-      "error_message": "DQ must be driven by the host on write data"
+      "error_message": "device-model violations:\n  tCK @ 8803058.6 ns: half period 9.0 ns\n  tCK @ 8803078.6 ns: half period 9.0 ns\n  tCK @ 8803098.6 ns: half period 9.0 ns\n  tCK @ 8803118.6 ns: half period 9.0 ns\n  tCK @ 8803138.6 ns: half period 9.0 ns\n  tCK @ 8803158.6 ns: half period 9.0 ns\n  tCK @ 8803178.6 ns: half period 9.0 ns\n  tCK @ 8803378.6 ns: half period 9.0 ns\n  tCK @ 8803398.6 ns: half period 9.0 ns\n  tCK @ 8803418.6 ns: half period 9.0 ns\n  tCK @ 8803438.6 ns: half period 9.0 ns\n  tCK @ 8803458.6 ns: half period 9.0 ns\n  tCK @ 8803478.6 ns: half period 9.0 ns\n  tCK @ 8803498.6 ns: half period 9.0 ns\n  tCK @ 8803698.6 ns: half period 9.0 ns\n  tCK @ 8803718.6 ns: half period 9.0 ns\n  tCK @ 8803738.6 ns: half period 9.0 ns\n  tCK @ 8803758.6 ns: half period 9.0 ns\n  tCK @ 8803778.6 ns: half period 9.0 ns\n  tCK @ 8803798.6 ns: half period 9.0 ns\n  tCK @ 8803818.6 ns: half period 9.0 ns\n  tCK @ 8803838.6 ns: half period 9.0 ns\n  tCK @ 8803858.6 ns: half period 9.0 ns\n  tCK @ 8803878.6 ns: half period 9.0 ns\n  tCK @ 8803898.6 ns: half period 9.0 ns\n  tCK @ 8804098.6 ns: half period 9.0 ns\n  tCK @ 8804118.6 ns: half period 9.0 ns\n  tCK @ 8804138.6 ns: half period 9.0 ns\n  tCK @ 8804158.6 ns: half period 9.0 ns\n  tCK @ 8804178.6 ns: half period 9.0 ns\n  tCK @ 8804198.6 ns: half period 9.0 ns\n  tCK @ 8804218.6 ns: half period 9.0 ns\n  tCK @ 8804238.6 ns: half period 9.0 ns\n  tCK @ 8804258.6 ns: half period 9.0 ns\n  tCK @ 8804278.6 ns: half period 9.0 ns\n  tCK @ 8804298.6 ns: half period 9.0 ns"
     },
     {
       "name": "sampling_is_independent_of_rwds_skew_after_ck",
       "status": "failed",
-      "sim_time_ns": 150486.6299999999,
-      "real_time_s": 1.848163366317749,
+      "sim_time_ns": 150640.0,
+      "real_time_s": 3.3426156044006348,
       "error_type": "AssertionError",
-      "error_message": "DQ must be driven by the host on write data"
+      "error_message": "device-model violations:\n  tCK @ 8954698.6 ns: half period 9.0 ns\n  tCK @ 8954718.6 ns: half period 9.0 ns\n  tCK @ 8954738.6 ns: half period 9.0 ns\n  tCK @ 8954758.6 ns: half period 9.0 ns\n  tCK @ 8954778.6 ns: half period 9.0 ns\n  tCK @ 8954798.6 ns: half period 9.0 ns\n  tCK @ 8954818.6 ns: half period 9.0 ns\n  tCK @ 8954838.6 ns: half period 9.0 ns\n  tCK @ 8954858.6 ns: half period 9.0 ns\n  tCK @ 8954878.6 ns: half period 9.0 ns\n  tCK @ 8954898.6 ns: half period 9.0 ns\n  tCK @ 8954918.6 ns: half period 9.0 ns\n  tCK @ 8954938.6 ns: half period 9.0 ns"
     },
     {
       "name": "doubled_latency_read_returns_correct_data",
       "status": "failed",
-      "sim_time_ns": 150326.6299999999,
-      "real_time_s": 1.8721377849578857,
+      "sim_time_ns": 151100.0,
+      "real_time_s": 3.0614140033721924,
       "error_type": "AssertionError",
-      "error_message": "DQ must be driven by the host on write data"
+      "error_message": null
     },
     {
       "name": "doubled_latency_write_is_correct",
       "status": "failed",
-      "sim_time_ns": 150426.6299999999,
-      "real_time_s": 1.9853706359863281,
+      "sim_time_ns": 150620.0,
+      "real_time_s": 3.022193670272827,
       "error_type": "AssertionError",
-      "error_message": "DQ must be driven by the host on write data"
+      "error_message": "device-model violations:\n  tCK @ 9256378.6 ns: half period 9.0 ns\n  tCK @ 9256398.6 ns: half period 9.0 ns\n  tCK @ 9256418.6 ns: half period 9.0 ns\n  tCK @ 9256438.6 ns: half period 9.0 ns\n  tCK @ 9256458.6 ns: half period 9.0 ns\n  tCK @ 9256478.6 ns: half period 9.0 ns\n  tCK @ 9256498.6 ns: half period 9.0 ns\n  tCK @ 9256518.6 ns: half period 9.0 ns\n  tCK @ 9256538.6 ns: half period 9.0 ns\n  tCK @ 9256558.6 ns: half period 9.0 ns\n  tCK @ 9256578.6 ns: half period 9.0 ns\n  tCK @ 9256598.6 ns: half period 9.0 ns\n  tCK @ 9256618.6 ns: half period 9.0 ns\n  tCK @ 9256638.6 ns: half period 9.0 ns\n  tCK @ 9256658.6 ns: half period 9.0 ns"
     },
     {
       "name": "no_calibration_port_or_status_bit",
       "status": "passed",
-      "sim_time_ns": 150256.0,
-      "real_time_s": 1.890906810760498
+      "sim_time_ns": 150426.0,
+      "real_time_s": 3.447061061859131
     },
     {
       "name": "one_ack_per_accepted_beat_and_none_unasked",
       "status": "passed",
-      "sim_time_ns": 152440.0,
-      "real_time_s": 2.1188998222351074
+      "sim_time_ns": 151960.0,
+      "real_time_s": 5.3336498737335205
     },
     {
       "name": "stall_back_pressures_and_data_is_not_lost",
       "status": "failed",
-      "sim_time_ns": 152699.99999999907,
-      "real_time_s": 2.0180578231811523,
+      "sim_time_ns": 153460.0,
+      "real_time_s": 4.262953996658325,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "pipelined_reads_overlap",
       "status": "failed",
-      "sim_time_ns": 151680.0,
-      "real_time_s": 1.888408899307251,
+      "sim_time_ns": 151600.0,
+      "real_time_s": 3.5926616191864014,
       "error_type": "AssertionError",
-      "error_message": "[0, 0, 0, 0]"
+      "error_message": "[1024, 1536, 8192, 8192]"
     },
     {
       "name": "dropping_cyc_does_not_cancel_an_accepted_beat",
       "status": "failed",
-      "sim_time_ns": 151360.0,
-      "real_time_s": 2.2113373279571533,
+      "sim_time_ns": 151420.0,
+      "real_time_s": 3.680541753768921,
       "error_type": "AssertionError",
-      "error_message": "device-model violations:\n  tCK @ 8811551.1 ns: half period 9.0 ns\n  tCK @ 8811571.1 ns: half period 9.0 ns\n  tCK @ 8811591.1 ns: half period 9.0 ns\n  tCK @ 8811611.1 ns: half period 9.0 ns\n  tCK @ 8811631.1 ns: half period 9.0 ns\n  tCK @ 8811651.1 ns: half period 9.0 ns\n  tCK @ 8811671.1 ns: half period 9.0 ns"
+      "error_message": "device-model violations:\n  tCK @ 10014424.6 ns: half period 9.0 ns\n  tCK @ 10014444.6 ns: half period 9.0 ns\n  tCK @ 10014464.6 ns: half period 9.0 ns\n  tCK @ 10014484.6 ns: half period 9.0 ns\n  tCK @ 10014504.6 ns: half period 9.0 ns\n  tCK @ 10014524.6 ns: half period 9.0 ns\n  tCK @ 10014544.6 ns: half period 9.0 ns\n  tCK @ 10014564.6 ns: half period 9.0 ns\n  tCK @ 10014584.6 ns: half period 9.0 ns"
     },
     {
       "name": "reads_see_earlier_writes_in_order",
       "status": "failed",
-      "sim_time_ns": 153320.0,
-      "real_time_s": 2.433748483657837,
+      "sim_time_ns": 152960.0,
+      "real_time_s": 3.734893798828125,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "long_write_burst_with_random_host_gaps",
       "status": "failed",
-      "sim_time_ns": 158020.0,
-      "real_time_s": 2.74493670463562,
+      "sim_time_ns": 176340.0,
+      "real_time_s": 4.533053874969482,
       "error_type": "AssertionError",
-      "error_message": "rep 0 n 33"
+      "error_message": "device-model violations:\n  tCK @ 10318844.6 ns: half period 9.0 ns\n  tCK @ 10318864.6 ns: half period 9.0 ns\n  tCK @ 10318884.6 ns: half period 9.0 ns\n  tCK @ 10318904.6 ns: half period 9.0 ns\n  tCK @ 10318924.6 ns: half period 9.0 ns\n  tCK @ 10318944.6 ns: half period 9.0 ns\n  tCK @ 10318964.6 ns: half period 9.0 ns\n  tCK @ 10318984.6 ns: half period 9.0 ns\n  tCK @ 10319004.6 ns: half period 9.0 ns\n  tCK @ 10319024.6 ns: half period 9.0 ns\n  tCK @ 10319044.6 ns: half period 9.0 ns\n  tCK @ 10319064.6 ns: half period 9.0 ns\n  tCK @ 10319084.6 ns: half period 9.0 ns\n  tCK @ 10319104.6 ns: half period 9.0 ns\n  tCK @ 10319124.6 ns: half period 9.0 ns\n  tCK @ 10319144.6 ns: half period 9.0 ns\n  tCK @ 10319164.6 ns: half period 9.0 ns\n  tCK @ 10319184.6 ns: half period 9.0 ns\n  tCK @ 10319204.6 ns: half period 9.0 ns\n  tCK @ 10319224.6 ns: half period 9.0 ns\n  tCK @ 10319244.6 ns: half period 9.0 ns\n  tCK @ 10319264.6 ns: half period 9.0 ns\n  tCK @ 10319284.6 ns: half period 9.0 ns\n  tCK @ 10319664.6 ns: half period 9.0 ns\n  tCK @ 10319684.6 ns: half period 9.0 ns\n  tCK @ 10319704.6 ns: half period 9.0 ns\n  tCK @ 10319724.6 ns: half period 9.0 ns\n  tCK @ 10319744.6 ns: half period 9.0 ns\n  tCK @ 10319764.6 ns: half period 9.0 ns\n  tCK @ 10319784.6 ns: half period 9.0 ns\n  tCK @ 10319804.6 ns: half period 9.0 ns\n  tCK @ 10319824.6 ns: half period 9.0 ns\n  tCK @ 10319844.6 ns: half period 9.0 ns\n  tCK @ 10319864.6 ns: half period 9.0 ns\n  tCK @ 10320064.6 ns: half period 9.0 ns\n  tCK @ 10320084.6 ns: half period 9.0 ns\n  tCK @ 10320104.6 ns: half period 9.0 ns\n  tCK @ 10320124.6 ns: half period 9.0 ns\n  tCK @ 10320144.6 ns: half period 9.0 ns\n  tCK @ 10320164.6 ns: half period 9.0 ns\n  tCK @ 10320184.6 ns: half period 9.0 ns\n  tCK @ 10320204.6 ns: half period 9.0 ns\n  tCK @ 10320224.6 ns: half period 9.0 ns\n  tCK @ 10320244.6 ns: half period 9.0 ns\n  tCK @ 10320264.6 ns: half period 9.0 ns\n  tCK @ 10320284.6 ns: half period 9.0 ns\n  tCK @ 10320304.6 ns: half period 9.0 ns\n  tCK @ 10320504.6 ns: half period 9.0 ns\n  tCK @ 10320524.6 ns: half period 9.0 ns\n  tCK @ 10320544.6 ns: half period 9.0 ns\n  tCK @ 10320564.6 ns: half period 9.0 ns\n  tCK @ 10320584.6 ns: half period 9.0 ns\n  tCK @ 10320604.6 ns: half period 9.0 ns\n  tCK @ 10320624.6 ns: half period 9.0 ns\n  tCK @ 10320644.6 ns: half period 9.0 ns\n  tCK @ 10320664.6 ns: half period 9.0 ns\n  tCK @ 10320684.6 ns: half period 9.0 ns\n  tCK @ 10320704.6 ns: half period 9.0 ns\n  tCK @ 10320724.6 ns: half period 9.0 ns\n  tCK @ 10320744.6 ns: half period 9.0 ns\n  tCK @ 10320764.6 ns: half period 9.0 ns\n  tCK @ 10320784.6 ns: half period 9.0 ns\n  tCK @ 10320804.6 ns: half period 9.0 ns\n  tCK @ 10320824.6 ns: half period 9.0 ns\n  tCK @ 10321204.6 ns: half period 9.0 ns\n  tCK @ 10321224.6 ns: half period 9.0 ns\n  tCK @ 10321244.6 ns: half period 9.0 ns\n  tCK @ 10321264.6 ns: half period 9.0 ns\n  tCK @ 10321284.6 ns: half period 9.0 ns\n  tCK @ 10321304.6 ns: half period 9.0 ns\n  tCK @ 10321324.6 ns: half period 9.0 ns\n  tCK @ 10321344.6 ns: half period 9.0 ns\n  tCK @ 10321364.6 ns: half period 9.0 ns\n  tCK @ 10321384.6 ns: half period 9.0 ns\n  tCK @ 10321404.6 ns: half period 9.0 ns\n  tCK @ 10321604.6 ns: half period 9.0 ns\n  tCK @ 10321624.6 ns: half period 9.0 ns\n  tCK @ 10321644.6 ns: half period 9.0 ns\n  tCK @ 10321664.6 ns: half period 9.0 ns\n  tCK @ 10321684.6 ns: half period 9.0 ns\n  tCK @ 10321704.6 ns: half period 9.0 ns\n  tCK @ 10321724.6 ns: half period 9.0 ns\n  tCK @ 10321744.6 ns: half period 9.0 ns\n  tCK @ 10321764.6 ns: half period 9.0 ns\n  tCK @ 10321784.6 ns: half period 9.0 ns\n  tCK @ 10321804.6 ns: half period 9.0 ns\n  tCK @ 10322004.6 ns: half period 9.0 ns\n  tCK @ 10322024.6 ns: half period 9.0 ns\n  tCK @ 10322044.6 ns: half period 9.0 ns\n  tCK @ 10322064.6 ns: half period 9.0 ns\n  tCK @ 10322084.6 ns: half period 9.0 ns\n  tCK @ 10322104.6 ns: half period 9.0 ns\n  tCK @ 10322124.6 ns: half period 9.0 ns\n  tCK @ 10322144.6 ns: half period 9.0 ns\n  tCK @ 10322164.6 ns: half period 9.0 ns\n  tCK @ 10322184.6 ns: half period 9.0 ns\n  tCK @ 10322204.6 ns: half period 9.0 ns\n  tCK @ 10322224.6 ns: half period 9.0 ns\n  tCK @ 10322244.6 ns: half period 9.0 ns\n  tCK @ 10322264.6 ns: half period 9.0 ns\n  tCK @ 10322284.6 ns: half period 9.0 ns\n  tCK @ 10322664.6 ns: half period 9.0 ns\n  tCK @ 10322684.6 ns: half period 9.0 ns\n  tCK @ 10322704.6 ns: half period 9.0 ns\n  tCK @ 10322724.6 ns: half period 9.0 ns\n  tCK @ 10322744.6 ns: half period 9.0 ns\n  tCK @ 10322764.6 ns: half period 9.0 ns\n  tCK @ 10322784.6 ns: half period 9.0 ns\n  tCK @ 10322804.6 ns: half period 9.0 ns\n  tCK @ 10322824.6 ns: half period 9.0 ns\n  tCK @ 10322844.6 ns: half period 9.0 ns\n  tCK @ 10322864.6 ns: half period 9.0 ns\n  tCK @ 10322884.6 ns: half period 9.0 ns\n  tCK @ 10322904.6 ns: half period 9.0 ns\n  tCK @ 10322924.6 ns: half period 9.0 ns\n  tCK @ 10322944.6 ns: half period 9.0 ns\n  tCK @ 10322964.6 ns: half period 9.0 ns\n  tCK @ 10322984.6 ns: half period 9.0 ns\n  tCK @ 10323004.6 ns: half period 9.0 ns\n  tCK @ 10323024.6 ns: half period 9.0 ns\n  tCK @ 10323404.6 ns: half period 9.0 ns\n  tCK @ 10323424.6 ns: half period 9.0 ns\n  tCK @ 10323444.6 ns: half period 9.0 ns\n  tCK @ 10323464.6 ns: half period 9.0 ns\n  tCK @ 10323484.6 ns: half period 9.0 ns\n  tCK @ 10323504.6 ns: half period 9.0 ns\n  tCK @ 10323524.6 ns: half period 9.0 ns\n  tCK @ 10323544.6 ns: half period 9.0 ns\n  tCK @ 10323564.6 ns: half period 9.0 ns\n  tCK @ 10323764.6 ns: half period 9.0 ns\n  tCK @ 10323784.6 ns: half period 9.0 ns\n  tCK @ 10323804.6 ns: half period 9.0 ns\n  tCK @ 10323824.6 ns: half period 9.0 ns\n  tCK @ 10323844.6 ns: half period 9.0 ns\n  tCK @ 10323864.6 ns: half period 9.0 ns\n  tCK @ 10323884.6 ns: half period 9.0 ns\n  tCK @ 10323904.6 ns: half period 9.0 ns\n  tCK @ 10323924.6 ns: half period 9.0 ns\n  tCK @ 10323944.6 ns: half period 9.0 ns\n  tCK @ 10323964.6 ns: half period 9.0 ns\n  tCK @ 10323984.6 ns: half period 9.0 ns\n  tCK @ 10324004.6 ns: half period 9.0 ns\n  tCK @ 10324204.6 ns: half period 9.0 ns\n  tCK @ 10324224.6 ns: half period 9.0 ns\n  tCK @ 10324244.6 ns: half period 9.0 ns\n  tCK @ 10324264.6 ns: half period 9.0 ns\n  tCK @ 10324284.6 ns: half period 9.0 ns\n  tCK @ 10324304.6 ns: half period 9.0 ns\n  tCK @ 10324324.6 ns: half period 9.0 ns\n  tCK @ 10324344.6 ns: half period 9.0 ns\n  tCK @ 10324364.6 ns: half period 9.0 ns\n  tCK @ 10324384.6 ns: half period 9.0 ns\n  tCK @ 10324404.6 ns: half period 9.0 ns\n  tCK @ 10324424.6 ns: half period 9.0 ns\n  tCK @ 10324444.6 ns: half period 9.0 ns\n  tCK @ 10324464.6 ns: half period 9.0 ns\n  tCK @ 10324484.6 ns: half period 9.0 ns\n  tCK @ 10324864.6 ns: half period 9.0 ns\n  tCK @ 10324884.6 ns: half period 9.0 ns\n  tCK @ 10324904.6 ns: half period 9.0 ns\n  tCK @ 10324924.6 ns: half period 9.0 ns\n  tCK @ 10324944.6 ns: half period 9.0 ns\n  tCK @ 10324964.6 ns: half period 9.0 ns\n  tCK @ 10324984.6 ns: half period 9.0 ns\n  tCK @ 10325004.6 ns: half period 9.0 ns\n  tCK @ 10325024.6 ns: half period 9.0 ns\n  tCK @ 10325224.6 ns: half period 9.0 ns\n  tCK @ 10325244.6 ns: half period 9.0 ns\n  tCK @ 10325264.6 ns: half period 9.0 ns\n  tCK @ 10325284.6 ns: half period 9.0 ns\n  tCK @ 10325304.6 ns: half period 9.0 ns\n  tCK @ 10325324.6 ns: half period 9.0 ns\n  tCK @ 10325344.6 ns: half period 9.0 ns\n  tCK @ 10325364.6 ns: half period 9.0 ns\n  tCK @ 10325384.6 ns: half period 9.0 ns\n  tCK @ 10325404.6 ns: half period 9.0 ns\n  tCK @ 10325424.6 ns: half period 9.0 ns\n  tCK @ 10325444.6 ns: half period 9.0 ns\n  tCK @ 10325464.6 ns: half period 9.0 ns\n  tCK @ 10325844.6 ns: half period 9.0 ns\n  tCK @ 10325864.6 ns: half period 9.0 ns\n  tCK @ 10325884.6 ns: half period 9.0 ns\n  tCK @ 10325904.6 ns: half period 9.0 ns\n  tCK @ 10325924.6 ns: half period 9.0 ns\n  tCK @ 10325944.6 ns: half period 9.0 ns\n  tCK @ 10325964.6 ns: half period 9.0 ns\n  tCK @ 10325984.6 ns: half period 9.0 ns\n  tCK @ 10326004.6 ns: half period 9.0 ns\n  tCK @ 10326024.6 ns: half period 9.0 ns\n  tCK @ 10326044.6 ns: half period 9.0 ns\n  tCK @ 10326064.6 ns: half period 9.0 ns\n  tCK @ 10326084.6 ns: half period 9.0 ns\n  tCK @ 10326104.6 ns: half period 9.0 ns\n  tCK @ 10326124.6 ns: half period 9.0 ns\n  tCK @ 10326144.6 ns: half period 9.0 ns\n  tCK @ 10326164.6 ns: half period 9.0 ns\n  tCK @ 10326184.6 ns: half period 9.0 ns\n  tCK @ 10326204.6 ns: half period 9.0 ns\n  tCK @ 10326404.6 ns: half period 9.0 ns\n  tCK @ 10326424.6 ns: half period 9.0 ns\n  tCK @ 10326444.6 ns: half period 9.0 ns\n  tCK @ 10326464.6 ns: half period 9.0 ns\n  tCK @ 10326484.6 ns: half period 9.0 ns\n  tCK @ 10326504.6 ns: half period 9.0 ns\n  tCK @ 10326524.6 ns: half period 9.0 ns\n  tCK @ 10326544.6 ns: half period 9.0 ns\n  tCK @ 10326564.6 ns: half period 9.0 ns\n  tCK @ 10326584.6 ns: half period 9.0 ns\n  tCK @ 10326604.6 ns: half period 9.0 ns\n  tCK @ 10326624.6 ns: half period 9.0 ns\n  tCK @ 10326644.6 ns: half period 9.0 ns\n  tCK @ 10326664.6 ns: half period 9.0 ns\n  tCK @ 10326684.6 ns: half period 9.0 ns\n  tCK @ 10326704.6 ns: half period 9.0 ns\n  tCK @ 10326724.6 ns: half period 9.0 ns\n  tCK @ 10326744.6 ns: half period 9.0 ns\n  tCK @ 10326764.6 ns: half period 9.0 ns\n  tCK @ 10326784.6 ns: half period 9.0 ns\n  tCK @ 10326804.6 ns: half period 9.0 ns\n  tCK @ 10326824.6 ns: half period 9.0 ns\n  tCK @ 10326844.6 ns: half period 9.0 ns\n  tCK @ 10327224.6 ns: half period 9.0 ns\n  tCK @ 10327244.6 ns: half period 9.0 ns\n  tCK @ 10327264.6 ns: half period 9.0 ns\n  tCK @ 10327284.6 ns: half period 9.0 ns\n  tCK @ 10327304.6 ns: half period 9.0 ns\n  tCK @ 10327324.6 ns: half period 9.0 ns\n  tCK @ 10327344.6 ns: half period 9.0 ns\n  tCK @ 10327364.6 ns: half period 9.0 ns\n  tCK @ 10327384.6 ns: half period 9.0 ns\n  tCK @ 10327584.6 ns: half period 9.0 ns\n  tCK @ 10327604.6 ns: half period 9.0 ns\n  tCK @ 10327624.6 ns: half period 9.0 ns\n  tCK @ 10327644.6 ns: half period 9.0 ns\n  tCK @ 10327664.6 ns: half period 9.0 ns\n  tCK @ 10327684.6 ns: half period 9.0 ns\n  tCK @ 10327704.6 ns: half period 9.0 ns\n  tCK @ 10327724.6 ns: half period 9.0 ns\n  tCK @ 10327744.6 ns: half period 9.0 ns\n  tCK @ 10327764.6 ns: half period 9.0 ns\n  tCK @ 10327784.6 ns: half period 9.0 ns\n  tCK @ 10327804.6 ns: half period 9.0 ns\n  tCK @ 10327824.6 ns: half period 9.0 ns\n  tCK @ 10327844.6 ns: half period 9.0 ns\n  tCK @ 10327864.6 ns: half period 9.0 ns\n  tCK @ 10327884.6 ns: half period 9.0 ns\n  tCK @ 10327904.6 ns: half period 9.0 ns\n  tCK @ 10327924.6 ns: half period 9.0 ns\n  tCK @ 10327944.6 ns: half period 9.0 ns\n  tCK @ 10327964.6 ns: half period 9.0 ns\n  tCK @ 10327984.6 ns: half period 9.0 ns\n  tCK @ 10328004.6 ns: half period 9.0 ns\n  tCK @ 10328024.6 ns: half period 9.0 ns\n  tCK @ 10328044.6 ns: half period 9.0 ns\n  tCK @ 10328064.6 ns: half period 9.0 ns\n  tCK @ 10328084.6 ns: half period 9.0 ns\n  tCK @ 10328104.6 ns: half period 9.0 ns\n  tCK @ 10328124.6 ns: half period 9.0 ns\n  tCK @ 10328144.6 ns: half period 9.0 ns\n  tCK @ 10328164.6 ns: half period 9.0 ns\n  tCK @ 10328184.6 ns: half period 9.0 ns\n  tCK @ 10328204.6 ns: half period 9.0 ns\n  tCK @ 10328224.6 ns: half period 9.0 ns\n  tCK @ 10328244.6 ns: half period 9.0 ns\n  tCK @ 10328264.6 ns: half period 9.0 ns\n  tCK @ 10328464.6 ns: half period 9.0 ns\n  tCK @ 10328484.6 ns: half period 9.0 ns\n  tCK @ 10328504.6 ns: half period 9.0 ns\n  tCK @ 10328524.6 ns: half period 9.0 ns\n  tCK @ 10328544.6 ns: half period 9.0 ns\n  tCK @ 10328564.6 ns: half period 9.0 ns\n  tCK @ 10328584.6 ns: half period 9.0 ns\n  tCK @ 10328604.6 ns: half period 9.0 ns\n  tCK @ 10328624.6 ns: half period 9.0 ns\n  tCK @ 10328844.6 ns: half period 9.0 ns\n  tCK @ 10328864.6 ns: half period 9.0 ns\n  tCK @ 10328884.6 ns: half period 9.0 ns\n  tCK @ 10328904.6 ns: half period 9.0 ns\n  tCK @ 10328924.6 ns: half period 9.0 ns\n  tCK @ 10328944.6 ns: half period 9.0 ns\n  tCK @ 10328964.6 ns: half period 9.0 ns\n  tCK @ 10328984.6 ns: half period 9.0 ns\n  tCK @ 10329004.6 ns: half period 9.0 ns\n  tCK @ 10329204.6 ns: half period 9.0 ns\n  tCK @ 10329224.6 ns: half period 9.0 ns\n  tCK @ 10329244.6 ns: half period 9.0 ns\n  tCK @ 10329264.6 ns: half period 9.0 ns\n  tCK @ 10329284.6 ns: half period 9.0 ns\n  tCK @ 10329304.6 ns: half period 9.0 ns\n  tCK @ 10329324.6 ns: half period 9.0 ns\n  tCK @ 10329344.6 ns: half period 9.0 ns\n  tCK @ 10329364.6 ns: half period 9.0 ns\n  tCK @ 10329384.6 ns: half period 9.0 ns\n  tCK @ 10329404.6 ns: half period 9.0 ns\n  tCK @ 10329424.6 ns: half period 9.0 ns\n  tCK @ 10329444.6 ns: half period 9.0 ns\n  tCK @ 10329824.6 ns: half period 9.0 ns\n  tCK @ 10329844.6 ns: half period 9.0 ns\n  tCK @ 10329864.6 ns: half period 9.0 ns\n  tCK @ 10329884.6 ns: half period 9.0 ns\n  tCK @ 10329904.6 ns: half period 9.0 ns\n  tCK @ 10329924.6 ns: half period 9.0 ns\n  tCK @ 10329944.6 ns: half period 9.0 ns\n  tCK @ 10329964.6 ns: half period 9.0 ns\n  tCK @ 10329984.6 ns: half period 9.0 ns\n  tCK @ 10330184.6 ns: half period 9.0 ns\n  tCK @ 10330204.6 ns: half period 9.0 ns\n  tCK @ 10330224.6 ns: half period 9.0 ns\n  tCK @ 10330244.6 ns: half period 9.0 ns\n  tCK @ 10330264.6 ns: half period 9.0 ns\n  tCK @ 10330284.6 ns: half period 9.0 ns\n  tCK @ 10330304.6 ns: half period 9.0 ns\n  tCK @ 10330324.6 ns: half period 9.0 ns\n  tCK @ 10330344.6 ns: half period 9.0 ns\n  tCK @ 10330364.6 ns: half period 9.0 ns\n  tCK @ 10330384.6 ns: half period 9.0 ns\n  tCK @ 10330404.6 ns: half period 9.0 ns\n  tCK @ 10330424.6 ns: half period 9.0 ns\n  tCK @ 10330804.6 ns: half period 9.0 ns\n  tCK @ 10330824.6 ns: half period 9.0 ns\n  tCK @ 10330844.6 ns: half period 9.0 ns\n  tCK @ 10330864.6 ns: half period 9.0 ns\n  tCK @ 10330884.6 ns: half period 9.0 ns\n  tCK @ 10330904.6 ns: half period 9.0 ns\n  tCK @ 10330924.6 ns: half period 9.0 ns\n  tCK @ 10330944.6 ns: half period 9.0 ns\n  tCK @ 10330964.6 ns: half period 9.0 ns\n  tCK @ 10330984.6 ns: half period 9.0 ns\n  tCK @ 10331004.6 ns: half period 9.0 ns\n  tCK @ 10331204.6 ns: half period 9.0 ns\n  tCK @ 10331224.6 ns: half period 9.0 ns\n  tCK @ 10331244.6 ns: half period 9.0 ns\n  tCK @ 10331264.6 ns: half period 9.0 ns\n  tCK @ 10331284.6 ns: half period 9.0 ns\n  tCK @ 10331304.6 ns: half period 9.0 ns\n  tCK @ 10331324.6 ns: half period 9.0 ns\n  tCK @ 10331344.6 ns: half period 9.0 ns\n  tCK @ 10331364.6 ns: half period 9.0 ns\n  tCK @ 10331564.6 ns: half period 9.0 ns\n  tCK @ 10331584.6 ns: half period 9.0 ns\n  tCK @ 10331604.6 ns: half period 9.0 ns\n  tCK @ 10331624.6 ns: half period 9.0 ns\n  tCK @ 10331644.6 ns: half period 9.0 ns\n  tCK @ 10331664.6 ns: half period 9.0 ns\n  tCK @ 10331684.6 ns: half period 9.0 ns\n  tCK @ 10331704.6 ns: half period 9.0 ns\n  tCK @ 10331724.6 ns: half period 9.0 ns\n  tCK @ 10331744.6 ns: half period 9.0 ns\n  tCK @ 10331764.6 ns: half period 9.0 ns\n  tCK @ 10331784.6 ns: half period 9.0 ns\n  tCK @ 10331804.6 ns: half period 9.0 ns\n  tCK @ 10332184.6 ns: half period 9.0 ns\n  tCK @ 10332204.6 ns: half period 9.0 ns\n  tCK @ 10332224.6 ns: half period 9.0 ns\n  tCK @ 10332244.6 ns: half period 9.0 ns\n  tCK @ 10332264.6 ns: half period 9.0 ns\n  tCK @ 10332284.6 ns: half period 9.0 ns\n  tCK @ 10332304.6 ns: half period 9.0 ns\n  tCK @ 10332324.6 ns: half period 9.0 ns\n  tCK @ 10332344.6 ns: half period 9.0 ns\n  tCK @ 10332364.6 ns: half period 9.0 ns\n  tCK @ 10332384.6 ns: half period 9.0 ns\n  tCK @ 10332404.6 ns: half period 9.0 ns\n  tCK @ 10332424.6 ns: half period 9.0 ns\n  tCK @ 10332444.6 ns: half period 9.0 ns\n  tCK @ 10332464.6 ns: half period 9.0 ns\n  tCK @ 10332664.6 ns: half period 9.0 ns\n  tCK @ 10332684.6 ns: half period 9.0 ns\n  tCK @ 10332704.6 ns: half period 9.0 ns\n  tCK @ 10332724.6 ns: half period 9.0 ns\n  tCK @ 10332744.6 ns: half period 9.0 ns\n  tCK @ 10332764.6 ns: half period 9.0 ns\n  tCK @ 10332784.6 ns: half period 9.0 ns\n  tCK @ 10332804.6 ns: half period 9.0 ns\n  tCK @ 10332824.6 ns: half period 9.0 ns\n  tCK @ 10332844.6 ns: half period 9.0 ns\n  tCK @ 10332864.6 ns: half period 9.0 ns\n  tCK @ 10332884.6 ns: half period 9.0 ns\n  tCK @ 10332904.6 ns: half period 9.0 ns\n  tCK @ 10333104.6 ns: half period 9.0 ns\n  tCK @ 10333124.6 ns: half period 9.0 ns\n  tCK @ 10333144.6 ns: half period 9.0 ns\n  tCK @ 10333164.6 ns: half period 9.0 ns\n  tCK @ 10333184.6 ns: half period 9.0 ns\n  tCK @ 10333204.6 ns: half period 9.0 ns\n  tCK @ 10333224.6 ns: half period 9.0 ns\n  tCK @ 10333244.6 ns: half period 9.0 ns\n  tCK @ 10333264.6 ns: half period 9.0 ns\n  tCK @ 10333284.6 ns: half period 9.0 ns\n  tCK @ 10333304.6 ns: half period 9.0 ns\n  tCK @ 10333324.6 ns: half period 9.0 ns\n  tCK @ 10333344.6 ns: half period 9.0 ns\n  tCK @ 10333364.6 ns: half period 9.0 ns\n  tCK @ 10333384.6 ns: half period 9.0 ns\n  tCK @ 10333404.6 ns: half period 9.0 ns\n  tCK @ 10333424.6 ns: half period 9.0 ns\n  tCK @ 10333444.6 ns: half period 9.0 ns\n  tCK @ 10333464.6 ns: half period 9.0 ns\n  tCK @ 10333484.6 ns: half period 9.0 ns\n  tCK @ 10333504.6 ns: half period 9.0 ns\n  tCK @ 10333704.6 ns: half period 9.0 ns\n  tCK @ 10333724.6 ns: half period 9.0 ns\n  tCK @ 10333744.6 ns: half period 9.0 ns\n  tCK @ 10333764.6 ns: half period 9.0 ns\n  tCK @ 10333784.6 ns: half period 9.0 ns\n  tCK @ 10333804.6 ns: half period 9.0 ns\n  tCK @ 10333824.6 ns: half period 9.0 ns\n  tCK @ 10333844.6 ns: half period 9.0 ns\n  tCK @ 10333864.6 ns: half period 9.0 ns\n  tCK @ 10333884.6 ns: half period 9.0 ns\n  tCK @ 10333904.6 ns: half period 9.0 ns\n  tCK @ 10333924.6 ns: half period 9.0 ns\n  tCK @ 10333944.6 ns: half period 9.0 ns\n  tCK @ 10333964.6 ns: half period 9.0 ns\n  tCK @ 10333984.6 ns: half period 9.0 ns\n  tCK @ 10334004.6 ns: half period 9.0 ns\n  tCK @ 10334024.6 ns: half period 9.0 ns\n  tCK @ 10334044.6 ns: half period 9.0 ns\n  tCK @ 10334064.6 ns: half period 9.0 ns\n  tCK @ 10334084.6 ns: half period 9.0 ns\n  tCK @ 10334104.6 ns: half period 9.0 ns\n  tCK @ 10334304.6 ns: half period 9.0 ns\n  tCK @ 10334324.6 ns: half period 9.0 ns\n  tCK @ 10334344.6 ns: half period 9.0 ns\n  tCK @ 10334364.6 ns: half period 9.0 ns\n  tCK @ 10334384.6 ns: half period 9.0 ns\n  tCK @ 10334404.6 ns: half period 9.0 ns\n  tCK @ 10334424.6 ns: half period 9.0 ns\n  tCK @ 10334444.6 ns: half period 9.0 ns\n  tCK @ 10334464.6 ns: half period 9.0 ns\n  tCK @ 10334664.6 ns: half period 9.0 ns\n  tCK @ 10334684.6 ns: half period 9.0 ns\n  tCK @ 10334704.6 ns: half period 9.0 ns\n  tCK @ 10334724.6 ns: half period 9.0 ns\n  tCK @ 10334744.6 ns: half period 9.0 ns\n  tCK @ 10334764.6 ns: half period 9.0 ns\n  tCK @ 10334784.6 ns: half period 9.0 ns\n  tCK @ 10334804.6 ns: half period 9.0 ns\n  tCK @ 10334824.6 ns: half period 9.0 ns\n  tCK @ 10335024.6 ns: half period 9.0 ns\n  tCK @ 10335044.6 ns: half period 9.0 ns\n  tCK @ 10335064.6 ns: half period 9.0 ns\n  tCK @ 10335084.6 ns: half period 9.0 ns\n  tCK @ 10335104.6 ns: half period 9.0 ns\n  tCK @ 10335124.6 ns: half period 9.0 ns\n  tCK @ 10335144.6 ns: half period 9.0 ns\n  tCK @ 10335164.6 ns: half period 9.0 ns\n  tCK @ 10335184.6 ns: half period 9.0 ns\n  tCK @ 10335204.6 ns: half period 9.0 ns\n  tCK @ 10335224.6 ns: half period 9.0 ns\n  tCK @ 10335424.6 ns: half period 9.0 ns\n  tCK @ 10335444.6 ns: half period 9.0 ns\n  tCK @ 10335464.6 ns: half period 9.0 ns\n  tCK @ 10335484.6 ns: half period 9.0 ns\n  tCK @ 10335504.6 ns: half period 9.0 ns\n  tCK @ 10335524.6 ns: half period 9.0 ns\n  tCK @ 10335544.6 ns: half period 9.0 ns\n  tCK @ 10335564.6 ns: half period 9.0 ns\n  tCK @ 10335584.6 ns: half period 9.0 ns\n  tCK @ 10335784.6 ns: half period 9.0 ns\n  tCK @ 10335804.6 ns: half period 9.0 ns\n  tCK @ 10335824.6 ns: half period 9.0 ns\n  tCK @ 10335844.6 ns: half period 9.0 ns\n  tCK @ 10335864.6 ns: half period 9.0 ns\n  tCK @ 10335884.6 ns: half period 9.0 ns\n  tCK @ 10335904.6 ns: half period 9.0 ns\n  tCK @ 10335924.6 ns: half period 9.0 ns\n  tCK @ 10335944.6 ns: half period 9.0 ns\n  tCK @ 10336144.6 ns: half period 9.0 ns\n  tCK @ 10336164.6 ns: half period 9.0 ns\n  tCK @ 10336184.6 ns: half period 9.0 ns\n  tCK @ 10336204.6 ns: half period 9.0 ns\n  tCK @ 10336224.6 ns: half period 9.0 ns\n  tCK @ 10336244.6 ns: half period 9.0 ns\n  tCK @ 10336264.6 ns: half period 9.0 ns\n  tCK @ 10336284.6 ns: half period 9.0 ns\n  tCK @ 10336304.6 ns: half period 9.0 ns\n  tCK @ 10336324.6 ns: half period 9.0 ns\n  tCK @ 10336344.6 ns: half period 9.0 ns\n  tCK @ 10336364.6 ns: half period 9.0 ns\n  tCK @ 10336384.6 ns: half period 9.0 ns\n  tCK @ 10336404.6 ns: half period 9.0 ns\n  tCK @ 10336424.6 ns: half period 9.0 ns\n  tCK @ 10336444.6 ns: half period 9.0 ns\n  tCK @ 10336464.6 ns: half period 9.0 ns\n  tCK @ 10336664.6 ns: half period 9.0 ns\n  tCK @ 10336684.6 ns: half period 9.0 ns\n  tCK @ 10336704.6 ns: half period 9.0 ns\n  tCK @ 10336724.6 ns: half period 9.0 ns\n  tCK @ 10336744.6 ns: half period 9.0 ns\n  tCK @ 10336764.6 ns: half period 9.0 ns\n  tCK @ 10336784.6 ns: half period 9.0 ns\n  tCK @ 10336804.6 ns: half period 9.0 ns\n  tCK @ 10336824.6 ns: half period 9.0 ns\n  tCK @ 10336844.6 ns: half period 9.0 ns\n  tCK @ 10336864.6 ns: half period 9.0 ns\n  tCK @ 10336884.6 ns: half period 9.0 ns\n  tCK @ 10336904.6 ns: half period 9.0 ns\n  tCK @ 10336924.6 ns: half period 9.0 ns\n  tCK @ 10336944.6 ns: half period 9.0 ns\n  tCK @ 10336964.6 ns: half period 9.0 ns\n  tCK @ 10336984.6 ns: half period 9.0 ns\n  tCK @ 10337004.6 ns: half period 9.0 ns\n  tCK @ 10337024.6 ns: half period 9.0 ns\n  tCK @ 10337044.6 ns: half period 9.0 ns\n  tCK @ 10337064.6 ns: half period 9.0 ns\n  tCK @ 10337264.6 ns: half period 9.0 ns\n  tCK @ 10337284.6 ns: half period 9.0 ns\n  tCK @ 10337304.6 ns: half period 9.0 ns\n  tCK @ 10337324.6 ns: half period 9.0 ns\n  tCK @ 10337344.6 ns: half period 9.0 ns\n  tCK @ 10337364.6 ns: half period 9.0 ns\n  tCK @ 10337384.6 ns: half period 9.0 ns\n  tCK @ 10337404.6 ns: half period 9.0 ns\n  tCK @ 10337424.6 ns: half period 9.0 ns\n  tCK @ 10337444.6 ns: half period 9.0 ns\n  tCK @ 10337464.6 ns: half period 9.0 ns\n  tCK @ 10337844.6 ns: half period 9.0 ns\n  tCK @ 10337864.6 ns: half period 9.0 ns\n  tCK @ 10337884.6 ns: half period 9.0 ns\n  tCK @ 10337904.6 ns: half period 9.0 ns\n  tCK @ 10337924.6 ns: half period 9.0 ns\n  tCK @ 10337944.6 ns: half period 9.0 ns\n  tCK @ 10337964.6 ns: half period 9.0 ns\n  tCK @ 10337984.6 ns: half period 9.0 ns\n  tCK @ 10338004.6 ns: half period 9.0 ns\n  tCK @ 10338024.6 ns: half period 9.0 ns\n  tCK @ 10338044.6 ns: half period 9.0 ns\n  tCK @ 10338244.6 ns: half period 9.0 ns\n  tCK @ 10338264.6 ns: half period 9.0 ns\n  tCK @ 10338284.6 ns: half period 9.0 ns\n  tCK @ 10338304.6 ns: half period 9.0 ns\n  tCK @ 10338324.6 ns: half period 9.0 ns\n  tCK @ 10338344.6 ns: half period 9.0 ns\n  tCK @ 10338364.6 ns: half period 9.0 ns\n  tCK @ 10338384.6 ns: half period 9.0 ns\n  tCK @ 10338404.6 ns: half period 9.0 ns\n  tCK @ 10338424.6 ns: half period 9.0 ns\n  tCK @ 10338444.6 ns: half period 9.0 ns\n  tCK @ 10338464.6 ns: half period 9.0 ns\n  tCK @ 10338484.6 ns: half period 9.0 ns\n  tCK @ 10338864.6 ns: half period 9.0 ns\n  tCK @ 10338884.6 ns: half period 9.0 ns\n  tCK @ 10338904.6 ns: half period 9.0 ns\n  tCK @ 10338924.6 ns: half period 9.0 ns\n  tCK @ 10338944.6 ns: half period 9.0 ns\n  tCK @ 10338964.6 ns: half period 9.0 ns\n  tCK @ 10338984.6 ns: half period 9.0 ns\n  tCK @ 10339004.6 ns: half period 9.0 ns\n  tCK @ 10339024.6 ns: half period 9.0 ns\n  tCK @ 10339224.6 ns: half period 9.0 ns\n  tCK @ 10339244.6 ns: half period 9.0 ns\n  tCK @ 10339264.6 ns: half period 9.0 ns\n  tCK @ 10339284.6 ns: half period 9.0 ns\n  tCK @ 10339304.6 ns: half period 9.0 ns\n  tCK @ 10339324.6 ns: half period 9.0 ns\n  tCK @ 10339344.6 ns: half period 9.0 ns\n  tCK @ 10339364.6 ns: half period 9.0 ns\n  tCK @ 10339384.6 ns: half period 9.0 ns\n  tCK @ 10339404.6 ns: half period 9.0 ns\n  tCK @ 10339424.6 ns: half period 9.0 ns\n  tCK @ 10339444.6 ns: half period 9.0 ns\n  tCK @ 10339464.6 ns: half period 9.0 ns\n  tCK @ 10339664.6 ns: half period 9.0 ns\n  tCK @ 10339684.6 ns: half period 9.0 ns\n  tCK @ 10339704.6 ns: half period 9.0 ns\n  tCK @ 10339724.6 ns: half period 9.0 ns\n  tCK @ 10339744.6 ns: half period 9.0 ns\n  tCK @ 10339764.6 ns: half period 9.0 ns\n  tCK @ 10339784.6 ns: half period 9.0 ns\n  tCK @ 10339804.6 ns: half period 9.0 ns\n  tCK @ 10339824.6 ns: half period 9.0 ns\n  tCK @ 10339844.6 ns: half period 9.0 ns\n  tCK @ 10339864.6 ns: half period 9.0 ns\n  tCK @ 10339884.6 ns: half period 9.0 ns\n  tCK @ 10339904.6 ns: half period 9.0 ns\n  tCK @ 10339924.6 ns: half period 9.0 ns\n  tCK @ 10339944.6 ns: half period 9.0 ns\n  tCK @ 10339964.6 ns: half period 9.0 ns\n  tCK @ 10339984.6 ns: half period 9.0 ns\n  tCK @ 10340004.6 ns: half period 9.0 ns\n  tCK @ 10340024.6 ns: half period 9.0 ns\n  tCK @ 10340044.6 ns: half period 9.0 ns\n  tCK @ 10340064.6 ns: half period 9.0 ns\n  tCK @ 10340084.6 ns: half period 9.0 ns\n  tCK @ 10340104.6 ns: half period 9.0 ns\n  tCK @ 10340124.6 ns: half period 9.0 ns\n  tCK @ 10340144.6 ns: half period 9.0 ns\n  tCK @ 10340344.6 ns: half period 9.0 ns\n  tCK @ 10340364.6 ns: half period 9.0 ns\n  tCK @ 10340384.6 ns: half period 9.0 ns\n  tCK @ 10340404.6 ns: half period 9.0 ns\n  tCK @ 10340424.6 ns: half period 9.0 ns\n  tCK @ 10340444.6 ns: half period 9.0 ns\n  tCK @ 10340464.6 ns: half period 9.0 ns\n  tCK @ 10340484.6 ns: half period 9.0 ns\n  tCK @ 10340504.6 ns: half period 9.0 ns\n  tCK @ 10340524.6 ns: half period 9.0 ns\n  tCK @ 10340544.6 ns: half period 9.0 ns\n  tCK @ 10340564.6 ns: half period 9.0 ns\n  tCK @ 10340584.6 ns: half period 9.0 ns\n  tCK @ 10340604.6 ns: half period 9.0 ns\n  tCK @ 10340624.6 ns: half period 9.0 ns\n  tCK @ 10340644.6 ns: half period 9.0 ns\n  tCK @ 10340664.6 ns: half period 9.0 ns\n  tCK @ 10340684.6 ns: half period 9.0 ns\n  tCK @ 10340704.6 ns: half period 9.0 ns\n  tCK @ 10340724.6 ns: half period 9.0 ns\n  tCK @ 10340744.6 ns: half period 9.0 ns\n  tCK @ 10340764.6 ns: half period 9.0 ns\n  tCK @ 10340784.6 ns: half period 9.0 ns\n  tCK @ 10340984.6 ns: half period 9.0 ns\n  tCK @ 10341004.6 ns: half period 9.0 ns\n  tCK @ 10341024.6 ns: half period 9.0 ns\n  tCK @ 10341044.6 ns: half period 9.0 ns\n  tCK @ 10341064.6 ns: half period 9.0 ns\n  tCK @ 10341084.6 ns: half period 9.0 ns\n  tCK @ 10341104.6 ns: half period 9.0 ns\n  tCK @ 10341124.6 ns: half period 9.0 ns\n  tCK @ 10341144.6 ns: half period 9.0 ns\n  tCK @ 10341164.6 ns: half period 9.0 ns\n  tCK @ 10341184.6 ns: half period 9.0 ns\n  tCK @ 10341204.6 ns: half period 9.0 ns\n  tCK @ 10341224.6 ns: half period 9.0 ns\n  tCK @ 10341244.6 ns: half period 9.0 ns\n  tCK @ 10341264.6 ns: half period 9.0 ns\n  tCK @ 10341284.6 ns: half period 9.0 ns\n  tCK @ 10341304.6 ns: half period 9.0 ns\n  tCK @ 10341324.6 ns: half period 9.0 ns\n  tCK @ 10341344.6 ns: half period 9.0 ns\n  tCK @ 10341364.6 ns: half period 9.0 ns\n  tCK @ 10341384.6 ns: half period 9.0 ns\n  tCK @ 10341584.6 ns: half period 9.0 ns\n  tCK @ 10341604.6 ns: half period 9.0 ns\n  tCK @ 10341624.6 ns: half period 9.0 ns\n  tCK @ 10341644.6 ns: half period 9.0 ns\n  tCK @ 10341664.6 ns: half period 9.0 ns\n  tCK @ 10341684.6 ns: half period 9.0 ns\n  tCK @ 10341704.6 ns: half period 9.0 ns\n  tCK @ 10341724.6 ns: half period 9.0 ns\n  tCK @ 10341744.6 ns: half period 9.0 ns\n  tCK @ 10341764.6 ns: half period 9.0 ns\n  tCK @ 10341784.6 ns: half period 9.0 ns\n  tCK @ 10341804.6 ns: half period 9.0 ns\n  tCK @ 10341824.6 ns: half period 9.0 ns\n  tCK @ 10342024.6 ns: half period 9.0 ns\n  tCK @ 10342044.6 ns: half period 9.0 ns\n  tCK @ 10342064.6 ns: half period 9.0 ns\n  tCK @ 10342084.6 ns: half period 9.0 ns\n  tCK @ 10342104.6 ns: half period 9.0 ns\n  tCK @ 10342124.6 ns: half period 9.0 ns\n  tCK @ 10342144.6 ns: half period 9.0 ns\n  tCK @ 10342164.6 ns: half period 9.0 ns\n  tCK @ 10342184.6 ns: half period 9.0 ns\n  tCK @ 10342204.6 ns: half period 9.0 ns\n  tCK @ 10342224.6 ns: half period 9.0 ns\n  tCK @ 10342244.6 ns: half period 9.0 ns\n  tCK @ 10342264.6 ns: half period 9.0 ns\n  tCK @ 10342284.6 ns: half period 9.0 ns\n  tCK @ 10342304.6 ns: half period 9.0 ns\n  tCK @ 10342324.6 ns: half period 9.0 ns\n  tCK @ 10342344.6 ns: half period 9.0 ns\n  tCK @ 10342724.6 ns: half period 9.0 ns\n  tCK @ 10342744.6 ns: half period 9.0 ns\n  tCK @ 10342764.6 ns: half period 9.0 ns\n  tCK @ 10342784.6 ns: half period 9.0 ns\n  tCK @ 10342804.6 ns: half period 9.0 ns\n  tCK @ 10342824.6 ns: half period 9.0 ns\n  tCK @ 10342844.6 ns: half period 9.0 ns\n  tCK @ 10342864.6 ns: half period 9.0 ns\n  tCK @ 10342884.6 ns: half period 9.0 ns\n  tCK @ 10343084.6 ns: half period 9.0 ns\n  tCK @ 10343104.6 ns: half period 9.0 ns\n  tCK @ 10343124.6 ns: half period 9.0 ns\n  tCK @ 10343144.6 ns: half period 9.0 ns\n  tCK @ 10343164.6 ns: half period 9.0 ns\n  tCK @ 10343184.6 ns: half period 9.0 ns\n  tCK @ 10343204.6 ns: half period 9.0 ns\n  tCK @ 10343224.6 ns: half period 9.0 ns\n  tCK @ 10343244.6 ns: half period 9.0 ns\n  tCK @ 10343264.6 ns: half period 9.0 ns\n  tCK @ 10343284.6 ns: half period 9.0 ns\n  tCK @ 10343484.6 ns: half period 9.0 ns\n  tCK @ 10343504.6 ns: half period 9.0 ns\n  tCK @ 10343524.6 ns: half period 9.0 ns\n  tCK @ 10343544.6 ns: half period 9.0 ns\n  tCK @ 10343564.6 ns: half period 9.0 ns\n  tCK @ 10343584.6 ns: half period 9.0 ns\n  tCK @ 10343604.6 ns: half period 9.0 ns\n  tCK @ 10343624.6 ns: half period 9.0 ns\n  tCK @ 10343644.6 ns: half period 9.0 ns\n  tCK @ 10343664.6 ns: half period 9.0 ns\n  tCK @ 10343684.6 ns: half period 9.0 ns\n  tCK @ 10343704.6 ns: half period 9.0 ns\n  tCK @ 10343724.6 ns: half period 9.0 ns\n  tCK @ 10343744.6 ns: half period 9.0 ns\n  tCK @ 10343764.6 ns: half period 9.0 ns\n  tCK @ 10343784.6 ns: half period 9.0 ns\n  tCK @ 10343804.6 ns: half period 9.0 ns\n  tCK @ 10343824.6 ns: half period 9.0 ns\n  tCK @ 10343844.6 ns: half period 9.0 ns\n  tCK @ 10343864.6 ns: half period 9.0 ns\n  tCK @ 10343884.6 ns: half period 9.0 ns\n  tCK @ 10344264.6 ns: half period 9.0 ns\n  tCK @ 10344284.6 ns: half period 9.0 ns\n  tCK @ 10344304.6 ns: half period 9.0 ns\n  tCK @ 10344324.6 ns: half period 9.0 ns\n  tCK @ 10344344.6 ns: half period 9.0 ns\n  tCK @ 10344364.6 ns: half period 9.0 ns\n  tCK @ 10344384.6 ns: half period 9.0 ns\n  tCK @ 10344404.6 ns: half period 9.0 ns\n  tCK @ 10344424.6 ns: half period 9.0 ns\n  tCK @ 10344444.6 ns: half period 9.0 ns\n  tCK @ 10344464.6 ns: half period 9.0 ns\n  tCK @ 10344484.6 ns: half period 9.0 ns\n  tCK @ 10344504.6 ns: half period 9.0 ns\n  tCK @ 10344524.6 ns: half period 9.0 ns\n  tCK @ 10344544.6 ns: half period 9.0 ns\n  tCK @ 10344564.6 ns: half period 9.0 ns\n  tCK @ 10344584.6 ns: half period 9.0 ns\n  tCK @ 10344604.6 ns: half period 9.0 ns\n  tCK @ 10344624.6 ns: half period 9.0 ns\n  tCK @ 10344644.6 ns: half period 9.0 ns\n  tCK @ 10344664.6 ns: half period 9.0 ns\n  tCK @ 10344684.6 ns: half period 9.0 ns\n  tCK @ 10344704.6 ns: half period 9.0 ns\n  tCK @ 10344724.6 ns: half period 9.0 ns\n  tCK @ 10344744.6 ns: half period 9.0 ns\n  tCK @ 10344764.6 ns: half period 9.0 ns\n  tCK @ 10344784.6 ns: half period 9.0 ns\n  tCK @ 10344804.6 ns: half period 9.0 ns\n  tCK @ 10344824.6 ns: half period 9.0 ns"
     },
     {
       "name": "long_read_burst_with_random_host_gaps",
       "status": "failed",
-      "sim_time_ns": 168560.0,
-      "real_time_s": 3.2377285957336426,
+      "sim_time_ns": 160300.0,
+      "real_time_s": 5.257155418395996,
       "error_type": "AssertionError",
       "error_message": "burst at 0 n 40"
     },
     {
       "name": "burst_longer_than_cs_low_budget_loses_nothing",
       "status": "failed",
-      "sim_time_ns": 178520.0,
-      "real_time_s": 4.374679088592529,
+      "sim_time_ns": 160720.0,
+      "real_time_s": 5.667953729629517,
       "error_type": "AssertionError",
       "error_message": null
     },
     {
       "name": "non_sequential_beats_start_new_transactions",
       "status": "failed",
-      "sim_time_ns": 151020.0,
-      "real_time_s": 2.4849700927734375,
+      "sim_time_ns": 151220.0,
+      "real_time_s": 4.069985866546631,
       "error_type": "AssertionError",
-      "error_message": null
+      "error_message": "device-model violations:\n  tCK @ 10816184.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816204.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816224.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816244.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816264.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816284.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816304.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816324.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816344.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816544.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816564.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816584.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816604.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816624.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816644.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816664.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816684.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816704.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816904.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816924.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816944.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816964.6 ns: half period 8.900000000372529 ns\n  tCK @ 10816984.6 ns: half period 8.900000000372529 ns\n  tCK @ 10817004.6 ns: half period 8.900000000372529 ns\n  tCK @ 10817024.6 ns: half period 8.900000000372529 ns\n  tCK @ 10817044.6 ns: half period 8.900000000372529 ns\n  tCK @ 10817064.6 ns: half period 8.900000000372529 ns"
     }
   ],
   "coverage": null,
@@ -400,41 +434,41 @@
     "results_xml": {
       "path": "flow/.klt/functional-verification/results_icarus.xml",
       "scope": "repo",
-      "sha256": "sha256:2d6b55467e8004a80a46d9ebe0ca1d7eca2690e18ef25859262476c542a6b3e4"
+      "sha256": "sha256:54a9dd2f52a688cfec6234b61ea26c26c217affbd3d6d3ab5789ef08017effd4"
     },
     "test_log": {
       "path": "flow/.klt/functional-verification/test_icarus.log",
       "scope": "repo",
-      "sha256": "sha256:55840a8ed1ba85f40f8a036eadf8d361a64bbdf69b234091ba860187ee6c18f7"
+      "sha256": "sha256:7bfd05b8a0080f0ac04ae09f76b3a1e98de56d49529ec8856d0120053cb508d9"
     },
     "build_log": {
       "path": "flow/.klt/functional-verification/build_icarus.log",
       "scope": "repo",
       "sha256": "sha256:32d6de3225d3f08f0c91005c16e7243ed9d30ca69a886896b912472a4d51e5fb"
     },
-    "random_seed": 1798213624,
+    "random_seed": 1798577308,
     "source_defines": {},
     "env": {
       "HRBENCH_SAMPLE_NS": "0"
     },
     "initial_state": null,
     "sdf": {
-      "file": "/home/ubuntu/GitHub/sky130-hyperram-ctrl/.loom/worktrees/pr-263/layout/records/hyperram_ctrl.tt_025C_1v80.sdf",
+      "file": "/home/ubuntu/GitHub/sky130-hyperram-ctrl/.loom/worktrees/pr-264/layout/records/hyperram_ctrl.tt_025C_1v80.sdf",
       "corner": "typ",
       "entries": "all",
       "annotated": true,
       "partial": true,
       "dropped": {
         "timingcheck": {
-          "count": 503,
+          "count": 505,
           "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
         },
         "zero_delay_bus_port_source_interconnect": {
-          "count": 208,
+          "count": 209,
           "reason": "Icarus Verilog can fail to insert an intermodpath for an INTERCONNECT entry whose source is a bit-selected top-level input port -- such an entry fails with 'Could not find intermodpath!'. Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same source is left in place and still fails loudly"
         },
         "zero_delay_physical_only_interconnect": {
-          "count": 16,
+          "count": 17,
           "reason": "Icarus Verilog cannot insert an intermodpath for an INTERCONNECT entry that runs from a bit-selected top-level input port onto a pin of a physical-only instance (a router-inserted antenna diode, or a filler/tapcell whose model carries no timing) -- such an entry fails with 'Could not find intermodpath!'. The destination's elaborated model has no specify block and no output pin at all, so there is no modpath the entry could ever annotate and no logic that observes the pin; entries whose every min:typ:max delay value is zero are therefore removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same destination is left in place and still fails loudly"
         }
       },

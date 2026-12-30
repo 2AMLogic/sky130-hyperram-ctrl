@@ -12,8 +12,8 @@
 //
 // Configuration port (cfg_*): 16-bit registers, read combinationally.
 //   0 CTRL    [0] fixed latency, [1] restart power-up interval (self-clearing)
-//   1 LAT     [3:0] initial latency in clocks (clamped to >= 4)
-//   2 TCSM    CS#-low budget in core clocks (row 9)
+//   1 LAT     [4:0] base latency in clocks (effective range 3..16)
+//   2 TCSM    CS#-low budget in core clocks, excluding the three CA clocks
 //   3 PU      power-up interval in core clocks (row 8)
 //   4 CS_HI   [3:0] minimum CS#-high clocks (clamped to >= 4)
 //   5 TAPS    [2:0] read-capture tap, [6:4] CK-shift tap (static in operation)
@@ -29,7 +29,7 @@
 `default_nettype none
 
 module hyperram_ctrl #(
-    parameter [3:0]  LAT_DEFAULT    = 4'd6,
+    parameter [4:0]  LAT_DEFAULT    = 5'd6,
     parameter [15:0] TCSM_DEFAULT   = 16'd22,
     parameter [15:0] PU_DEFAULT     = 16'd7500,
     parameter [3:0]  CS_HI_DEFAULT  = 4'd4,
@@ -66,7 +66,7 @@ module hyperram_ctrl #(
 );
     // ---- configuration registers ------------------------------------------
     reg        cfg_fixed_lat;
-    reg [3:0]  cfg_lat;
+    reg [4:0]  cfg_lat;
     reg [15:0] cfg_tcsm;
     reg [15:0] cfg_pu;
     reg [3:0]  cfg_cs_hi;
@@ -91,7 +91,7 @@ module hyperram_ctrl #(
             if (cfg_we) begin
                 case (cfg_adr)
                     3'd0: begin cfg_fixed_lat <= cfg_wdata[0]; cfg_restart <= cfg_wdata[1]; end
-                    3'd1: cfg_lat    <= cfg_wdata[3:0];
+                    3'd1: cfg_lat    <= cfg_wdata[4:0];
                     3'd2: cfg_tcsm   <= cfg_wdata;
                     3'd3: cfg_pu     <= cfg_wdata;
                     3'd4: cfg_cs_hi  <= cfg_wdata[3:0];
@@ -105,7 +105,7 @@ module hyperram_ctrl #(
     always @(*) begin
         case (cfg_adr)
             3'd0:    cfg_rdata = {15'd0, cfg_fixed_lat};
-            3'd1:    cfg_rdata = {12'd0, cfg_lat};
+            3'd1:    cfg_rdata = {11'd0, cfg_lat};
             3'd2:    cfg_rdata = cfg_tcsm;
             3'd3:    cfg_rdata = cfg_pu;
             3'd4:    cfg_rdata = {12'd0, cfg_cs_hi};
@@ -157,7 +157,7 @@ module hyperram_ctrl #(
     end
 
     // ---- engine, launch stage, capture -------------------------------------
-    wire        rd_flush, rd_pop1, rd_pop2;
+    wire        rd_capture_en, rd_flush, rd_pop1, rd_pop2;
     wire [3:0]  rd_avail;
     wire [15:0] rd_w0, rd_w1;
     wire        cs_n_d, ck_en, dq_oe_d, rwds_oe_d, r0, r1;
@@ -172,7 +172,7 @@ module hyperram_ctrl #(
         .rq_valid(rq_valid), .rq_we(rq_we), .rq_reg(rq_reg), .rq_adr(rq_adr),
         .rq_sel(rq_sel), .rq_dat(rq_dat),
         .rq_take(rq_take), .wr_ack(wr_ack), .rd_ack(rd_ack), .rd_dat(rd_dat),
-        .rd_flush(rd_flush), .rd_pop1(rd_pop1), .rd_pop2(rd_pop2),
+        .rd_capture_en(rd_capture_en), .rd_flush(rd_flush), .rd_pop1(rd_pop1), .rd_pop2(rd_pop2),
         .rd_avail(rd_avail), .rd_w0(rd_w0), .rd_w1(rd_w1), .rwds_in(hb_rwds_i),
         .cs_n_d(cs_n_d), .ck_en(ck_en), .dq_oe_d(dq_oe_d), .rwds_oe_d(rwds_oe_d),
         .b0(b0), .b1(b1), .r0(r0), .r1(r1), .hb_reset_n(hb_reset_n),
@@ -190,7 +190,7 @@ module hyperram_ctrl #(
     hr_rd_capture u_cap (
         .clk(clk), .rst_n(rst_n), .tap_sel(cfg_rd_tap),
         .dq_i(hb_dq_i), .rwds_i(hb_rwds_i),
-        .flush(rd_flush), .pop1(rd_pop1), .pop2(rd_pop2),
+        .capture_en(rd_capture_en), .flush(rd_flush), .pop1(rd_pop1), .pop2(rd_pop2),
         .avail(rd_avail), .w0(rd_w0), .w1(rd_w1)
     );
 endmodule

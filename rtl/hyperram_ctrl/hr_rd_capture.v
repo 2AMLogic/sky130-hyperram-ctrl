@@ -22,6 +22,7 @@ module hr_rd_capture (
     input  wire [2:0]  tap_sel,
     input  wire [7:0]  dq_i,
     input  wire        rwds_i,
+    input  wire        capture_en,
     input  wire        flush,
     input  wire        pop1,
     input  wire        pop2,
@@ -51,12 +52,16 @@ module hr_rd_capture (
         if (!rst_n) begin
             wp <= 4'd0;
             wg <= 4'd0;
-        end else begin
+        end else if (capture_en) begin
             wp <= wp_n;
             wg <= wp_n ^ {1'b0, wp_n[3:1]};
         end
     end
-    always @(negedge rwds_d) mem[wp[2:0]] <= {cap_b0, dq_i};
+    // Once the selected read ends, idle RWDS can still toggle. Freeze the
+    // producer while the core synchronizer and consumer finish draining.
+    always @(negedge rwds_d) begin
+        if (capture_en) mem[wp[2:0]] <= {cap_b0, dq_i};
+    end
 
     // ---- core domain -------------------------------------------------------
     reg [3:0] wg_s1;

@@ -27,14 +27,13 @@ Interface assumptions (public definition, restated so a reviewer can check):
     word address = {CA[44:16], CA[2:0]} (16-bit words).
   * The device drives RWDS during CA: high requests doubled initial latency.
     In fixed-latency mode (CR0[3] = 1) latency is always doubled.
-  * Latency is counted in CK cycles from the FIRST CA clock, CA included (so
-    the minimum is 3 and data starts ``latency - 3`` cycles after CA ends).
-    Doubling doubles the whole count. This is the reading of "clocks from CA
-    to data" in ``spec/device-model-params.md`` that matches the controller
-    (rtl/hyperram_ctrl/hr_cmd_fsm.v); the row is sourced (PR #94: the count
-    is device dependent, no single number exists), but this precise reading
-    is an assumption until #2 lands. Register writes have zero
-    latency; register reads and memory reads/writes use it.
+  * Initial latency starts when CA[23:16] is captured on the second falling
+    CK edge. The final CA word consumes one of those clocks. Register writes
+    transfer data immediately after CA. Register reads and memory accesses
+    use a base count of 3–16 clocks, doubled when RWDS is high during CA.
+    See the “Initial latency count” row in ``spec/device-model-params.md``
+    (§3.2 p. 12 and §5.2, Table 5.3 pp. 18–19). For the first-data edge,
+    #257 follows Rev. *H figures 9.4–9.5 and 9.7–9.8 pending ratification in #2.
   * Read data is edge-aligned with RWDS (RWDS high on the first byte of each
     word). Write data is centre-aligned; RWDS high on a write byte masks it
     (memory space only).
@@ -305,13 +304,14 @@ class HyperRamModel:
         word = (((ca >> 16) & 0x1FFFFFFF) << 3) | (ca & 0x7)
         if not is_read and is_reg:
             latency = 0
+            txn.data_start = CA_BYTES
         else:
             latency = self.p.initial_latency_clk * (2 if txn.extra else 1)
-        txn.data_start = 2 * latency if latency else CA_BYTES
-        if latency and txn.data_start < CA_BYTES:
-            self._flag("initial_latency", txn.last_edge_ns,
-                       f"latency {latency} clocks is shorter than the 3 CA clocks")
-            txn.data_start = CA_BYTES
+            # Zero-based: index 3 captures CA[23:16]. The next rise is 4.
+            txn.data_start = 4 + 2 * latency
+            if self.p.initial_latency_clk < 3:
+                self._flag("initial_latency", txn.last_edge_ns, "base latency below 3 clocks")
+                txn.data_start = max(CA_BYTES, txn.data_start)
         txn.byte_addr = word * 2
         txn.info = Transaction(is_read, is_reg, linear, word, latency, txn.extra,
                                txn.start_ns)

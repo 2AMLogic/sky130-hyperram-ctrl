@@ -583,6 +583,8 @@ def sta_postroute_self_test():
     with tempfile.TemporaryDirectory() as tmp:
         root = make_fixture(tmp, with_runner=True)
         rec_p, arec_p, note_p, req_p, areq_p, rdef_p, rspef_p = sta_postroute_paths(root)
+        route_response = rdef_p.with_name("place-and-route.response.json")
+        route_response.write_text(json.dumps({"engine": "openroad", "engine_version": "route-test"}))
         canned = {}
         for req_file, rec_file in ((req_p, rec_p), (areq_p, arec_p)):
             d = json.loads(rec_file.read_text(encoding="utf-8"))
@@ -595,7 +597,8 @@ def sta_postroute_self_test():
         req = json.loads(req_p.read_text(encoding="utf-8"))
         want = [(rec_p, (json.dumps(doc, indent=2) + "\n").encode("utf-8")),
                 (arec_p, (json.dumps(adoc, indent=2) + "\n").encode("utf-8")),
-                (note_p, sta_postroute_note(doc, adoc, req, marker=marker).encode("utf-8"))]
+                (note_p, sta_postroute_note(doc, adoc, req, marker=marker,
+                                           route_engine="openroad route-test").encode("utf-8"))]
         runner = str(root / "flow/hyperram.py")
         env = c_locale_env()
         s1 = subprocess.run([sys.executable, runner, "sta-postroute"],
@@ -608,6 +611,8 @@ def sta_postroute_self_test():
         minted = note_p.read_bytes()
         assert minted and b"\r" not in minted and "\u00b1".encode("utf-8") in minted, \
             "cli/C-locale: the minted STA-postroute.md is empty, CRLF, or not UTF-8"
+        assert b"**OpenROAD builds.**" in minted and b"`openroad route-test`" in minted, \
+            "sta-postroute did not disclose the different route engine"
         # Prose drift only: sta-postroute-note re-stamps nothing, so it refuses
         # a note without its provenance marker rather than repairing that.
         note_p.write_bytes(f"# stale prose heading\n\n{marker}\n".encode("utf-8"))
@@ -681,6 +686,28 @@ def sta_postroute_self_test():
         assert note_p.read_bytes() == orig, "note regen did not restore the exact LF bytes"
         rc, out = call_quiet(sta_postroute_check, root)
         assert rc == 0, f"check after CRLF repair failed (rc={rc}): {out}"
+        passed += 1
+
+    # 13. A change in the published route engine makes the disclosure stale.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = make_fixture(tmp)
+        _, _, note_p, _, _, rdef_p, _ = sta_postroute_paths(root)
+        orig = note_p.read_text(encoding="utf-8")
+        route_response = rdef_p.with_name("place-and-route.response.json")
+        route_response.write_text(json.dumps({"engine": "openroad", "engine_version": "route-test"}))
+        rc, out = call_quiet(sta_postroute_check, root)
+        assert rc == 3 and "differs from a fresh render" in out, f"route engine drift missed: {out}"
+        rc, out = call_quiet(sta_postroute_note_cmd, root)
+        assert rc == 0, f"note regen with a different route engine failed: {out}"
+        updated = note_p.read_text(encoding="utf-8")
+        assert "`openroad route-test`" in updated and "`openroad test`" in updated
+        assert parse_sta_postroute_marker(updated) == parse_sta_postroute_marker(orig)
+        rc, out = call_quiet(sta_postroute_check, root)
+        assert rc == 0, f"check after route engine disclosure failed: {out}"
+        route_response.write_text(json.dumps({"engine": "openroad", "engine_version": "test"}))
+        rc, out = call_quiet(sta_postroute_note_cmd, root)
+        assert rc == 0 and note_p.read_text(encoding="utf-8") == orig, \
+            f"matching route and STA engines changed the note: {out}"
         passed += 1
 
     print(f"sta-postroute-check self-test: {passed}/{passed} cases passed")

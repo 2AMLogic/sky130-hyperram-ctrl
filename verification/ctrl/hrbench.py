@@ -46,7 +46,7 @@ from typing import List, Optional, Sequence, Tuple
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ReadOnly, RisingEdge, Timer
+from cocotb.triggers import FallingEdge, ReadOnly, RisingEdge, Timer
 from cocotb.utils import get_sim_time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hyperram_model"))
@@ -127,6 +127,9 @@ class Bench:
         d.rst_n.value = 0
         cocotb.start_soon(Clock(d.clk, self.period_ns, unit="ns").start())
         self.model.reset_assert(now_ns())
+        # Let reset propagate to the routed pins before arming edge monitors.
+        # An X-valued Icarus top-level port can miss its first transition.
+        await FallingEdge(d.clk)
         cocotb.start_soon(self._reset_mon())
         cocotb.start_soon(self._cs_mon())
         cocotb.start_soon(self._ck_mon())
@@ -234,8 +237,11 @@ class Bench:
     # ------------------------------------------------------- configuration
     async def cfg_write(self, adr: int, val: int):
         d = self.dut
+        # Keep address, data and enable stable across the active edge,
+        # including routed clock insertion delay.
+        await FallingEdge(d.clk)
         d.cfg_adr.value, d.cfg_wdata.value, d.cfg_we.value = adr, val, 1
-        await RisingEdge(d.clk)
+        await FallingEdge(d.clk)
         d.cfg_we.value = 0
 
     async def cfg_read(self, adr: int) -> int:
@@ -255,7 +261,7 @@ class Bench:
         if pu is not None:
             await self.cfg_write(CFG_PU, pu)
         await self.cfg_write(CFG_LAT, lat)
-        self.set_device_latency(max(lat, 4) if device_lat is None else device_lat)
+        self.set_device_latency(min(16, max(lat, 3)) if device_lat is None else device_lat)
         if tcsm is None:
             tcsm = int(self.model.p.t_csm_ns // self.period_ns) - TCSM_MARGIN_CLK
         await self.cfg_write(CFG_TCSM, tcsm)
@@ -285,6 +291,9 @@ class Bench:
         def idle():
             d.wb_stb.value = 0
 
+        # Drive on falling edges and sample the transfer on the next rise.
+        # This also holds the request through the routed flops' clock skew.
+        await FallingEdge(d.clk)
         d.wb_cyc.value = 1
         if gap_left:
             idle()
@@ -296,6 +305,7 @@ class Bench:
             if int(d.wb_ack.value):
                 got.append(int(d.wb_dat_r.value))
                 self.acks.append((now_ns(), got[-1]))
+            await FallingEdge(d.clk)
             if i < n:
                 if gap_left:
                     gap_left -= 1

@@ -15,8 +15,14 @@ make layout-check             # cheap: request inputs vs the committed response,
 the committed response was routed from. An RTL fix that changes the netlist
 ahead of its rebuild must commit `layout/STALE.json`, mark items 2, 3, 4 and 11
 stale in `docs/ROADMAP.md` and add the stale banner to the repo README; the
-exact format is in `scripts/check_layout_binding.py`. The rebuild deletes the
-marker and reverts those lines (CI fails on a marker left behind).
+exact format is in `scripts/check_layout_binding.py`. The marker must name
+an open rebuild issue that will stay open when the netlist PR merges.
+The rebuild removes the marker and updates those lines. CI rejects a marker
+left behind after the route matches the netlist.
+While a valid marker is present, `characterization.json` records
+`layout_route_state: stale`, omits the synthesized-area figure and instance count
+(`synth-stat.json` then describes a different netlist) and lists the benches the
+routed SDF run predates. `area.json` stays as the older route wrote it.
 
 `make layout` needs OpenROAD and the sky130A PDK (`PDK=sky130A`, the default
 the Makefile exports). It reads the item-1 netlist
@@ -51,8 +57,28 @@ timing across the set; that is item 5.
 
 ## Records (`layout/records/`)
 
-The summary below describes the committed #256 CR0 write fix route. Earlier
-runs are recorded here for comparison.
+The committed #257 route used RTL from `c02e4fa`. Batch-fleet job
+`rs-20261229T090835Z-c02e4faf-s00` ran `scripts/fleet-regen-layout.sh` on
+2026-12-29 with klt 0.9.2 and OpenROAD `26Q4-1310-g98c6045c72`. The
+[place-and-route response](records/place-and-route.response.json) binds the
+netlist `sha256:04b1c2c48fb28524ac87c5674d550268643a7cdf6aa75c891fa01e85b95af679`.
+The [synthesis record for that route](https://github.com/2AMLogic/sky130-hyperram-ctrl/blob/308686a7de74c46bda2f8c95d9077ed6904262fc/sim/hyperram/records/synth-stat.json) reports 2339
+cells and 24 455.9552 µm² of synthesized cell area. The [area record](records/area.json)
+reports a core area of 80 677.4 µm². DRC and ERC are clean, and LVS matches.
+The read-completion repair is awaiting a fleet rebuild, tracked in [STALE.json](STALE.json).
+
+The standalone post-route STA was run on a dispatch worker with OpenROAD
+`26Q3-1510-g6cb3f2b704`. At `tt_025C_1v80`, worst setup slack is −1.65987 ns
+with [related clocks](../sim/hyperram/records/sta-postroute.json) and +9.10929 ns
+with [asynchronous clock groups](../sim/hyperram/records/sta-postroute-async.json).
+Both readings are provisional pending C4 in #2. See the
+[STA note](../sim/hyperram/records/STA-postroute.md) for the corner tables.
+
+> Earlier #257 run from `22126b6` (2026-12-29, batch-fleet job
+> `rs-20261229T044825Z-22126b6c-s00`, records at `79dc6e4`). It routed
+> `sha256:c7f796d9123a64998df713b34d4f85b607ac84142760184033b7b061cc254aab`
+> (2304 cells, 24 722.5 µm²) to a core area of 81 847.2 µm². Its P&R
+> response estimated +9.54683 ns setup slack at `tt_025C_1v80`.
 
 > Regenerated for #170 on a batch-fleet heavy instance (2026-11-21,
 > `scripts/fleet-regen-layout.sh`, pinned klt 0.9.2 + OpenROAD 26Q4-1310 +
@@ -126,22 +152,22 @@ structured per-pin rows in the response (klt 0.9.2, the repo pin, verified
 count-only). A future sweep that needs row-level evidence needs a klt release
 past 0.9.2 that carries it, and should carry its own run ID.
 
-## Reported, not graded
+## Place-and-route diagnostics
 
 From the committed response (`tt_025C_1v80` unless a corner is named):
 
 - `power.pdn: true`, `power.tapcell_master: sky130_fd_sc_hd__tapvpwrvgnd_1`
   (1060 tapcells at a 14 µm distance; the #52 records had 1070).
-- Core area 80 156.9 µm² (0.0802 mm²). Row 17 proposes a ≤ 0.10 mm² budget.
+- Core area 80 677.4 µm² (0.08068 mm²). Row 17 proposes a ≤ 0.10 mm² budget.
 - The router reports zero route DRC violations and zero antenna violations.
-- Estimated setup slack at tt is +9.54 ns and hold slack is +0.33 ns.
-  Across the 16 corners, the worst setup slack is **-18.65 ns at
+- The router estimates +9.54 ns setup slack and +0.33 ns hold slack at tt.
+  Across the 16 corners, the worst estimated setup slack is **−19.77 ns at
   `ss_n40C_1v28`**. Setup slack is also negative at `ss_n40C_1v35` and
   `ss_n40C_1v40`. All three corners are below decision 0004's 1.62 V lower limit.
-- The maximum counts against library limits are 674 transition violations
-  and 26 capacitance violations, both at `ss_n40C_1v60`.
-- The SPEF session reports +9.54 ns slack with partial annotation. The SPEF
-  names 2376 of 2394 design nets.
+- The maximum counts against library limits are 571 transition violations
+  and 19 capacitance violations, both at `ss_n40C_1v60`.
+- The router's SPEF session reports +9.54 ns slack with partial annotation.
+  The SPEF names 2423 of 2441 design nets.
 - Pins are placed by the tool on arbitrary edges; no pad-facing pin plan exists
   (the pads belong to the I/O ring sibling).
 - Not looked at: whether the CK-output and RWDS-capture delay-chain instances
