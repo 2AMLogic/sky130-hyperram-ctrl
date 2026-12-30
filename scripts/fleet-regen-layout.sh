@@ -11,8 +11,13 @@
 #                                         layout/lvs/records/, evidence/item2.json
 #                                         and the cited-evidence pins in
 #                                         manifests/, re-render the signoff
-#                                         record, then verify freshness
-#                                         (writes fleet-regen.log)
+#                                         record, then verify freshness, then
+#                                         the post-route STA (both clock
+#                                         readings) and the typ SDF from the
+#                                         new route (writes fleet-regen.log).
+#                                         The SDF bench (`make
+#                                         post-route-verify`) needs Icarus >= 13
+#                                         and is run afterwards, outside the job.
 #
 # Why this script exists: `make layout` (~25 min place-and-route) and the
 # synthesis/freshness half of the flow must not run on the shared dispatch
@@ -20,7 +25,7 @@
 # infra/aws/repo-script-submit.py (2AMLogic/2am):
 #
 #   infra/aws/repo-script-submit.py --source-dir <checkout> --commit <sha> \
-#     --repo 2AMLogic/sky130-hyperram-ctrl --issue 52 --image-profile heavy \
+#     --repo 2AMLogic/sky130-hyperram-ctrl --issue <n> --image-profile heavy \
 #     --timeout 7200 --wait-for-capacity 600 \
 #     --pip klayout-tools==0.9.2 --pip ciel==2.6.1 \
 #     --script scripts/fleet-regen-layout.sh [--shard probe] \
@@ -298,6 +303,9 @@ ensure_yowasp_yosys
 # functional report (functional-verification-ctrl-gl.report.json), which this
 # script does not produce -- an rm -rf there would drop it from collection.
 rm -rf layout/records/* layout/lvs/records/* evidence/item2.json
+rm -f sim/hyperram/records/sta-postroute.json \
+  sim/hyperram/records/sta-postroute-async.json \
+  sim/hyperram/records/STA-postroute.md
 mkdir -p layout/records layout/lvs/records
 
 STEP_T0=$(date +%s)
@@ -451,5 +459,16 @@ print(f"P&R: engine {r['engine']} {r.get('engine_version','')} "
       f"worst_slack {r.get('worst_slack_ns')}ns TNS {r.get('total_negative_slack_ns')}ns "
       f"spef_worst_slack {r.get('spef_sta',{}).get('worst_slack_ns')}ns")
 PY
+
+# --- post-route timing of the new route (issue #288) ------------------------
+# After the layout verdicts, so a failure here still collects a signed-off
+# route. Negative slack is a finding, not a job failure (flow/hyperram.py).
+log "running post-route STA (both clock readings, all shipped corners)"
+python3 flow/hyperram.py sta-postroute
+step sta-postroute
+python3 flow/hyperram.py sta-postroute-check
+log "writing the typ post-route SDF"
+python3 flow/post_route.py sdf
+step post-route-sdf
 
 log "regen complete"
