@@ -9,6 +9,12 @@ Maintained by the Guide triage role; entries are append-only.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-30
+
+- **PR #289**: fleet-regen: also regenerate post-route STA and SDF (#288)
+- **PR #264**: fix: count HyperBus initial latency from CA1 capture
+- **Issue #257** (closed): Correct CA1-referenced first-data timing in the command FSM and device model
+
 ### 2026-12-26
 
 - **PR #283**: sim(pad-delay): probe the cross-check discrepancy, withhold the campaign (#275)
