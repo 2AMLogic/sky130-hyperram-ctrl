@@ -4,7 +4,7 @@ Roadmap generated from GitHub label state by the Guide triage role.
 Only the region between the markers is machine-generated.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-30T05:27:12Z (snapshot; compare against live labels)_
+_Generated: 2026-12-30T15:12:30Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -23,13 +23,13 @@ _None._
 
 - **#173**: Routed controller: 612 max-transition, 22 max-capacitance and 1 antenna violation are uninvestigated (and grew in the last regeneration)
 - **#246**: Run the pinned PR 177 electrical repair on one heavy Spot shard *(held)*
-- **#288**: Rebuild the routed HyperRAM layout and signoff evidence after the read-completion repair
+- **#288**: Rebuild the routed HyperRAM layout and signoff evidence after the read-completion repair *(held)*
 
 ## Ready
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-- **#288**: Rebuild the routed HyperRAM layout and signoff evidence after the read-completion repair
+_None._
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -70,6 +70,7 @@ Issues carrying `loom:curated`.
 
 - **#285**: Remove retired worktree:return npm script *(hermit)*
 - **#287**: Share one Make recipe for ck-trace and ck-trace-gl0 *(hermit)*
+- **#292**: Give each tap-decode self-test fixture one name and one reporting call *(hermit)*
 
 ## Epics
 
@@ -82,12 +83,12 @@ _None._
 | Operator merge-risk holds | 0 |
 | Very important | 1 |
 | Important | 3 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 1 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 2 |
 | Held, no other bucket | 3 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 5 |
-| Architect / Hermit proposals | 2 |
+| Architect / Hermit proposals | 3 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
