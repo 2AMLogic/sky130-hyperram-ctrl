@@ -83,7 +83,7 @@ is #2's call. Results are model-relative until #2 lands.
 | 3 | `test_row03_command_address` | CA is 6 bytes over 3 CK cycles; every host address bit and the register-space bit reach the device |
 | 4 | `test_row04_latency` | CA1-referenced first read/write bytes and masks at base counts 3–16 (50 MHz) and 3–9 (25 MHz), both variable RWDS indications and fixed mode. Checks host completion and the full CS# pulse on each burst reissue |
 | 5 | `test_row05_bursts` | linear bursts of 1..16 beats, one transaction when it fits |
-| 6 | `test_row06_write_mask` | all 16 byte-lane patterns, inside a burst, register writes unmasked |
+| 6 | `test_row06_write_mask` | all 16 byte-lane patterns, inside a burst, register writes unmasked; memory-write RWDS handoff at 50 and 25 MHz (device release, low preamble, first mask on edge `5 + 2L`) |
 | 7 | `test_row07_register_space` | ID0/CR0 read, CR0 write/readback, read-only ID0. ID1/CR1 are unreachable from the host (#48) |
 | 8 | `test_row08_power_up` | CS# high and pads quiet for the programmed interval, interval is a register, short interval flagged by the model |
 | 9 | `test_row09_max_cs_low` | bursts are split and re-issued, CS# low never exceeds tCSM across tCSM x latency, negative control (limit disabled) is flagged |
@@ -166,6 +166,13 @@ real cell functions. Zero delay: no timing claim (SDF re-run is item 7).
   count, clamped to 3..16 for timing. Variable latency uses one base
   count when CA RWDS is low and two when it is high. Fixed mode always uses
   two counts. Register writes transfer their first byte on edge 7.
+- **RWDS handoff on a memory write.** The bench device holds its CA
+  indication through the final CA falling edge (edge 6) and releases RWDS 6 ns
+  later (`tDSZ` max). The controller enables RWDS low from the second latency
+  clock. The first latency clock's launch edge is only a half period less the
+  CK shift after edge 6 at the pins (about 5 ns at 50 MHz with a quarter-period
+  shift), inside that release window. RTL and gates are zero delay, so the
+  pin-level turnaround margin (pad OE timing, CK tap delay) is not verified.
 - **RWDS after CA.** The model drops RWDS low after CA when it signalled extra
   latency (public interface definition). The capture ring starts accepting
   words at the first read-data clock. It stays enabled through the quiet

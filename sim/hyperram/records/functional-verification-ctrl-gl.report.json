@@ -4,8 +4,8 @@
   "hdl_toplevel": "hyperram_ctrl",
   "testbench": "test_all",
   "status": "pass",
-  "test_count": 57,
-  "passed_count": 57,
+  "test_count": 59,
+  "passed_count": 59,
   "failed_count": 0,
   "skipped_count": 0,
   "tests": [
@@ -13,343 +13,355 @@
       "name": "random_traffic_scoreboard",
       "status": "passed",
       "sim_time_ns": 260200.0,
-      "real_time_s": 4.253317594528198
+      "real_time_s": 3.203557252883911
     },
     {
       "name": "ca_is_six_bytes_and_decodes",
       "status": "passed",
       "sim_time_ns": 150840.0,
-      "real_time_s": 1.0560705661773682
+      "real_time_s": 0.784862756729126
     },
     {
       "name": "ca_address_bits_walk",
       "status": "passed",
       "sim_time_ns": 163820.0,
-      "real_time_s": 1.5532197952270508
+      "real_time_s": 1.1088309288024902
     },
     {
       "name": "ca_register_space_bit",
       "status": "passed",
       "sim_time_ns": 150860.0,
-      "real_time_s": 0.9531562328338623
+      "real_time_s": 0.8541841506958008
     },
     {
       "name": "ca_spans_three_ck_cycles",
       "status": "passed",
       "sim_time_ns": 150280.0,
-      "real_time_s": 0.9622695446014404
+      "real_time_s": 0.741915225982666
     },
     {
       "name": "variable_latency_normal",
       "status": "passed",
       "sim_time_ns": 155560.0,
-      "real_time_s": 1.0058741569519043
+      "real_time_s": 0.9532110691070557
     },
     {
       "name": "doubling_decision_at_the_pins",
       "status": "passed",
       "sim_time_ns": 150980.0,
-      "real_time_s": 0.7552394866943359
+      "real_time_s": 0.8458545207977295
     },
     {
       "name": "variable_latency_doubled_by_rwds",
       "status": "passed",
       "sim_time_ns": 152340.0,
-      "real_time_s": 0.9342138767242432
+      "real_time_s": 0.8196413516998291
     },
     {
       "name": "fixed_latency_configuration",
       "status": "passed",
       "sim_time_ns": 152340.0,
-      "real_time_s": 1.0693397521972656
+      "real_time_s": 0.8266267776489258
     },
     {
       "name": "controller_latency_shorter_than_device_is_caught",
       "status": "passed",
       "sim_time_ns": 150540.0,
-      "real_time_s": 0.9635789394378662
+      "real_time_s": 0.8376073837280273
     },
     {
       "name": "clamp_outside_supported_range",
       "status": "passed",
       "sim_time_ns": 152420.0,
-      "real_time_s": 0.9574992656707764
+      "real_time_s": 0.8008229732513428
     },
     {
       "name": "first_data_and_cs_budget_50mhz",
       "status": "passed",
       "sim_time_ns": 248022.0,
-      "real_time_s": 4.180212020874023
+      "real_time_s": 2.5462918281555176
     },
     {
       "name": "first_data_and_cs_budget_25mhz",
       "status": "passed",
       "sim_time_ns": 598322.0,
-      "real_time_s": 5.846035003662109
+      "real_time_s": 3.6222267150878906
     },
     {
       "name": "doubled_base9_one_read_pin_budget_25mhz",
       "status": "passed",
       "sim_time_ns": 302042.0,
-      "real_time_s": 1.1716196537017822
+      "real_time_s": 0.984896183013916
     },
     {
       "name": "doubled_base9_matched_dq_rwds_pin_budget_25mhz",
       "status": "passed",
       "sim_time_ns": 302042.0,
-      "real_time_s": 1.1192002296447754
+      "real_time_s": 0.8440732955932617
     },
     {
       "name": "doubled_base16_write_reissue_pin_budget_50mhz",
       "status": "passed",
       "sim_time_ns": 156662.0,
-      "real_time_s": 1.3990614414215088
+      "real_time_s": 0.9806926250457764
     },
     {
       "name": "linear_bursts_of_many_lengths",
       "status": "passed",
       "sim_time_ns": 160060.0,
-      "real_time_s": 1.3724358081817627
+      "real_time_s": 1.0789299011230469
     },
     {
       "name": "single_word_register_style_beat_at_odd_addresses",
       "status": "passed",
       "sim_time_ns": 154120.0,
-      "real_time_s": 1.0966248512268066
+      "real_time_s": 0.8344902992248535
     },
     {
       "name": "burst_is_one_transaction_when_it_fits",
       "status": "passed",
       "sim_time_ns": 151360.0,
-      "real_time_s": 1.1473796367645264
+      "real_time_s": 0.8490283489227295
     },
     {
       "name": "every_byte_lane_pattern",
       "status": "passed",
       "sim_time_ns": 168900.0,
-      "real_time_s": 1.447986125946045
+      "real_time_s": 1.1662826538085938
     },
     {
       "name": "mask_inside_a_burst",
       "status": "passed",
       "sim_time_ns": 150980.0,
-      "real_time_s": 1.2317869663238525
+      "real_time_s": 0.8037073612213135
     },
     {
       "name": "register_writes_are_not_masked",
       "status": "passed",
       "sim_time_ns": 150279.99999999953,
-      "real_time_s": 0.981541633605957
+      "real_time_s": 0.7536013126373291
+    },
+    {
+      "name": "rwds_preamble_after_device_release_50mhz",
+      "status": "passed",
+      "sim_time_ns": 1810700.0,
+      "real_time_s": 10.20231294631958
+    },
+    {
+      "name": "rwds_preamble_after_device_release_25mhz",
+      "status": "passed",
+      "sim_time_ns": 3621400.0,
+      "real_time_s": 10.3693368434906
     },
     {
       "name": "read_id_and_config_registers",
       "status": "passed",
       "sim_time_ns": 150860.0,
-      "real_time_s": 0.8766260147094727
+      "real_time_s": 0.9475383758544922
     },
     {
       "name": "write_then_read_back_register",
       "status": "passed",
       "sim_time_ns": 150900.0,
-      "real_time_s": 0.98594069480896
+      "real_time_s": 0.7831246852874756
     },
     {
       "name": "read_only_register_ignores_write",
       "status": "passed",
       "sim_time_ns": 150680.0,
-      "real_time_s": 0.9320132732391357
+      "real_time_s": 0.8138406276702881
     },
     {
       "name": "register_access_does_not_touch_memory",
       "status": "passed",
       "sim_time_ns": 150860.0,
-      "real_time_s": 1.031987190246582
+      "real_time_s": 0.9129903316497803
     },
     {
       "name": "cr0_write_leaves_rwds_hi_z_50mhz",
       "status": "passed",
       "sim_time_ns": 603380.0,
-      "real_time_s": 3.67101788520813
+      "real_time_s": 3.417987108230591
     },
     {
       "name": "cr0_write_leaves_rwds_hi_z_25mhz",
       "status": "passed",
       "sim_time_ns": 1206600.0,
-      "real_time_s": 3.722687244415283
+      "real_time_s": 3.422924280166626
     },
     {
       "name": "reset_default_power_up_50mhz",
       "status": "passed",
       "sim_time_ns": 150820.0,
-      "real_time_s": 0.7214186191558838
+      "real_time_s": 0.6681592464447021
     },
     {
       "name": "reset_default_power_up_25mhz",
       "status": "passed",
       "sim_time_ns": 301600.0,
-      "real_time_s": 0.8251500129699707
+      "real_time_s": 0.7339127063751221
     },
     {
       "name": "interval_is_honoured_and_pads_quiet",
       "status": "passed",
       "sim_time_ns": 150840.0,
-      "real_time_s": 0.9520041942596436
+      "real_time_s": 0.9696338176727295
     },
     {
       "name": "interval_is_a_register_with_floor",
       "status": "passed",
       "sim_time_ns": 453040.0,
-      "real_time_s": 2.1879751682281494
+      "real_time_s": 2.1570146083831787
     },
     {
       "name": "too_short_interval_is_flagged_by_the_model",
       "status": "passed",
       "sim_time_ns": 150360.0,
-      "real_time_s": 0.8056457042694092
+      "real_time_s": 0.7680597305297852
     },
     {
       "name": "reset_default_tcsm_50mhz",
       "status": "passed",
       "sim_time_ns": 157340.0,
-      "real_time_s": 0.930931806564331
+      "real_time_s": 1.0035443305969238
     },
     {
       "name": "reset_default_tcsm_25mhz",
       "status": "passed",
       "sim_time_ns": 314640.0,
-      "real_time_s": 0.9707300662994385
+      "real_time_s": 0.8403069972991943
     },
     {
       "name": "long_bursts_are_split_and_never_exceed_tcsm",
       "status": "passed",
       "sim_time_ns": 155400.0,
-      "real_time_s": 1.1996512413024902
+      "real_time_s": 1.2671465873718262
     },
     {
       "name": "margin_holds_across_tcsm_and_latency",
       "status": "passed",
       "sim_time_ns": 1854180.0,
-      "real_time_s": 14.519208192825317
+      "real_time_s": 11.52002239227295
     },
     {
       "name": "margin_is_tight_not_loose",
       "status": "passed",
       "sim_time_ns": 461820.0,
-      "real_time_s": 3.4740753173828125
+      "real_time_s": 2.6421611309051514
     },
     {
       "name": "negative_control_limit_disabled_is_flagged",
       "status": "passed",
       "sim_time_ns": 154080.0,
-      "real_time_s": 1.1437287330627441
+      "real_time_s": 0.8841803073883057
     },
     {
       "name": "budget_too_small_sets_status_bit",
       "status": "passed",
-      "sim_time_ns": 301862.0,
-      "real_time_s": 1.9506785869598389
+      "sim_time_ns": 301862.00000000186,
+      "real_time_s": 1.4856109619140625
     },
     {
       "name": "incomplete_read_reissues_without_acking_partial_word",
       "status": "passed",
       "sim_time_ns": 303242.0,
-      "real_time_s": 0.9130399227142334
+      "real_time_s": 0.8413424491882324
     },
     {
       "name": "split_read_ignores_deselected_strobe",
       "status": "passed",
       "sim_time_ns": 156842.0,
-      "real_time_s": 1.065521478652954
+      "real_time_s": 0.903496265411377
     },
     {
       "name": "restart_waits_for_budget_boundary_read",
       "status": "passed",
       "sim_time_ns": 1203482.0,
-      "real_time_s": 3.498746395111084
+      "real_time_s": 3.2846877574920654
     },
     {
       "name": "doubles_only_when_rwds_high",
       "status": "passed",
       "sim_time_ns": 155020.0,
-      "real_time_s": 0.8287415504455566
+      "real_time_s": 0.8552882671356201
     },
     {
       "name": "sampling_is_independent_of_rwds_skew_after_ck",
       "status": "passed",
       "sim_time_ns": 451760.0,
-      "real_time_s": 2.951371908187866
+      "real_time_s": 2.3340015411376953
     },
     {
       "name": "doubled_latency_read_returns_correct_data",
       "status": "passed",
       "sim_time_ns": 151100.0,
-      "real_time_s": 0.9704916477203369
+      "real_time_s": 0.7688379287719727
     },
     {
       "name": "doubled_latency_write_is_correct",
       "status": "passed",
       "sim_time_ns": 150620.0,
-      "real_time_s": 0.9678361415863037
+      "real_time_s": 0.7712416648864746
     },
     {
       "name": "no_calibration_port_or_status_bit",
       "status": "passed",
       "sim_time_ns": 150426.0,
-      "real_time_s": 0.9440200328826904
+      "real_time_s": 0.8407676219940186
     },
     {
       "name": "one_ack_per_accepted_beat_and_none_unasked",
       "status": "passed",
       "sim_time_ns": 151960.0,
-      "real_time_s": 1.0325794219970703
+      "real_time_s": 0.8098022937774658
     },
     {
       "name": "stall_back_pressures_and_data_is_not_lost",
       "status": "passed",
       "sim_time_ns": 153460.0,
-      "real_time_s": 1.0928316116333008
+      "real_time_s": 0.8924272060394287
     },
     {
       "name": "pipelined_reads_overlap",
       "status": "passed",
       "sim_time_ns": 151180.0,
-      "real_time_s": 1.0115797519683838
+      "real_time_s": 0.7863705158233643
     },
     {
       "name": "dropping_cyc_does_not_cancel_an_accepted_beat",
       "status": "passed",
       "sim_time_ns": 151420.0,
-      "real_time_s": 0.9100754261016846
+      "real_time_s": 0.7489562034606934
     },
     {
       "name": "reads_see_earlier_writes_in_order",
       "status": "passed",
       "sim_time_ns": 153860.0,
-      "real_time_s": 1.0010571479797363
+      "real_time_s": 0.8092575073242188
     },
     {
       "name": "long_write_burst_with_random_host_gaps",
       "status": "passed",
       "sim_time_ns": 176340.0,
-      "real_time_s": 1.396519422531128
+      "real_time_s": 1.1687426567077637
     },
     {
       "name": "long_read_burst_with_random_host_gaps",
       "status": "passed",
       "sim_time_ns": 165480.0,
-      "real_time_s": 1.5423364639282227
+      "real_time_s": 1.245762586593628
     },
     {
       "name": "burst_longer_than_cs_low_budget_loses_nothing",
       "status": "passed",
       "sim_time_ns": 160720.0,
-      "real_time_s": 1.4023041725158691
+      "real_time_s": 1.0390245914459229
     },
     {
       "name": "non_sequential_beats_start_new_transactions",
       "status": "passed",
       "sim_time_ns": 151220.0,
-      "real_time_s": 1.0900566577911377
+      "real_time_s": 0.7790403366088867
     }
   ],
   "coverage": null,
@@ -362,19 +374,19 @@
     "results_xml": {
       "path": null,
       "scope": "external",
-      "sha256": "sha256:7a3d465ddd1bcf3fad72957b29b569fd26fa76890933315919157a93dff2d389"
+      "sha256": "sha256:e808b53247bfecccb38782a7c6e23e019114a432458e66cf94dca66b4d78e81d"
     },
     "test_log": {
       "path": null,
       "scope": "external",
-      "sha256": "sha256:66e40035f748d629ee3e9c417d18559d883f0b0a8ce584374515187bcd6edab3"
+      "sha256": "sha256:81b0be9959a7742fac8943accaf574ac8f5bf07e8453789c641bca03f35c0fe8"
     },
     "build_log": {
       "path": null,
       "scope": "external",
       "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
-    "random_seed": 1798585532,
+    "random_seed": 1798609782,
     "source_defines": {},
     "env": {},
     "initial_state": null,
@@ -385,7 +397,7 @@
     "request": "flow/functional-verification-ctrl-gl.json",
     "netlist": {
       "path": "sim/hyperram/records/hyperram_ctrl.netlist.v",
-      "sha256": "sha256:c9c1490b5fa15831f3dddcddbbd51771f33b4571a2f3fcd3ec7c8f61edee763d"
+      "sha256": "sha256:bc25d7ca472cd8a8f73c1787d40e9937140f14bcf4b5444b6ef97b6edcae165c"
     },
     "pdk_models": {
       "pdk": "sky130A open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",

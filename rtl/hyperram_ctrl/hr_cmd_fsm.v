@@ -14,6 +14,8 @@
 //    The third CA word consumes the first of the effective latency clocks.
 //  * RWDS is sampled (core clock, never the delayed strobe) on the cycle the
 //    last CA pin cycle but one has completed; high selects 2 x cfg_lat.
+//  * Memory writes drive RWDS low from the second latency clock, after the
+//    device has released its CA indication, and then use it as the mask.
 //  * Register writes have no latency and a single word; register reads use
 //    the normal latency and return a single word.
 //  * Write beats cannot be paused mid-burst: an underrun ends the burst and
@@ -173,6 +175,12 @@ module hr_cmd_fsm #(
             ST_LAT: begin
                 cs_n_d   = 1'b0;
                 ck_en    = 1'b1;
+                // Memory-write preamble: drive RWDS low (r0 = r1 = 0) ahead
+                // of the first mask. The first latency cycle (cnt == 0) is
+                // left undriven: its launch edge follows the final CA falling
+                // edge at the pins too closely for the device to have released
+                // RWDS. Latency >= 3 leaves at least one driven CK.
+                rwds_oe_d = t_we && (cnt != 6'd0);
             end
             ST_WR: begin
                 cs_n_d = 1'b0;

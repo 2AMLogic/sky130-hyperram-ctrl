@@ -19,8 +19,8 @@ Items 5–8 (including pin-level timing across corners) are not met.
 **Layout STALE** (layout/STALE.json): items 2, 3, 4 and 11 are not current.
 
 The routed GDS, physical checks and post-route timing describe the earlier
-#257 netlist. The read-completion repair has fresh RTL, synthesis and
-pre-layout timing records. Its route and SDF verification are pending.
+#257 netlist. The read-completion and write-preamble (#258) repairs have
+fresh RTL, synthesis and pre-layout timing records. Its route and SDF verification are pending.
 
 **Built agent-native.** Every specification, decision record, testbench, and
 line of documentation here is produced by AI agents working from a ratified
