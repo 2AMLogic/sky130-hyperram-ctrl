@@ -4,7 +4,7 @@ Roadmap generated from GitHub label state by the Guide triage role.
 Only the region between the markers is machine-generated.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-30T15:12:30Z (snapshot; compare against live labels)_
+_Generated: 2026-12-31T20:59:49Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -64,13 +64,11 @@ Issues carrying `loom:curated`.
 - **#5**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#173**: Routed controller: 612 max-transition, 22 max-capacitance and 1 antenna violation are uninvestigated (and grew in the last regeneration) *(curated)*
 - **#246**: Run the pinned PR 177 electrical repair on one heavy Spot shard *(curated)* *(held)*
-- **#288**: Rebuild the routed HyperRAM layout and signoff evidence after the read-completion repair *(curated)*
+- **#288**: Rebuild the routed HyperRAM layout and signoff evidence after the read-completion repair *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
-- **#285**: Remove retired worktree:return npm script *(hermit)*
-- **#287**: Share one Make recipe for ck-trace and ck-trace-gl0 *(hermit)*
-- **#292**: Give each tap-decode self-test fixture one name and one reporting call *(hermit)*
+_None._
 
 ## Epics
 
@@ -89,6 +87,6 @@ _None._
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 5 |
-| Architect / Hermit proposals | 3 |
+| Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

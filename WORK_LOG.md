@@ -9,6 +9,16 @@ Maintained by the Guide triage role; entries are append-only.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-31
+
+- **Issue #287** (closed): Share one Make recipe for ck-trace and ck-trace-gl0
+- **Issue #292** (closed): Give each tap-decode self-test fixture one name and one reporting call
+- **Issue #285** (closed): Remove retired worktree:return npm script
+- **PR #296**: Share the Make recipe for both CK trace targets
+- **PR #295**: Give each tap-decode fixture one reporting call
+- **PR #294**: chore: remove retired worktree:return npm script
+- **PR #293**: docs: Guide document maintenance update
+
 ### 2026-12-30
 
 - **PR #291**: Drive the low RWDS preamble before the first memory-write mask
