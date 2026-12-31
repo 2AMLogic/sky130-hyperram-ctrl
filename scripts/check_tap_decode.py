@@ -192,15 +192,6 @@ def run_check(netlist_path):
 
 # --- self-test -------------------------------------------------------------
 
-failures = []
-
-
-def record(ok, name, detail=""):
-    print(f"{'ok  ' if ok else 'FAIL'} {name}" + (f"\n       {detail}" if detail else ""))
-    if not ok:
-        failures.append(name)
-
-
 def fixture_netlist(
     n_cells=16, depths=None, swap_selects=False, swap_mux2=False, swap_m4_decls=False
 ):
@@ -249,48 +240,60 @@ def fixture_netlist(
     return "\n".join(lines)
 
 
-def check_fixture(name, text, expect_ok):
-    """Run the checker over a fixture netlist; the fixture must pass exactly
-    when `expect_ok`. Returns (behaved_as_required, checker output)."""
-    with tempfile.TemporaryDirectory() as tmp:
-        path = pathlib.Path(tmp) / "net.v"
-        path.write_text(text)
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            rc = run_check(path)
-        return rc == (0 if expect_ok else 1), buf.getvalue().strip()
-
-
 def self_test():
+    failures = []
+
+    def check_fixture(name, text, expected_rc, *, show_detail=False):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "net.v"
+            path.write_text(text)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = run_check(path)
+        if rc == expected_rc:
+            print(f"ok   {name}")
+            return
+        print(f"FAIL {name}")
+        failures.append(name)
+        if show_detail and (detail := buf.getvalue().strip()):
+            print(f"       {detail}")
+
     good = fixture_netlist()
-    record(
-        check_fixture("correct decode passes", good, True)[0],
-        "fixture: ratified 16-cell / 2,4,..16 decode passes",
+    check_fixture("fixture: ratified 16-cell / 2,4,..16 decode passes", good, expected_rc=0)
+    check_fixture(
+        "fixture: odd-index decode (the bench-invisible mutation) fails",
+        fixture_netlist(depths=[1, 9, 5, 13, 3, 11, 7, 15]),
+        expected_rc=1,
     )
-    ok, _ = check_fixture(
-        "odd decode", fixture_netlist(depths=[1, 9, 5, 13, 3, 11, 7, 15]), False
+    check_fixture(
+        "fixture: 15-cell off-by-one chain length fails",
+        fixture_netlist(n_cells=15),
+        expected_rc=1,
     )
-    record(ok, "fixture: odd-index decode (the bench-invisible mutation) fails")
-    ok, _ = check_fixture("short chain", fixture_netlist(n_cells=15), False)
-    record(ok, "fixture: 15-cell off-by-one chain length fails")
-    ok, _ = check_fixture("swapped selects", fixture_netlist(swap_selects=True), False)
-    record(ok, "fixture: S0/S1 select wiring swap fails")
+    check_fixture(
+        "fixture: S0/S1 select wiring swap fails",
+        fixture_netlist(swap_selects=True),
+        expected_rc=1,
+    )
     # Instance order has no electrical meaning: only wiring decides the verdict.
-    ok, _ = check_fixture(
-        "swapped mux2 data", fixture_netlist(swap_mux2=True), False
+    check_fixture(
+        "fixture: final mux2 A0/A1 swap (instance order kept) fails",
+        fixture_netlist(swap_mux2=True),
+        expected_rc=1,
     )
-    record(ok, "fixture: final mux2 A0/A1 swap (instance order kept) fails")
-    ok, _ = check_fixture(
-        "swapped mux4 decls", fixture_netlist(swap_m4_decls=True), True
+    check_fixture(
+        "fixture: mux4 declaration order exchanged (wiring kept) passes",
+        fixture_netlist(swap_m4_decls=True),
+        expected_rc=0,
     )
-    record(ok, "fixture: mux4 declaration order exchanged (wiring kept) passes")
     # Fork, not count: still exactly 16 cells, but dly[3] feeds two of them.
     forked = good.replace(
         "  sky130_fd_sc_hd__dlygate4sd3_1 \\g_dly[5].u_dly (\n    .A(dly[5]),",
         "  sky130_fd_sc_hd__dlygate4sd3_1 \\g_dly[5].u_dly (\n    .A(dly[3]),",
     )
-    ok, out = check_fixture("forked node", forked, False)
-    record(ok, "fixture: one node feeding two cells fails", out if not ok else "")
+    check_fixture(
+        "fixture: one node feeding two cells fails", forked, expected_rc=1, show_detail=True
+    )
     if failures:
         print(f"\n{len(failures)} self-test case(s) failed: {failures}")
         return 1
