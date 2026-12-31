@@ -123,17 +123,11 @@ CK_PDK_ROOT = $(or $(PDK_ROOT),$(HOME)/.ciel)
 # The request files carry an @PDK_ROOT@ placeholder (never a host path); render
 # them against $(CK_PDK_ROOT) into flow/.klt/, re-anchoring the relative ../
 # source paths one directory down (the pinned klt has no --base-dir).
-ck-trace:
-	@mkdir -p flow/.klt/ck-trace
-	sed -e 's#@PDK_ROOT@#$(CK_PDK_ROOT)#' -e 's#"../#"../../#' flow/functional-verification-ck-trace.json > flow/.klt/ck-trace.request.json
-	scripts/klt.sh functional-verification flow/.klt/ck-trace.request.json --format json --outdir flow/.klt/ck-trace > /dev/null
-	@echo "transcript: flow/.klt/ck-trace/test_icarus.log"
-
-ck-trace-gl0:
-	@mkdir -p flow/.klt/ck-trace-gl0
-	sed -e 's#@PDK_ROOT@#$(CK_PDK_ROOT)#' -e 's#"../#"../../#' flow/functional-verification-ck-trace-gl0.json > flow/.klt/ck-trace-gl0.request.json
-	scripts/klt.sh functional-verification flow/.klt/ck-trace-gl0.request.json --format json --outdir flow/.klt/ck-trace-gl0 > /dev/null
-	@echo "transcript: flow/.klt/ck-trace-gl0/test_icarus.log"
+ck-trace ck-trace-gl0:
+	@mkdir -p flow/.klt/$@
+	sed -e 's#@PDK_ROOT@#$(CK_PDK_ROOT)#' -e 's#"../#"../../#' flow/functional-verification-$@.json > flow/.klt/$@.request.json
+	scripts/klt.sh functional-verification flow/.klt/$@.request.json --format json --outdir flow/.klt/$@ > /dev/null
+	@echo "transcript: flow/.klt/$@/test_icarus.log"
 
 .PHONY: characterization characterization-check
 
