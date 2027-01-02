@@ -47,6 +47,7 @@ FLOW = REPO / "flow"
 GATE_SRC = FLOW / "hyperram.py"
 sys.path.insert(0, str(FLOW))
 import hyperram  # noqa: E402
+import klt_run  # noqa: E402
 
 # The real pins, read by the real code path. No second copy lives in this file.
 WHEEL, ENGINE, PINNED_SHA = hyperram.pinned_yosys()
@@ -240,22 +241,22 @@ def main():
                    "comparison, not an incidental guard)",
                    f"got exit {code!r} from the mutated gate")
 
-        # --- a missing pin is FATAL, like the missing-version case ---------
-        for missing, keep in (("YOWASP_YOSYS_WASM_SHA256", "YOWASP_YOSYS_VERSION"),
-                              ("YOWASP_YOSYS_VERSION", "YOWASP_YOSYS_WASM_SHA256")):
+        # --- a missing pin is FATAL and names the repo-relative path ------
+        for missing in ("YOWASP_YOSYS_WASM_SHA256", "YOWASP_YOSYS_VERSION"):
             fake_repo = tmp / f"pin-without-{missing}"
             (fake_repo / "scripts").mkdir(parents=True)
             text = "\n".join(line for line in GATE_PIN_SOURCE.splitlines()
                              if not line.startswith(f"{missing}="))
             (fake_repo / "scripts/setup-env.sh").write_text(text + "\n")
-            saved = (hyperram.REPO, hyperram.SETUP_ENV)
-            hyperram.REPO = fake_repo
+            saved = (klt_run.REPO, hyperram.SETUP_ENV)
+            klt_run.REPO = fake_repo
             hyperram.SETUP_ENV = fake_repo / "scripts/setup-env.sh"
             try:
                 code, _ = call_gate(impostor)
             finally:
-                hyperram.REPO, hyperram.SETUP_ENV = saved
-            record(isinstance(code, str) and code.startswith("FATAL:") and missing in code,
+                klt_run.REPO, hyperram.SETUP_ENV = saved
+            record(isinstance(code, str) and code.startswith("FATAL:") and missing in code
+                   and "in scripts/setup-env.sh" in code,
                    f"a scripts/setup-env.sh with no {missing}= pin is FATAL",
                    f"got exit {code!r}")
 

@@ -70,7 +70,6 @@ scripts/check_yosys_gate.py exercises the reject paths in CI, where there is
 no yosys to run.
 """
 
-import hashlib
 import json
 import os
 import re
@@ -83,7 +82,7 @@ from pathlib import Path
 # attest/item1.json runs the freshness check) keeps flow/ off sys.path, so put
 # it there from __file__ before importing.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from klt_run import REPO, klt, klt_json  # noqa: E402
+from klt_run import REPO, klt, klt_json, rel, sha256  # noqa: E402
 
 SETUP_ENV = REPO / "scripts/setup-env.sh"
 # Exit status for "the wrong yosys answered". Deliberately not 3: 3 means the
@@ -324,14 +323,6 @@ def check():
 def pdk_env():
     """The layout commands need PDK set; default it the way the Makefile does."""
     return dict(os.environ, PDK=os.environ.get("PDK", "sky130A"))
-
-
-def sha256(path):
-    return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
-def rel(path, root=None):
-    return str(Path(path).relative_to(REPO if root is None else root))
 
 
 def remap(node):

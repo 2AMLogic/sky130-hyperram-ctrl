@@ -17,6 +17,7 @@ from __file__ before importing:
     from klt_run import klt, klt_json
 """
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -24,6 +25,16 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 KLT = REPO / "scripts/klt.sh"
+
+
+def sha256(path):
+    """Return the file's raw-byte digest in klt's evidence format."""
+    return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def rel(path, root=None):
+    """Format a path relative to the checkout or an explicit fixture root."""
+    return str(Path(path).relative_to(REPO if root is None else root))
 
 
 def klt(*args, **kwargs):
