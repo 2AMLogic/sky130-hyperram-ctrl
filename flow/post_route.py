@@ -38,7 +38,6 @@ after the report and checksums are on disk, naming the failing count. Which
 tests fail and why is the report's own content; see docs/ROADMAP.md item 7.
 """
 
-import hashlib
 import json
 import os
 import re
@@ -48,7 +47,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from klt_run import REPO, klt  # noqa: E402
+from klt_run import REPO, klt, rel, sha256  # noqa: E402
 
 STA_REQ = REPO / "flow/sta-sdf-hyperram.json"
 FV_REQ = REPO / "flow/functional-verification-ctrl-sdf.json"
@@ -66,14 +65,6 @@ RUNS = REC / "functional-verification-ctrl-sdf.runs"
 # population) in 13.0; scripts/setup-env.sh pins only major >= 12 for the other
 # targets, so this gate is local to the SDF leg rather than a silent floor rise.
 ICARUS_MIN_MAJOR = 13
-
-
-def rel(path):
-    return str(Path(path).relative_to(REPO))
-
-
-def sha256(path):
-    return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def pdk_env():
